@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FY27 AWT 1인 강의형 교관 대본 생성기</title>
+<style>
+:root{--ink:#16251e;--muted:#637168;--bg:#edf1eb;--paper:#fff;--line:#d7e0d7;--olive:#355b3e;--accent:var(--olive);--olive2:#758866;--sand:#d7bd83;--warn:#fff8e8;--shadow:0 8px 22px rgba(20,48,30,.10)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif}.top{position:sticky;top:0;z-index:1000;background:linear-gradient(112deg,#152e20,#406746);color:#fff;padding:24px max(22px,calc((100vw - 1500px)/2));border-bottom:4px solid var(--sand);box-shadow:0 4px 14px rgba(20,48,30,.22)}.brand{display:flex;gap:14px;align-items:center}.badge{width:51px;height:51px;border:1px solid #c4d4bf;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#f0ddab}.top h1{font-size:23px;margin:0}.top p{margin:3px 0 0;color:#d9e4d8}.notice{max-width:1500px;font-size:12px;color:#ebf0e9;margin:11px auto 0}.app{max-width:1500px;margin:auto;padding:20px 22px 44px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}.side{padding:17px;height:max-content;position:sticky;top:14px}.section-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--olive);margin:0 0 7px}label{display:block;font-weight:800;margin:12px 0 5px;font-size:12px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:9px 10px;border:1px solid #b9c7bc;border-radius:6px;background:#fff;color:var(--ink)}textarea{min-height:76px;resize:vertical}.task-count{font-size:12px;color:var(--muted);margin:12px 0 6px}.task-list{max-height:540px;overflow:auto;border-top:1px solid var(--line)}.task{border-bottom:1px solid var(--line);padding:10px 7px;cursor:pointer}.task:hover{background:#f4f8f4}.task.active{background:#e8f1e7;border-left:4px solid var(--olive);padding-left:3px}.task .id{font-size:11px;color:var(--olive);font-weight:800}.task .name{font-size:13px;font-weight:800;margin-top:2px}.task .area{font-size:11px;color:var(--muted)}.workspace{min-width:0}.controls{padding:16px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.span2{grid-column:span 2}.mode{display:flex;gap:8px;padding:10px;background:#f2f6f1;border:1px solid var(--line);border-radius:7px;margin-bottom:12px}.mode label{margin:0;display:flex;align-items:center;gap:5px;font-size:13px}.mode input{width:auto}.subhead{font-size:12px;font-weight:800;color:var(--olive);margin:16px 0 6px}.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.time-box{border:1px solid var(--line);border-radius:7px;padding:8px;background:#fbfcfb}.time-box label{margin:0;font-size:12px}.time-box select{margin-top:4px}.detail-wrap{display:block;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.detail-row{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:9px;align-items:center;border-bottom:1px dashed var(--line);padding:8px 0}.detail-row:last-child{border:0}.detail-row b{font-size:13px;display:block}.detail-row span{display:block;font-size:11px;color:var(--muted)}.sum{margin:9px 0 0;font-weight:800;color:var(--olive);font-size:13px}.sum.over{color:#9b4638}.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:13px}.btn{border:1px solid var(--olive);background:var(--olive);color:#fff;border-radius:6px;padding:9px 12px;font-weight:800;cursor:pointer}.btn:hover{background:#24482d}.btn.alt{background:#fff;color:var(--olive)}.document{padding:32px 42px}.doc-head{border-bottom:2px solid var(--olive);padding-bottom:17px;margin-bottom:20px}.kicker{font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--olive)}h2{font-size:25px;line-height:1.3;margin:4px 0 7px}.meta{display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:12px}.meta span{border:1px solid var(--line);background:#f2f6f1;border-radius:99px;padding:3px 8px}.objective{padding:13px 16px;background:#eff6ed;border-left:5px solid var(--olive);margin-bottom:20px}.objective strong{display:block}.doc-section{margin:22px 0}.doc-section h3{font-size:16px;border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 10px}.doc-section h3 span{font-size:11px;color:var(--olive2);margin-right:6px}.timeline{width:100%;border-collapse:collapse}.timeline th,.timeline td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}.timeline th{background:#f1f5f0;color:var(--olive);font-size:12px}.timeline td:first-child{width:100px;background:#fafcfa;font-weight:800;color:var(--olive)}.read-block{border:1px solid var(--line);border-radius:7px;overflow:hidden;margin:12px 0;break-inside:avoid}.read-title{background:#f0f5ef;padding:8px 12px;color:var(--olive);font-weight:800}.read-text{padding:13px 15px;white-space:pre-wrap;font-size:14px}.action{margin:0 0 8px;padding:7px 9px;background:#fff9eb;border-left:3px solid #cfaa58;font-size:12px}.checklist{list-style:none;margin:0;padding:0}.checklist li{position:relative;padding:8px 8px 8px 28px;border-bottom:1px dashed var(--line)}.checklist li:before{content:'□';position:absolute;left:4px;top:4px;font-size:18px;color:var(--olive)}.note{padding:11px 13px;background:var(--warn);border:1px solid #e6d4a9;border-radius:6px}.empty{padding:65px 15px;text-align:center;color:var(--muted)}.small{font-size:12px;color:var(--muted)}.question-text{font-weight:700;color:var(--ink)}.actual-question{color:#b42318;font-weight:800}.oral-qa{table-layout:fixed}.oral-qa th,.oral-qa td{width:50%}
+@media(max-width:1050px){.app{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(2,1fr)}.task-list{max-height:240px}}@media(max-width:570px){.app{padding:12px}.grid,.time-grid{grid-template-columns:1fr}.span2{grid-column:span 1}.document{padding:19px}.mode{flex-direction:column}.actions{justify-content:start;flex-wrap:wrap}h2{font-size:21px}}@media print{body{background:#fff}.top,.side,.controls,.notice{display:none!important}.app{display:block;padding:0}.document{border:0;box-shadow:none;padding:11mm 13mm}.card{border:0;box-shadow:none}.doc-section,.read-block{break-inside:avoid}@page{size:A4;margin:10mm}}
+.total-time{display:grid;grid-template-columns:190px 190px 1fr;gap:11px;align-items:end}.total-time label{margin:0 0 5px}.detail-row{grid-template-columns:minmax(0,1fr) 110px 110px}.detail-row input,.detail-row select{margin:0}@media(max-width:570px){.total-time{grid-template-columns:1fr}.detail-row{grid-template-columns:1fr 1fr}}
+
+/* Screenplay output enhancements */
+.screenplay-note{margin:8px 0 14px;padding:10px 12px;border-left:4px solid var(--accent);background:#f7fafc;color:#334155;font-size:13px;line-height:1.55}
+.scene{margin:18px 0 24px;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;break-inside:avoid}
+.scene-head{background:#16324f;color:#fff;padding:11px 14px;font-weight:800;letter-spacing:.1px}
+.scene-body{padding:14px;background:#fff}
+.cue{margin:0 0 10px;padding:8px 10px;background:#f1f5f9;border-left:4px solid #64748b;color:#334155;font-size:13px;line-height:1.55}
+.dialogue{margin:12px 0 14px;padding:0 8px 0 26px;border-left:3px solid #2563eb;white-space:pre-line;line-height:1.75}
+.speaker{display:block;margin:0 0 3px -14px;color:#1e3a5f;font-size:12px;font-weight:900;letter-spacing:.8px}
+.student-line{border-left-color:#16a34a;background:#f8fff9}
+.answer-line{border-left-color:#7c3aed;background:#fcfaff}
+.transition{margin:12px 0 0;padding:8px 10px;border:1px dashed #94a3b8;border-radius:6px;color:#475569;font-size:13px}
+@media print{.scene{break-inside:avoid;page-break-inside:avoid}.scene-head{background:#16324f!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cue{background:#f1f5f9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* 교육분야 선택 패널 고정: 상단 고정 헤더 바로 아래에 유지 */
+:root{--awt-header-height:0px}
+.app{align-items:start}
+.side{position:sticky;top:calc(var(--awt-header-height) + 14px);align-self:start;z-index:20;max-height:calc(100vh - var(--awt-header-height) - 28px);overflow:auto}
+@media(max-width:1050px){.side{position:static;max-height:none;overflow:visible}}
+@media print{.side{position:static!important;max-height:none!important;overflow:visible!important}}
+
+/* Generated-script export and print controls */
+.output-help{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.5;text-align:right}.btn:disabled{opacity:.48;cursor:not-allowed}.btn:disabled:hover{background:#fff;color:var(--olive)}
+@media(max-width:570px){.output-help{text-align:left}}
+
+/* Print/PDF action emphasis */
+#printScriptBtn{background:#f4c542!important;border-color:#c99500!important;color:#1f2937!important;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+#printScriptBtn:hover:not(:disabled){background:#e6b52f!important;border-color:#a97800!important}
+#printScriptBtn:focus-visible{outline:3px solid #1e3a5f;outline-offset:2px}
+#printScriptBtn:disabled{background:#e5e7eb!important;border-color:#cbd5e1!important;color:#6b7280!important;box-shadow:none;cursor:not-allowed}
+
+/* Persistent creator credit: visible during page scrolling, excluded from printed output. */
+.creator-badge{position:fixed;right:18px;bottom:18px;z-index:2000;padding:10px 15px;border:1px solid #f8e9a6;border-radius:999px;background:#fff8cf;color:#263d2b;font-size:14px;font-weight:800;letter-spacing:.02em;box-shadow:0 5px 18px rgba(20,48,30,.25);pointer-events:none}
+@media(max-width:570px){.creator-badge{right:10px;bottom:10px;padding:8px 12px;font-size:12px}}
+@media print{.creator-badge{display:none!important}}
+
+/* AWT mission theme and high-visibility optional-time guidance */
+:root{--awt-map:#8fa673;--awt-cbrn:#d0a62d;--awt-med:#a53b32;--awt-night:#10261e;--awt-cream:#f4f0e4}
+body{background-color:#e4e9df;background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px),radial-gradient(ellipse at 10% 8%,rgba(164,180,133,.34),transparent 28%),radial-gradient(ellipse at 92% 82%,rgba(194,157,77,.18),transparent 26%);background-size:24px 24px,24px 24px,auto,auto}
+.top{position:sticky;top:0;z-index:1000;overflow:hidden;background:linear-gradient(118deg,rgba(12,37,28,.97),rgba(40,77,48,.95)),repeating-linear-gradient(0deg,transparent 0 26px,rgba(223,235,196,.12) 27px 28px),repeating-linear-gradient(90deg,transparent 0 35px,rgba(223,235,196,.10) 36px 37px);box-shadow:0 3px 15px rgba(10,28,20,.3)}
+.top:after{content:'MAP READING  •  CBRN DEFENSE  •  FIELD FIRST AID';position:absolute;right:3%;bottom:12px;color:rgba(245,231,174,.22);font-size:clamp(10px,1.4vw,19px);font-weight:900;letter-spacing:.19em;white-space:nowrap;pointer-events:none}
+.brand,.notice{position:relative;z-index:1}.badge{background:rgba(9,25,18,.38);box-shadow:inset 0 0 0 3px rgba(240,221,171,.08),0 2px 12px rgba(0,0,0,.2)}
+.awt-theme-band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}.theme-card{position:relative;overflow:hidden;min-height:74px;padding:14px 16px;border:1px solid rgba(255,255,255,.34);border-radius:11px;color:#fff;box-shadow:0 7px 18px rgba(18,43,28,.14);isolation:isolate}.theme-card:after{position:absolute;right:-2px;bottom:-13px;font-size:50px;font-weight:900;line-height:1;color:rgba(255,255,255,.16);letter-spacing:-.1em;z-index:-1}.theme-card b{display:block;font-size:13px;letter-spacing:.09em}.theme-card span{display:block;font-size:10px;letter-spacing:.04em;margin-top:5px;color:rgba(255,255,255,.86);font-weight:700}.map-theme{background:linear-gradient(135deg,#48613e,#758a56);background-image:linear-gradient(135deg,rgba(39,65,34,.94),rgba(111,135,75,.92)),repeating-linear-gradient(0deg,transparent 0 16px,rgba(255,255,255,.15) 17px 18px),repeating-linear-gradient(90deg,transparent 0 20px,rgba(255,255,255,.12) 21px 22px)}.map-theme:after{content:'⌖'}.cbrn-theme{background:linear-gradient(135deg,#66591d,#a78320)}.cbrn-theme:after{content:'☣'}.aid-theme{background:linear-gradient(135deg,#6d2623,#a9453b)}.aid-theme:after{content:'✚'}
+.controls{border-top:4px solid #6b8155;background:rgba(255,255,255,.95)}.side{border-top:4px solid #6b8155;background:rgba(255,255,255,.97)}.document{border-top:4px solid #6b8155}
+.detail-wrap{margin-top:17px;padding:14px 13px 4px;border:1px solid #b6c8ad;border-radius:9px;background:linear-gradient(135deg,#f7fbf3,#edf5e8)}
+.detail-wrap .subhead{margin:0 0 9px;font-size:14px;color:#254d30}
+.detail-input-notice{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 12px;border:1px solid #d4a919;border-left:6px solid #b88a00;border-radius:7px;background:#fff7c9;color:#3e3211;box-shadow:0 2px 7px rgba(113,88,6,.13)}.notice-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:4px 9px;border-radius:999px;background:#6f5310;color:#fff;font-size:12px;font-weight:900;letter-spacing:.03em}.detail-input-notice strong{display:block;font-size:14px;line-height:1.3;color:#342807}.detail-input-notice strong:before{content:'★ ';color:#a97700}.detail-input-notice span:not(.notice-badge){display:block;margin-top:2px;font-size:12px;font-weight:700;line-height:1.45;color:#594b1d}
+.detail-row{padding:9px 0}.creator-badge{z-index:1100}
+@media(max-width:820px){.awt-theme-band{grid-template-columns:1fr}.theme-card{min-height:62px}.top:after{display:none}.detail-input-notice{align-items:flex-start}}
+@media print{.awt-theme-band,.detail-input-notice{display:none!important}}
+
+
+/* Required-input emphasis: yellow panels for training area, script option, and total training time */
+.required-panel{background:linear-gradient(135deg,#fff7bf 0%,#ffe78a 100%);border:2px solid #d6a400;border-radius:10px;padding:12px 13px;margin:0 0 13px;box-shadow:0 4px 10px rgba(135,99,0,.14)}
+.required-panel .required-heading{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:13px;font-weight:900;color:#4b3500;letter-spacing:.01em}
+.required-panel .required-badge{display:inline-flex;align-items:center;border-radius:999px;background:#7a5300;color:#fff;padding:2px 8px;font-size:10px;font-weight:900;letter-spacing:.05em;white-space:nowrap}
+.required-panel label{margin:7px 0 5px;color:#423000;font-weight:900}
+.required-panel select,.required-panel input{border:1.5px solid #b88900;background:#fffef6;box-shadow:inset 0 1px 1px rgba(94,69,0,.08)}
+.required-panel .small{color:#594500;font-weight:700}
+.required-time-panel{margin-top:14px;margin-bottom:12px}
+.required-time-panel .subhead{margin:0 0 8px;color:#4b3500;font-size:13px}
+.required-time-panel .sum{color:#4b3500}
+@media print{.required-panel{background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important}.required-panel .required-badge{display:none!important}}
+
+
+/* Raised action buttons: tactile 3D appearance for primary dashboard actions */
+.actions .btn-3d{position:relative;top:0;border-width:1px 1px 4px;border-style:solid;border-radius:9px;padding:10px 14px;font-weight:900;letter-spacing:.01em;word-break:keep-all;box-shadow:0 4px 0 rgba(15,23,42,.24),0 8px 15px rgba(15,23,42,.16);transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;}
+.actions .btn-3d:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 0 rgba(15,23,42,.22),0 10px 18px rgba(15,23,42,.18);filter:brightness(1.03);}
+.actions .btn-3d:active:not(:disabled){top:3px;transform:translateY(1px);border-bottom-width:1px;box-shadow:0 1px 0 rgba(15,23,42,.20),0 3px 7px rgba(15,23,42,.14);}
+.actions .btn-3d:focus-visible{outline:3px solid #2563eb;outline-offset:3px;}
+.actions .btn-generate{background:linear-gradient(180deg,#497951 0%,#2f5a38 100%);border-color:#23482d;color:#fff;}
+.actions .btn-generate:hover:not(:disabled){background:linear-gradient(180deg,#54865c 0%,#2f5a38 100%);}
+.actions .btn-print{background:linear-gradient(180deg,#ffe78a 0%,#f6c944 100%);border-color:#b98208;color:#3d2a00;box-shadow:0 4px 0 #b98208,0 8px 15px rgba(108,77,11,.20);}
+.actions .btn-print:hover:not(:disabled){background:linear-gradient(180deg,#ffed9e 0%,#f5c53b 100%);box-shadow:0 5px 0 #ad7806,0 10px 18px rgba(108,77,11,.22);}
+.actions .btn-print:active:not(:disabled){box-shadow:0 1px 0 #ad7806,0 3px 7px rgba(108,77,11,.17);}
+.actions .btn-save{background:linear-gradient(180deg,#ffffff 0%,#dce9df 100%);border-color:#829d88;color:#1f4d2c;box-shadow:0 4px 0 #829d88,0 8px 15px rgba(30,67,39,.14);}
+.actions .btn-save:hover:not(:disabled){background:linear-gradient(180deg,#ffffff 0%,#d1e2d5 100%);box-shadow:0 5px 0 #6e8d75,0 10px 18px rgba(30,67,39,.17);}
+.actions .btn-save:active:not(:disabled){box-shadow:0 1px 0 #6e8d75,0 3px 7px rgba(30,67,39,.13);}
+.actions .btn-3d:disabled{top:0;border-bottom-width:4px;background:linear-gradient(180deg,#e5e7eb 0%,#cbd5e1 100%);border-color:#94a3b8;color:#64748b;box-shadow:0 3px 0 #94a3b8,0 6px 10px rgba(15,23,42,.10);cursor:not-allowed;opacity:.88;}
+@media print{.actions .btn-3d{box-shadow:none!important;}}
+
+
+/* Instructor/audience placement and balanced option panel height. */
+.identity-grid{grid-template-columns:minmax(255px,1.22fr) minmax(250px,1fr) minmax(190px,.72fr);align-items:stretch}
+.script-option-panel,.identity-panel,.date-panel{min-width:0;border:1px solid rgba(103,78,16,.24);border-radius:10px;padding:12px 13px;box-shadow:0 2px 0 rgba(52,68,42,.08)}
+.script-option-panel{display:flex;flex-direction:column}.script-option-panel label,.date-panel label{margin-top:0}.script-option-panel select,.date-panel input{margin-top:1px}.option-help{margin-top:7px!important}.identity-panel{display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:rgba(255,255,255,.84)}.identity-field label{margin:0 0 5px}.date-panel{display:flex;flex-direction:column;background:rgba(255,255,255,.84)}
+/* Retain the required-input yellow treatment for the script-option panel. */
+.required-panel.script-option-panel{background:linear-gradient(135deg,#fff8c8,#ffe68b);border:2px solid #c99a17;box-shadow:0 4px 0 rgba(126,86,8,.24)}
+@media(max-width:1050px){.identity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.date-panel{grid-column:span 2}}
+@media(max-width:570px){.identity-grid{grid-template-columns:1fr}.date-panel{grid-column:auto}.identity-panel{gap:10px}.script-option-panel,.identity-panel,.date-panel{padding:11px}}
+@media print{.script-option-panel,.identity-panel,.date-panel{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}}
+
+
+/* Header notice: KSC 28중대 AWT 교관용 안내 */
+.top .notice{color:#ff7b7b;font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.38);}
+
+/* ===== 수정본 추가: 과제 선택 체크박스 · 안전 유의사항 · 글자 크기 · 복사 도구 ===== */
+.detail-row{grid-template-columns:26px minmax(0,1fr) 110px 110px}
+.detail-check-wrap{display:flex;align-items:center;justify-content:center;margin:0;padding:0;cursor:pointer}
+.detail-row input[type="checkbox"]{width:19px;height:19px;min-width:19px;padding:0;margin:0;accent-color:#355b3e;cursor:pointer}
+.detail-row.excluded{background:#f5f6f2;opacity:.74}
+.detail-row.excluded .detail-name b{color:#6b7280}
+.detail-row.excluded .detail-name span{color:#9aa3ad}
+.detail-row select:disabled,.detail-row input:disabled{background:#eef0ec;color:#8b949e;cursor:not-allowed}
+.detail-row.focus-flash,.scene.focus-flash{box-shadow:0 0 0 3px rgba(37,99,235,.55),0 0 0 8px rgba(37,99,235,.14);border-radius:8px}
+.detail-row.focus-flash{background:#eef4ff}
+.scene:focus{outline:none}
+.task.excluded{opacity:.56}
+.task.excluded .id{color:#8a6a2f}
+.task:focus-visible{outline:2px solid #2563eb;outline-offset:-2px}
+.safety-list{list-style:none;margin:10px 0 0;padding:0}
+.safety-list li{border:1px solid #e6d4a9;border-radius:7px;background:#fffdf5;padding:9px 11px;margin:0 0 7px;font-size:13px;line-height:1.6;break-inside:avoid}
+.safety-list li b{display:block;color:#7a4a12;margin-bottom:2px}
+#document.font-large{font-size:17px;line-height:1.85}
+#document.font-large h2{font-size:29px}
+#document.font-large .objective{font-size:16px}
+#document.font-large .scene-head{font-size:17px}
+#document.font-large .dialogue{font-size:16.5px;line-height:1.95}
+#document.font-large .cue,#document.font-large .screenplay-note,#document.font-large .transition{font-size:15px}
+#document.font-large .read-text{font-size:17px}
+#document.font-large .timeline th,#document.font-large .timeline td{font-size:15px}
+#document.font-large .checklist li{font-size:16px}
+#document.font-large .safety-list li{font-size:15px}
+#document.font-large .speaker{font-size:13px}
+@media(max-width:570px){.detail-row{grid-template-columns:24px minmax(0,1fr)}.detail-row .detail-name,.detail-row .detail-select,.detail-row .detail-custom{grid-column:2}}
+@media print{.script-tools,#copyScriptBtn,#fontToggleBtn,#prompterBtn{display:none!important}}
+
+/* ===== 연설문·연속 낭독형 (speech) 모드 ===== */
+.speech-script{margin:6px 0 0}
+.speech-part{margin:0 0 26px;padding:0 0 6px;border-radius:8px;scroll-margin-top:calc(var(--awt-header-height) + 14px)}
+.speech-part:focus{outline:none}
+.speech-part.focus-flash{box-shadow:0 0 0 3px rgba(37,99,235,.55),0 0 0 8px rgba(37,99,235,.14)}
+.speech-part-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 12px;padding:8px 0;border-top:2px solid #355b3e;border-bottom:1px solid var(--line);color:#243f2a;font-size:14px;font-weight:900;line-height:1.45}
+.speech-part-head .speech-time{flex:0 0 auto;display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:#355b3e;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.speech-p{margin:0 0 12px;font-size:14.5px;line-height:1.92;color:#1f2b24;word-break:keep-all;overflow-wrap:anywhere;orphans:2;widows:2}
+.speech-p .speech-num,.speech-emph .speech-num{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px;font-weight:800;color:#1d4ed8}
+.speech-emph{position:relative;margin:14px 0 16px;padding:10px 14px 10px 16px;border-left:5px solid #b8890f;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#fff6cc,#fffdf4 72%);color:#3a2c00;font-weight:700;font-size:14.5px;line-height:1.88;word-break:keep-all;overflow-wrap:anywhere;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.speech-emph-lead{display:inline-block;margin-right:5px;padding:1px 7px;border-radius:4px;background:#7a5300;color:#fff;font-size:12.5px;font-weight:900;letter-spacing:.01em}
+.speech-emph .speech-num{color:#8a4b00;text-decoration-color:#b8890f}
+.speech-safety{margin:12px 0 18px;padding:10px 13px;border:1px dashed #c9a04a;border-radius:7px;background:#fffaf0;font-size:13px;line-height:1.82;color:#4a3a12;word-break:keep-all;overflow-wrap:anywhere;break-inside:avoid}
+.speech-safety b{color:#8a5a00}
+.speech-qa{margin:10px 0 13px;padding:2px 0 2px 14px;border-left:3px solid #8fa673;color:#26362a;font-size:14px;line-height:1.88;word-break:keep-all;overflow-wrap:anywhere}
+.speech-qa b{color:#1f3d2a}
+.speech-gloss{margin:12px 0 16px;padding:11px 14px;border:1px solid #c9d8c3;border-radius:8px;background:#f6faf4;break-inside:avoid}
+.speech-gloss-title{display:block;margin:0 0 6px;font-size:13px;font-weight:900;color:#2c5233}
+.speech-gloss ul{margin:0;padding:0 0 0 16px;list-style:none}
+.speech-gloss li{position:relative;margin:0 0 5px;font-size:13px;line-height:1.75;color:#2a3a2c;word-break:keep-all;overflow-wrap:anywhere}
+.speech-gloss li:before{content:'·';position:absolute;left:-11px;color:#6f8a5f;font-weight:900}
+.speech-gloss li b{color:#1f4426}
+.speech-gloss-foot{display:block;margin-top:6px;font-size:12px;color:#5c6b58}
+#document.font-large .speech-p{font-size:17px;line-height:2}
+#document.font-large .speech-emph{font-size:17px;line-height:1.96}
+#document.font-large .speech-safety{font-size:15.5px;line-height:1.9}
+#document.font-large .speech-qa{font-size:16.5px;line-height:1.95}
+#document.font-large .speech-gloss li{font-size:15px;line-height:1.85}
+#document.font-large .speech-gloss-title{font-size:15px}
+#document.font-large .speech-part-head{font-size:16px}
+@media(max-width:570px){.speech-p,.speech-emph{font-size:14px}.speech-emph{padding:9px 11px 9px 13px}.speech-part-head{gap:7px;font-size:13px}.speech-gloss{padding:10px 11px}}
+@media print{.speech-part{margin-bottom:8mm;break-inside:auto}.speech-part-head{border-top:1.6pt solid #355b3e;border-bottom:.6pt solid #9aa79a;color:#1c3322}.speech-emph{background:#fff3bf!important;border-left:2.4pt solid #a97800}.speech-safety{background:#fffdf5!important;border:.7pt dashed #b8890f}.speech-gloss{background:#f7faf6!important;border:.6pt solid #c3d2bd}}
+
+/* ===== 텔레프롬프터(프롬프터) 모드 ===== */
+.actions .btn-prompter{background:linear-gradient(180deg,#2b3d59 0%,#0e1726 100%);border-color:#0a1220;color:#fff;box-shadow:0 4px 0 #0a1220,0 8px 15px rgba(8,16,28,.24)}
+.actions .btn-prompter:hover:not(:disabled){background:linear-gradient(180deg,#35496a 0%,#111d30 100%)}
+.actions .btn-prompter:active:not(:disabled){box-shadow:0 1px 0 #0a1220,0 3px 7px rgba(8,16,28,.2)}
+body.tp-open{overflow:hidden}
+.tp-overlay{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;background:#0b0e14;color:#f8fafc;--tp-fs:46px;--tp-band:38%;font-family:"Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;overscroll-behavior:contain}
+.tp-overlay[hidden]{display:none!important}
+.tp-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:rgba(8,11,17,.97);border-bottom:1px solid rgba(255,255,255,.12);padding-top:max(8px,env(safe-area-inset-top))}
+.tp-bar.tp-bottom{border-bottom:0;border-top:1px solid rgba(255,255,255,.14);padding-bottom:max(8px,env(safe-area-inset-bottom));justify-content:flex-start}
+.tp-title{flex:1 1 190px;min-width:0;font-size:13px;font-weight:900;color:#ffe9a8;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp-title small{display:block;font-size:10.5px;font-weight:700;color:#9fb0c6;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp-overlay select.tp-jump{width:auto;max-width:44vw;min-width:0;padding:9px 10px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:#141c28;color:#f2f6fb;font-size:12.5px;font-weight:800}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:9px 13px;border:1px solid rgba(255,255,255,.3);border-radius:9px;background:rgba(255,255,255,.09);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;white-space:nowrap;line-height:1.2}
+.tp-btn:hover{background:rgba(255,255,255,.17)}
+.tp-btn:active{transform:translateY(1px)}
+.tp-btn:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+.tp-btn.tp-play{background:linear-gradient(180deg,#ffe27a,#f5c21f);border-color:#c99700;color:#231a00;min-width:106px}
+.tp-btn.tp-play:hover{background:linear-gradient(180deg,#ffe98f,#f7c92c)}
+.tp-btn.tp-play.is-playing{background:linear-gradient(180deg,#f7f9fc,#dfe6ef);border-color:#b9c4d1;color:#101a28}
+.tp-btn.tp-mini{min-width:44px;padding:8px 9px;font-size:15px}
+.tp-btn.tp-close{min-width:44px;padding:8px 11px;font-size:17px;background:rgba(255,255,255,.12)}
+.tp-group{display:inline-flex;align-items:center;gap:6px;padding:0 2px;min-width:0}
+.tp-opt-label{font-size:11.5px;font-weight:800;color:#a8b8ca;letter-spacing:.03em}
+.tp-val{font-size:11.5px;font-weight:800;color:#ffe9a8;white-space:nowrap}
+.tp-overlay input[type="range"]{width:110px;min-width:64px;padding:0;border:0;background:transparent;accent-color:#ffd54a;height:36px}
+.tp-hint{font-size:11px;color:#8ea0b4;font-weight:700}
+.tp-stage{position:relative;flex:1 1 auto;min-height:0;display:flex}
+.tp-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;outline:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.22) 0%,#000 24%,#000 76%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.22) 0%,#000 24%,#000 76%,rgba(0,0,0,.55) 100%)}
+.tp-scroll::-webkit-scrollbar{width:0;height:0}
+.tp-content{max-width:min(30em,94vw);margin:0 auto;padding:0 3vw;font-size:var(--tp-fs);line-height:1.7;font-weight:600;color:#f9fbfd;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
+.tp-band{position:absolute;left:50%;width:min(calc(var(--tp-fs) * 30),94vw);top:var(--tp-band);height:calc(var(--tp-fs) * 3.2);transform:translate(-50%,-50%);pointer-events:none;background:linear-gradient(180deg,rgba(255,214,102,.05),rgba(255,214,102,.12) 50%,rgba(255,214,102,.05));border-top:1px solid rgba(255,214,102,.46);border-bottom:1px solid rgba(255,214,102,.46)}
+.tp-band:before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,214,102,.5),transparent)}
+.tp-band-arrow{position:absolute;top:50%;transform:translateY(-50%);font-size:calc(var(--tp-fs) * .3);line-height:1;color:rgba(255,214,102,.8);text-shadow:0 0 8px rgba(255,214,102,.35)}
+/* 프롬프터 안에서 대본 요소를 어두운 배경·고대비·큰 글자로 재정의 */
+.tp-content .speech-part{margin:0 0 1.1em;padding:0;border:0}
+.tp-content .speech-part-head{font-size:.5em;line-height:1.5;letter-spacing:.04em;color:#a9bccd;border-top:2px solid rgba(255,214,102,.45);border-bottom:1px solid rgba(255,255,255,.14);padding:.55em 0;margin:0 0 .75em;font-weight:900}
+.tp-content .speech-part-head .speech-time{background:rgba(255,214,102,.18);color:#ffe9a8;font-size:1em;padding:.16em .75em;border-radius:999px}
+.tp-content .speech-p{font-size:1em;line-height:1.7;margin:0 0 .62em;color:#f9fbfd}
+.tp-content .speech-emph{background:rgba(255,205,60,.14);border-left:.16em solid #ffd54a;border-radius:0 .16em .16em 0;color:#fff7d6;font-weight:800;font-size:1em;line-height:1.62;padding:.42em .62em .46em .7em;margin:.55em 0 .75em;box-shadow:inset 0 0 0 1px rgba(255,214,102,.2)}
+.tp-content .speech-emph-lead{background:#ffd54a;color:#1b1300;font-size:.6em;padding:.16em .6em;border-radius:.22em;margin-right:.5em;font-weight:900;vertical-align:.08em}
+.tp-content .speech-num{color:#ffdf7a;text-decoration-color:rgba(255,223,122,.85);font-weight:900}
+.tp-content .speech-emph .speech-num{color:#ffe9a8;text-decoration-color:rgba(255,233,168,.85)}
+.tp-content .speech-safety{border-color:rgba(255,214,102,.42);background:rgba(255,214,102,.08);color:#f2e8cc;font-size:.72em;line-height:1.62;margin:.6em 0 .9em;padding:.5em .7em}
+.tp-content .speech-safety b{color:#ffd54a}
+.tp-content .speech-qa{border-left:.1em solid #9fc081;background:rgba(143,166,115,.1);color:#e9eff5;font-size:.94em;line-height:1.68;margin:.5em 0 .7em;padding:.35em .6em .35em .75em}
+.tp-content .speech-qa b{color:#cee6ae}
+.tp-content .speech-gloss{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.18)}
+.tp-content .speech-gloss-title{color:#d3e3c8;font-size:.68em}
+.tp-content .speech-gloss li{color:#e6edf3;font-size:.76em;line-height:1.6;margin:0 0 .35em}
+.tp-content .speech-gloss li b{color:#ffe9a8}
+.tp-content .speech-gloss-foot{color:#a3b4c6;font-size:.66em}
+.tp-content .scene{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.15);border-radius:.4em;margin:.9em 0 1.2em}
+.tp-content .scene-head{background:rgba(255,214,102,.14);color:#ffe9a8;font-size:.6em;line-height:1.45;font-weight:900;letter-spacing:.02em;padding:.6em .8em}
+.tp-content .scene-body{padding:.6em .8em .7em;background:transparent}
+.tp-content .cue{background:rgba(120,160,200,.12);border-left-color:#7ba7d6;color:#c8d8e8;font-size:.54em;line-height:1.55;padding:.45em .6em;margin:0 0 .6em}
+.tp-content .dialogue{border-left-color:#7ba7d6;border-left-width:.07em;padding-left:.6em;margin:.5em 0 .7em;font-size:.92em;line-height:1.7;color:#f5f9fc}
+.tp-content .dialogue .speaker{color:#ffd54a;font-size:.55em;margin:0 0 .15em -.95em;letter-spacing:.06em}
+.tp-content .student-line{border-left-color:#7fdca0;background:rgba(22,163,74,.12)}
+.tp-content .answer-line{border-left-color:#c4a6ff;background:rgba(124,58,237,.14)}
+.tp-content .transition{border-color:rgba(255,255,255,.28);color:#c8d8e8;font-size:.54em;padding:.45em .6em}
+.tp-content .screenplay-note{color:#c8d8e8;background:rgba(255,255,255,.05);border-left-color:#ffd54a;font-size:.58em}
+@media(max-width:900px){.tp-hint{display:none}}
+@media(max-width:570px){
+  .tp-bar{padding:7px 9px;gap:6px}
+  .tp-title{flex:1 1 auto;font-size:12px}
+  .tp-title small{display:none}
+  .tp-btn.tp-close{order:2}
+  .tp-overlay select.tp-jump{flex:1 1 100%;order:3;max-width:none;font-size:12px;padding:9px 8px}
+  .tp-btn{font-size:12.5px;padding:8px 10px;min-height:42px}
+  .tp-btn.tp-play{min-width:94px}
+  .tp-opt-label{display:none}
+  .tp-val{display:none}
+  .tp-overlay input[type="range"]{width:84px}
+  .tp-hint{display:none}
+  .tp-content{padding:0 4vw}
+}
+@media print{.tp-overlay{display:none!important}body.tp-open{overflow:visible}}
+
+/* ===== 생성 대본 직접 수정(편집) 모드 ===== */
+.actions .btn-edit{background:linear-gradient(180deg,#fff3cf 0%,#f2d488 100%);border-color:#b8890f;color:#4a3300;box-shadow:0 4px 0 #b8890f,0 8px 15px rgba(120,86,10,.18)}
+.actions .btn-edit:hover:not(:disabled){background:linear-gradient(180deg,#fff7de 0%,#f0cd74 100%);box-shadow:0 5px 0 #a87a08,0 10px 18px rgba(120,86,10,.2)}
+.actions .btn-edit:active:not(:disabled){box-shadow:0 1px 0 #a87a08,0 3px 7px rgba(120,86,10,.16)}
+.actions .btn-edit.is-editing{background:linear-gradient(180deg,#4d8358 0%,#2f5a38 100%);border-color:#23482d;color:#fff;box-shadow:0 4px 0 #23482d,0 8px 15px rgba(20,48,30,.22)}
+.actions .btn-revert{background:linear-gradient(180deg,#ffffff 0%,#e7e9ee 100%);border-color:#9aa3ad;color:#4b5563;box-shadow:0 4px 0 #9aa3ad,0 8px 15px rgba(51,65,85,.14)}
+.actions .btn-revert:hover:not(:disabled){background:linear-gradient(180deg,#fff 0%,#dde1e8 100%)}
+.actions .btn[hidden]{display:none!important}
+.edit-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:10px 13px;border:2px dashed #c99500;border-radius:9px;background:linear-gradient(135deg,#fffbdc,#fff3c4);color:#4b3500;font-size:12.5px;font-weight:800;line-height:1.5;scroll-margin-top:calc(var(--awt-header-height,0px) + 12px)}
+.edit-bar[hidden]{display:none!important}
+.edit-bar .edit-bar-icon{flex:0 0 auto;font-size:16px}
+.edit-bar .edit-bar-text{flex:1 1 240px;min-width:0}
+.edit-bar .edit-bar-text b{display:block;color:#7a5300;font-size:13px}
+.edit-bar .edit-bar-text span{font-weight:700;color:#5b4700}
+.edit-bar .edit-bar-done{flex:0 0 auto;border:1px solid #23482d;border-bottom-width:3px;border-radius:8px;background:linear-gradient(180deg,#4d8358,#2f5a38);color:#fff;font-weight:900;font-size:13px;padding:8px 14px;min-height:40px;cursor:pointer}
+.edit-bar .edit-bar-done:hover{filter:brightness(1.06)}
+.edit-bar .edit-bar-done:active{transform:translateY(1px);border-bottom-width:1px}
+.edit-bar .edit-bar-done:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+#document.editing{outline:3px dashed #c99500;outline-offset:-3px;background:#fffdf6;box-shadow:0 0 0 4px rgba(244,197,66,.2),var(--shadow);cursor:text}
+#document.editing:focus,#document.editing:focus-within{outline-color:#b98208}
+#document.editing .speech-emph,#document.editing .speech-part,#document.editing .doc-section,#document.editing .timeline td{caret-color:#b98208}
+#document.editing ::selection{background:rgba(244,197,66,.45)}
+@media(max-width:570px){.edit-bar{font-size:12px;padding:9px 11px}.edit-bar .edit-bar-done{width:100%;order:3}}
+@media print{.edit-bar{display:none!important}#document.editing{outline:0!important;box-shadow:none!important;background:#fff!important;cursor:auto}}
+</style></head>
+<body>
+<header class="top"><div class="brand"><div class="badge">AWT</div><div><h1>FY27 AWT 1인 강의형 교관 대본 생성기</h1><p>지도판독 · CBRN 방어 · 응급처치 | 실제 낭독용 교관 상세본</p></div></div><div class="notice">본 사이트는 KSC 28중대 AWT 교관을 위한 교육준비용 초안 생성기입니다. 교육 시행 전 현행 교육지침, 부대 SOP, 안전지침 및 승인된 평가기준을 담당 교관이 최종 확인하십시오.</div></header>
+<main class="app"><aside class="side card"><div class="required-panel"><div class="required-heading">01 교육분야 선택 <span class="required-badge">필수 입력</span></div><label for="areaFilter">교육분야</label><select id="areaFilter" onchange="changeArea()"><option value="지도판독">MAP READING</option><option value="CBRN 방어">CBRN DEFENSE</option><option value="응급처치">FIELD FIRST AID</option></select></div><label for="search">세부항목 검색</label><input id="search" placeholder="과제번호 또는 세부항목명" oninput="renderTaskList()"><div class="task-count" id="taskCount"></div><div class="task-list" id="taskList"></div></aside>
+<section class="workspace"><div class="awt-theme-band" aria-label="AWT training theme"><div class="theme-card map-theme"><b>MAP READING</b><span>GRID · TERRAIN · DISTANCE</span></div><div class="theme-card cbrn-theme"><b>CBRN DEFENSE</b><span>PROTECT · DETECT · DECONTAMINATE</span></div><div class="theme-card aid-theme"><b>FIELD FIRST AID</b><span>ASSESS · TREAT · MOVE</span></div></div><div class="controls card">
+<div class="grid identity-grid">
+  <div class="required-panel script-option-panel">
+    <div class="required-heading">대본 옵션 <span class="required-badge">필수 입력</span></div>
+    <label for="scriptMode">출력 형식 선택</label>
+    <select id="scriptMode" onchange="clearDocument('대본 옵션이 변경되었습니다. <b>교육분야 전체 대본 생성</b>을 눌러 새 형식을 반영하십시오.')"><option value="speech" selected>연설문·연속 낭독형 (강조·반복)</option><option value="dialogue">실질적 대화형 대본</option><option value="brief">간략 지침형</option><option value="interactive">상호작용·문답형</option><option value="practice">시범·실습 중심형</option><option value="rehearsal">평가·리허설형</option></select>
+    <div class="small option-help">교관 숙련도와 교육 목적에 맞는 출력 형식을 선택합니다.</div>
+  </div>
+  <div class="identity-panel">
+    <div class="identity-field"><label for="instructor">교관 성명/직책</label><input id="instructor" placeholder="예: OOO 교관"></div>
+    <div class="identity-field audience-field"><label for="audience">교육 대상 <span class="small">(직접 수정 가능)</span></label><input id="audience" value="28중대 KSC대원" placeholder="예: 28중대 KSC대원"></div>
+  </div>
+  <div class="date-panel"><label for="trainingDate">교육일자</label><input id="trainingDate" type="date"></div>
+</div>
+<div class="required-panel required-time-panel"><div class="required-heading">교육시간 설정 <span class="required-badge">필수 입력</span></div><div class="subhead">선택 교육분야 전체 교육시간 <span class="small">(10분 단위 선택 또는 직접 입력)</span></div>
+<div class="total-time"><div><label for="topicTimeSelect">시간 선택</label><select id="topicTimeSelect" onchange="syncTopicTime('select')"></select></div><div><label for="topicTimeCustom">직접 입력(분)</label><input id="topicTimeCustom" type="number" min="0" step="10" placeholder="예: 120" oninput="syncTopicTime('custom')"></div><div class="sum" id="topicSummary"></div></div>
+</div>
+<div class="detail-wrap" id="detailWrap"><div class="subhead">세부항목별 교육시간</div><div class="detail-input-notice" role="note"><span class="notice-badge">선택 입력</span><div><strong>필수입력사항이 아닙니다.</strong><span>비워둔 세부항목은 전체 교육시간의 남은 시간을 기준으로 5분 단위로 자동 배정됩니다. 체크를 해제한 과제는 시간 계산과 대본에서 제외됩니다.</span></div></div><div id="detailRows"></div><div class="sum" id="detailSummary"></div></div>
+<label for="localNote">현장 반영사항 (선택)</label><textarea id="localNote" placeholder="예: 교육장소, 장비 수량, 부대 SOP상 강조사항"></textarea>
+<div class="actions"><button class="btn btn-3d btn-generate" onclick="generateDocument()">교육분야 전체 대본 생성</button><button class="btn alt btn-3d btn-save" id="copyScriptBtn" onclick="copyScriptText()" disabled>대본 텍스트 복사</button><button class="btn alt btn-3d btn-prompter" id="prompterBtn" disabled>📺 프롬프터로 보기</button><button class="btn alt btn-3d btn-edit" id="editScriptBtn" onclick="toggleScriptEdit()" aria-pressed="false" disabled>✏️ 대본 수정</button><button class="btn alt btn-3d btn-revert" id="revertScriptBtn" onclick="revertScriptEdit()" hidden>↺ 수정 전으로 되돌리기</button><button class="btn alt btn-3d btn-save script-tools" id="fontToggleBtn" onclick="toggleFontSize()" aria-pressed="false">글자 크게</button><button class="btn alt btn-3d btn-print" id="printScriptBtn" onclick="printGeneratedScript()" disabled>생성 대본 인쇄 또는 PDF 저장</button><button class="btn alt btn-3d btn-save" onclick="downloadHtml()">도구 HTML 저장</button></div><p class="output-help">※ <b>생성 대본 인쇄 또는 PDF 저장</b>을 누르면 새 창을 열지 않고 현재 페이지에서 대본만 인쇄합니다. 브라우저 인쇄 창에서 프린터 또는 ‘PDF로 저장’ 등 사용 가능한 출력 대상을 선택합니다.</p></div>
+<div class="edit-bar" id="editBar" hidden role="status" aria-live="polite"><span class="edit-bar-icon" aria-hidden="true">✏️</span><div class="edit-bar-text"><b>대본 수정 중</b><span>본문을 눌러 문장을 고치거나 새 문장을 추가·삭제할 수 있습니다. 고친 내용은 복사·인쇄·프롬프터에 그대로 반영되고, 대본을 새로 생성하거나 시간을 바꾸면 초기화됩니다.</span></div><button class="edit-bar-done" id="editBarDone" type="button" onclick="toggleScriptEdit()">✅ 수정 완료</button></div>
+<article class="document card" id="document"><div class="empty">왼쪽에서 교육분야를 선택하고 전체 및 세부항목별 시간을 입력한 뒤 <b>교육분야 전체 대본 생성</b>을 누르십시오.</div></article></section></main>
+<div class="tp-overlay" id="tpOverlay" hidden role="dialog" aria-modal="true" aria-label="텔레프롬프터">
+  <div class="tp-bar tp-top">
+    <div class="tp-title"><span id="tpTitleMain">FY27 AWT 대본</span><small id="tpTitleSub"></small></div>
+    <select class="tp-jump" id="tpJump" aria-label="과제 바로가기"><option value="">과제 바로가기 ▾</option></select>
+    <button class="tp-btn tp-close" id="tpClose" type="button" aria-label="프롬프터 닫기" title="닫기 (ESC)">✕</button>
+  </div>
+  <div class="tp-stage">
+    <div class="tp-scroll" id="tpScroll" tabindex="0">
+      <div class="tp-content" id="tpContent"></div>
+    </div>
+    <div class="tp-band" aria-hidden="true"><span class="tp-band-arrow" style="left:6px">▶</span><span class="tp-band-arrow" style="right:6px">◀</span></div>
+  </div>
+  <div class="tp-bar tp-bottom">
+    <button class="tp-btn tp-play" id="tpPlay" type="button" aria-pressed="false">▶ 재생</button>
+    <div class="tp-group">
+      <span class="tp-opt-label">속도</span>
+      <button class="tp-btn tp-mini" id="tpSpeedDown" type="button" aria-label="스크롤 속도 낮추기">−</button>
+      <input id="tpSpeed" type="range" min="1" max="15" step="1" value="6" aria-label="스크롤 속도">
+      <button class="tp-btn tp-mini" id="tpSpeedUp" type="button" aria-label="스크롤 속도 높이기">+</button>
+      <span class="tp-val" id="tpSpeedVal">6 · 보통 빠름</span>
+    </div>
+    <div class="tp-group">
+      <span class="tp-opt-label">글자</span>
+      <button class="tp-btn tp-mini" id="tpFontDown" type="button" aria-label="글자 작게">가−</button>
+      <button class="tp-btn tp-mini" id="tpFontUp" type="button" aria-label="글자 크게">가+</button>
+      <span class="tp-val" id="tpFontVal">46px</span>
+    </div>
+    <button class="tp-btn" id="tpHome" type="button">⤒ 처음으로</button>
+    <span class="tp-hint">스페이스: 재생/일시정지 · ESC: 닫기</span>
+  </div>
+</div>
+<script>
+const tasks=[
+{id:'071-COM-1000',area:'지도판독',title:'군사지도 상 주변 정보 및 기호 식별',standard:'군사지도 가장자리의 주변 정보와 기본 기호를 식별하고, 지도 활용에 필요한 정보를 설명한다.',equipment:['군사지도','지도 보호용 커버','필기구','포인터 또는 화면 투사자료'],steps:[['도입','교육생에게 군사지도는 단순한 그림이 아니라 위치·거리·방향·지형 정보를 통합한 도구임을 설명한다.'],['핵심 설명','도엽명, 도엽번호, 축척, 계열명·계열번호, 판번호, 인근도엽표, 편각도표, 도표척도, 간곡선, 범례 등 지도 주변 정보를 지목하며 설명한다.'],['색상·기호 시범','흑색·청색·갈색·녹색·적색·적갈색의 기본 색상과 대표 기호를 실제 지도에서 식별하게 한다.'],['확인 실습','교육생에게 임의의 지도 주변 정보 5개와 기본색 3개를 지목하게 하고 의미를 답하게 한다.']],questions:[['군사지도상 청색은 일반적으로 무엇을 표시하는가?','하천·호수·해양 등 물과 관련된 지형지물을 표시한다.'],['인근 지역의 지도를 확인하려면 어디를 참고하는가?','지도 가장자리의 인근도엽표를 참고한다.'],['축척은 교육생에게 어떤 정보를 제공하는가?','지도상의 거리와 실제 지상 거리의 관계를 제공한다.']],checks:['지도 주변 정보의 주요 항목을 식별하였다.','기본 색상과 해당 의미를 설명하였다.','범례와 인근도엽표의 활용 목적을 설명하였다.'],safety:'지도 판독 기준과 부대에서 사용하는 지도·좌표 체계는 현행 교육지침과 부대 SOP를 우선 적용한다.'},
+{id:'071-COM-1001',area:'지도판독',title:'지도 상 지형지물 식별',standard:'군사지도에서 자연 및 인공 지형지물을 식별하고, 등고선과 지형의 관계를 설명한다.',equipment:['군사지도','지형 모형 또는 지형지물 그림','필기구','포인터'],steps:[['도입','“지형을 읽는 능력은 이동, 엄폐·은폐, 관측 및 경로 선택의 기초입니다.”라고 교육목적을 제시한다.'],['핵심 설명','등고선의 의미와 간곡선, 고도 변화, 융기선 개념을 설명한다. 능선과 융기선 용어를 혼용하지 않도록 강조한다.'],['식별 시범','지도 또는 도해를 이용하여 주요 자연·인공 지형지물을 하나씩 지목하고, 교육생이 명칭과 특징을 말하게 한다.'],['확인 실습','교육생에게 지형지물 그림과 지도상의 표현을 연계하여 설명하게 한다.']],questions:[['등고선은 무엇을 표현하는가?','동일한 고도를 연결한 선으로, 지형의 높낮이와 형상을 표현한다.'],['지도에서 지형지물을 식별할 때 함께 확인해야 할 정보는 무엇인가?','등고선, 색상, 기호, 범례 및 주변 지형과의 관계를 함께 확인한다.']],checks:['등고선과 지형 높낮이의 관계를 설명하였다.','제시된 지형지물을 지도에서 식별하였다.','지도 기호·색상과 지형 특징을 연계하였다.'],safety:'실제 야외 적용 시 이동·안전 통제와 현장 위험요소는 별도 교육통제계획에 따라 관리한다.'},
+{id:'071-COM-1002',area:'지도판독',title:'군사지도 상 격자 좌표 결정',standard:'격자방안의 좌표를 결정하고, 좌표자·각도기 또는 방안척의 유무에 따라 좌표를 산출한다.',equipment:['군사지도','좌표자 또는 방안척','각도기(가용 시)','필기구'],steps:[['도입','“좌표는 오른쪽을 먼저 읽고, 그다음 위를 읽습니다.”라는 핵심 원칙을 제시한다.'],['핵심 설명','목표지점이 속한 격자방안을 선택하고, 북-남 격자선과 동-서 격자선을 순서대로 읽는 방법을 설명한다. 자릿수가 많을수록 정확도가 높아짐을 강조한다.'],['시범','교관이 지도상 지점을 하나 선정하여 격자선 판독부터 좌표 기록까지 전 과정을 천천히 시범 보인다.'],['도구 적용','좌표자·방안척을 활용하는 경우와 미보유 상태에서 추정하는 경우를 비교하여 설명한다.'],['확인 실습','교육생 각자에게 다른 지점을 부여하여 좌표를 산출하게 하고, 판독 순서와 결과를 구두로 확인한다.']],questions:[['군사지도에서 좌표를 읽는 기본 순서는 무엇인가?','오른쪽 방향을 먼저 읽고, 그다음 위 방향을 읽는다.'],['좌표 숫자의 자릿수가 많아질수록 무엇이 달라지는가?','표시되는 위치의 정확도가 높아진다.'],['100,000미터 격자 식별부호는 어디서 확인하는가?','지도 가장자리의 격자 참조표에서 확인한다.']],checks:['목표지점이 포함된 격자방안을 정확히 선택하였다.','오른쪽-위 순서로 격자선을 판독하였다.','도구 유무에 맞게 좌표를 산출하였다.','좌표의 정확도와 자릿수 관계를 설명하였다.'],safety:'좌표 체계, 기준점 및 보고 양식은 해당 임무·훈련의 승인된 절차를 사용한다.'},
+{id:'071-COM-1008',area:'지도판독',title:'지도 상 거리 측정',standard:'지도 축척을 식별하고 지도상의 두 지점 사이 직선거리와 곡선거리를 측정한다.',equipment:['군사지도','직선 가장자리 종이 또는 자','끈 또는 종이 띠','필기구'],steps:[['도입','“거리 측정은 이동시간·보급·경로 선택 판단의 기초입니다.”라고 목적을 설명한다.'],['축척 확인','도표척도와 축척을 확인하고, 지도상의 길이를 실제 거리로 환산하는 원리를 설명한다.'],['직선거리 시범','종이의 직선 가장자리를 시작점과 끝점에 정렬하고 표시한 뒤 도표척도로 환산한다.'],['곡선거리 시범','끈 또는 접은 종이 띠를 경로에 따라 이동시키며 거리 표시를 누적한 뒤 환산한다.'],['확인 실습','교육생에게 직선거리 1개, 곡선거리 1개를 측정하게 하고 측정 과정과 결과를 발표하게 한다.']],questions:[['거리 측정 전에 가장 먼저 확인할 지도 정보는 무엇인가?','지도 축척 또는 도표척도이다.'],['곡선거리 측정에 활용할 수 있는 간단한 도구는 무엇인가?','끈, 종이 띠 또는 접을 수 있는 종이 가장자리 등을 사용할 수 있다.']],checks:['지도 축척을 식별하였다.','두 지점 간 직선거리를 올바르게 환산하였다.','곡선 경로를 따라 측정하고 환산하였다.'],safety:'지상거리 환산값은 지형·고도·장애물에 따른 실제 이동거리와 다를 수 있음을 교육한다.'},
+{id:'031-COM-1010',area:'CBRN 방어',title:'개인 방독면 정비',standard:'지급된 개인 방독면과 관련 장비를 점검·정비하고, 결함을 발견하면 정해진 절차에 따라 기록·보고한다.',equipment:['개인 방독면','휴대주머니','정화통','TM 또는 승인된 정비기준','DA Form 5988-E 등 부대 지정 양식'],steps:[['도입','방독면은 지급 장비의 상태 확인과 예방정비가 생존성과 직결된다는 점을 강조한다.'],['점검 설명','마스크 본체, 렌즈, 스트랩, 밸브, 음수 장치, 정화통, 휴대주머니의 상태를 순서대로 설명한다.'],['시범','교관이 장비를 분해하지 않는 범위에서 외관·기능 점검을 시범 보이고, 훼손된 정화통은 사용하지 않는다는 원칙을 강조한다.'],['기록·보고','결함 발견 시 부대가 지정한 정비·보고 절차 및 양식에 따라 기록하고 책임자에게 보고하도록 설명한다.'],['확인 실습','교육생이 자신의 장비 또는 훈련용 장비를 점검하고 발견사항을 보고하게 한다.']],questions:[['방독면 예방정비 점검은 무엇을 기준으로 실시하는가?','승인된 기술교범 및 부대 정비절차를 기준으로 실시한다.'],['결함이 발견된 장비는 어떻게 조치하는가?','사용을 중지 또는 제한하고, 정해진 양식과 절차에 따라 기록·보고한다.']],checks:['주요 구성품을 순서대로 점검하였다.','훼손·오염·결함 여부를 식별하였다.','결함 발견 시 기록·보고 절차를 설명하였다.'],safety:'정화통 교체주기와 정비 기준은 장비별 최신 기술교범 및 부대 지침으로 최종 확인한다.'},
+{id:'031-COM-1004',area:'CBRN 방어',title:'방독면을 이용한 화생방 오염 방어',standard:'개인 방독면을 신속히 착용하고, 밀폐와 내부 오염 공기 배출을 확인한 후 보호장비를 갖추고 임무를 지속한다.',equipment:['개인 방독면','휴대주머니','헬멧','보호안경 및 지정 보호장비','훈련용 타이머'],steps:[['도입','교육목표와 시간 기준을 설명하고, 콘택트렌즈 및 훼손된 정화통 사용 제한 등 장비 안전 유의사항을 강조한다.'],['시범 전 설명','숨 멈추기·눈 감기, 헬멧 처리, 휴대주머니 개방, 마스크 착용, 머리끈 조임의 순서를 구두로 안내한다.'],['시범','교관이 정해진 시간 기준 내 착용 과정을 시범 보인다. 이어서 공기 배출과 밀폐 점검을 시범 보인다.'],['경보·지속 행동','부대 절차에 따른 경보 전파, 휴대주머니 정리, 헬멧과 보호장비 착용, 임무 지속 원칙을 설명한다.'],['반복 실습','교육생이 타이머 하에서 반복 수행하고, 교관은 착용 순서·밀폐·안전조치를 관찰한다.']],questions:[['방독면은 몇 초 이내에 착용하는가?','핸드북 기준 9초 이내이다.'],['방독면 내부의 공기를 불어내는 이유는 무엇인가?','내부에 남아 있을 수 있는 오염 공기나 이물질을 배출하기 위해서이다.'],['방독면 착용 중 헬멧이 떨어지면 어떻게 하는가?','방독면 착용을 우선 계속한다.']],checks:['정해진 순서로 방독면을 착용하였다.','내부 공기 배출과 밀폐 점검을 수행하였다.','경보 전파 및 보호장비 착용 절차를 이해하였다.','정해진 시간 기준을 충족하였다.'],safety:'시간 기준과 착용 절차는 실제 사용 장비의 현행 기술교범 및 승인된 부대 SOP와 교차 확인한다.'},
+{id:'031-COM-1007',area:'CBRN 방어',title:'생화학 위험 및 공격 대응',standard:'생화학 공격 위험 또는 공격 상황에서 개인보호 조치, 즉각적 피부 제독, MOPP 4 단계 및 수분섭취 등 필요한 절차를 수행한다.',equipment:['MOPP 장비','개인 방독면','RSDL','M8/M9 탐지지','해독 세트(훈련용)','훈련용 타이머'],steps:[['도입','생화학 위험 상황에서는 경보 인지 후 개인보호·제독·보호태세 전환이 시간에 민감한 조치임을 설명한다.'],['시간 기준 제시','핸드북의 방독면, 노출 피부 제독 및 MOPP 4 전환 기준을 제시한다.'],['보호조치 시범','엄폐 후 승인된 절차에 따라 즉각적 피부 제독, MOPP 4 전환, 개인보호장비 재정렬을 시범 보인다.'],['음수 시범','장비 종류에 맞는 음수 장치 및 어댑터를 확인하고, 방독면을 분리하지 않고 수분을 섭취하는 원칙을 설명한다.'],['확인 실습','교육생이 시간제한 조건에서 개인보호 절차를 수행하고 교관이 단계별 누락 여부를 확인한다.']],questions:[['MOPP 4 단계는 몇 분 이내에 착용해야 하는가?','핸드북 기준 8분 이내이다.'],['노출된 피부 제독은 몇 분 이내에 실시해야 하는가?','핸드북 기준 1분 이내이다.'],['화생방 공격상황을 인지했을 때 우선적으로 고려할 개인보호 조치는 무엇인가?','승인된 절차에 따라 방독면 등 개인보호장비를 신속히 착용하고 위험을 전파한다.']],checks:['위험 인지 후 개인보호 조치 순서를 설명하였다.','제독 및 MOPP 4 전환의 시간 기준을 이해하였다.','음수 장치와 어댑터의 호환성을 확인하였다.','장비를 분리하지 않고 수분섭취 원칙을 설명하였다.'],safety:'해독제·의약품 관련 조치는 교육용 설명에 한정하며, 실제 투여·사용은 승인된 의무지침과 의료권한에 따른다.'},
+{id:'031-COM-1013',area:'CBRN 방어',title:'방사선 위험 대응',standard:'방사선 위험의 징후를 인지하고, 호흡기·신체 보호, 위험 전파, 대피 및 기본 제독 조치를 수행한다.',equipment:['개인 보호장비','방독면 또는 호흡기 보호구','개인용 선량계(교육용)','방사선 탐지기(교육용)','훈련용 표지'],steps:[['도입','방사선 위험은 눈에 보이지 않을 수 있으므로 경고표지, 파손시설, 계측기 이상반응 등 징후 인지가 중요함을 설명한다.'],['위험 인지','대표 징후를 제시하고, 이상 징후 발견 시 추정이나 접근 대신 경보·이격·보고가 우선임을 강조한다.'],['보호·대피 시범','호흡기와 신체 보호를 하고, 주변 인원에게 위험을 전파하며 위험지점에서 이격하는 절차를 시범 보인다.'],['제독·사후조치','오염 가능성이 있는 장비·의복·신체에 대해 승인된 제독 및 모니터링 절차를 따르도록 설명한다.'],['확인 실습','상황카드를 제시하여 교육생이 위험징후, 즉시조치, 보고사항을 순서대로 답하게 한다.']],questions:[['방사선 위험의 잠재적 징후는 무엇인가?','방사선 경고표지, 파손건물 내부의 이상 장비, 비정상적 계측기 반응, 주변 인원의 급작스러운 이상 증상 등이 있다.'],['위험 발견 시 주변 인원에게 해야 할 조치는 무엇인가?','위험을 전파하고 승인된 절차에 따라 위험지점에서 이격·대피하도록 한다.']],checks:['방사선 위험 징후를 식별하였다.','호흡기·신체 보호의 필요성을 설명하였다.','위험 전파와 이격·대피 절차를 설명하였다.'],safety:'이격거리, 선량관리, 제독 및 의료조치는 현장 지휘통제와 CBRN/의무 담당자의 최신 지침을 적용한다.'},
+{id:'081-COM-1001',area:'응급처치',title:'전술적 전투 부상자 처치 수행',standard:'정확한 절차에 따라 부상자를 평가하고, 출혈·기도·호흡·기타 생명위협 상태를 우선순위에 따라 확인·처치한다.',equipment:['훈련용 IFAK','훈련용 지혈대','장갑·고글','훈련용 DD1380','훈련용 마네킹 또는 역할자'],steps:[['도입','“응급처치는 상황 인식과 안전이 우선이며, 적 위협·은폐·엄폐 및 임무 상황을 함께 고려합니다.”라고 설명한다.'],['우선순위 설명','부상자 상태 확인, 출혈 확인·통제, 자세 및 기도 확보, 호흡·흉상 확인, 기타 부상 처치 순서를 설명한다.'],['시범','교관이 역할자 또는 마네킹으로 초기 평가부터 처치 우선순위까지 시범 보인다.'],['구두평가','AVPU 의식수준 및 생명위협 출혈에 관한 질문을 실시한다.'],['확인 실습','교육생이 상황카드에 따라 평가 순서를 말하고, 필요한 처치를 식별하게 한다.']],questions:[['AVPU는 무엇을 의미하는가?','Alert, Verbal, Pain, Unconscious로 의식수준을 확인하는 체계이다.'],['전투 상황에서 생존에 큰 위협이 되는 부상 중 하나는 무엇인가?','통제되지 않은 심각한 출혈이다.'],['부상자 평가의 우선순위는 무엇인가?','상황과 안전을 고려하여 출혈 통제, 기도, 호흡 및 기타 생명위협 상태를 순서대로 확인한다.']],checks:['부상자 평가의 우선순위를 설명하였다.','AVPU 체계를 설명하였다.','생명위협 출혈 발견 시 처치 우선 원칙을 적용하였다.','개인 보호장비 및 현장 안전을 고려하였다.'],safety:'실제 처치와 의무후송은 승인된 TCCC/의무 지침, 의료감독, 현장 지휘통제 절차를 따른다.'},
+{id:'081-COM-1002',area:'응급처치',title:'지혈 처치',standard:'지혈대, 응급 붕대 또는 기타 지정 장비를 사용하여 생명위협 출혈을 통제하고 필요한 기록을 수행한다.',equipment:['훈련용 지혈대(CAT 등)','응급 붕대','거즈 또는 컬릭스','장갑·고글','훈련용 기록지'],steps:[['도입','개인 보호장비를 착용하고, 생명위협 출혈을 먼저 확인·통제한다는 원칙을 설명한다.'],['지혈대 시범','상처 위쪽 적절한 위치에 지혈대를 적용하고, 밴드를 충분히 조인 뒤 윈들러스를 감아 고정하는 순서를 시범 보인다.'],['효과 확인','출혈 통제 여부와 말단 맥박 등을 확인하고, 필요시 추가 지혈대 적용을 고려하는 원칙을 설명한다.'],['기록·고정','적용 시간과 T 표시, 고정 및 기록 절차를 시범 보인다.'],['반복 실습','교육생이 시간 기준 내 반복 실습하고, 교관은 위치·장력·고정·기록을 평가한다.']],questions:[['지혈대 적용 후 무엇을 확인해야 하는가?','출혈 통제 여부와 말단 맥박 등 효과를 확인한다.'],['출혈 또는 맥박이 계속되면 어떻게 하는가?','지혈대가 충분히 조여졌는지 확인하고, 승인된 절차에 따라 추가 지혈대 적용을 고려한다.'],['적용 후 기록해야 할 사항은 무엇인가?','지혈대 적용 시간 및 지정된 처치 기록을 남긴다.']],checks:['개인 보호장비를 착용하였다.','지혈대를 적절한 위치에 적용하였다.','출혈 통제와 맥박을 확인하였다.','장비를 고정하고 적용 시간을 기록하였다.'],safety:'실제 환자 처치는 현행 의무지침·의료감독을 따르며, 교육 중 훈련용 장비와 안전한 역할자만 사용한다.'},
+{id:'081-COM-1004',area:'응급처치',title:'기도 관리 처치',standard:'부상자의 기도를 평가하고, 적절한 기도 개방 방법 및 비강인두관 사용 여부를 판단한다.',equipment:['훈련용 마네킹','비강인두관 훈련장비','윤활제(훈련용)','장갑·고글'],steps:[['도입','기도 평가는 부상자의 반응과 호흡 상태를 관찰하며, 목·척추 손상 가능성을 고려해야 함을 설명한다.'],['기도 개방 설명','두부 후굴법과 하악 견인법을 설명하고, 척추·목 부상이 의심되면 머리 기울이기/턱 들어올리기를 피해야 함을 강조한다.'],['호흡 확인 시범','기도가 열린 자세를 유지한 상태에서 흉복부 관찰, 호흡음 청취, 공기 흐름 감지 등을 시범 보인다.'],['NPA 판단','비강인두관 사용이 필요한 경우와 사용하지 말아야 하는 경우를 설명한다.'],['확인 실습','교육생이 마네킹에서 기도개방과 호흡 확인을 시연하고, 상황카드에 대해 NPA 사용 여부를 답하게 한다.']],questions:[['부상자의 기도개방 방법에는 무엇이 있는가?','두부 후굴법과 하악 견인법이 있다.'],['척추나 목 부상이 의심될 때 피해야 할 방법은 무엇인가?','머리 기울이기/턱 들어올리기 방법은 피한다.'],['비강인두관 사용을 피해야 하는 상황의 예는 무엇인가?','귀 또는 코로 맑은 액체가 나오거나, 양쪽 콧구멍으로 삽입이 불가능한 경우 등이다.']],checks:['상황에 맞는 기도개방 방법을 선택하였다.','호흡 확인 절차를 설명·시연하였다.','NPA 사용 및 금기 상황을 식별하였다.'],safety:'삽입술은 승인된 훈련장비·의무교육 체계 및 자격 범위 내에서만 실시한다.'},
+{id:'081-COM-1003',area:'응급처치',title:'밀폐 드레싱 적용',standard:'개방성 흉부 상처에 대해 적절한 밀폐 드레싱을 적용하고, 호흡 상태를 지속적으로 관찰한다.',equipment:['훈련용 밀폐 드레싱','훈련용 IFAK','장갑·고글','훈련용 마네킹 또는 역할자'],steps:[['도입','흉부 개방 상처는 호흡 상태 악화 가능성이 있으므로 신속한 평가와 밀폐가 중요함을 설명한다.'],['준비','개인 보호장비 착용, 상처 노출·확인 시 유의사항을 설명한다. 화학전 환경 또는 의복이 상처에 붙은 경우의 제한사항을 강조한다.'],['시범','부상자가 숨을 내쉰 상태에서 상처 가장자리보다 충분히 큰 밀폐 재료로 입구 상처를 덮는 절차를 시범 보인다.'],['출구 상처 확인','부상자 자세 변경 또는 앉은 자세에서 출구 상처를 확인하고 필요시 동일하게 처치한다.'],['재평가','호흡곤란, 청색증, 불안정 징후를 관찰하고 필요시 드레싱 상태를 조정하는 원칙을 설명한다.']],questions:[['밀폐 드레싱은 언제 적용하는가?','개방성 흉부 상처가 의심되거나 확인된 경우 승인된 절차에 따라 적용한다.'],['처치 중 호흡곤란과 청색증이 나타나면 무엇을 고려하는가?','드레싱 상태를 재평가하고, 승인된 절차에 따라 조정 또는 재적용을 고려한다.'],['상처 입구 외에 확인해야 할 것은 무엇인가?','관통 출구 상처 여부를 확인한다.']],checks:['개인 보호장비를 착용하였다.','상처와 출구 상처 여부를 확인하였다.','적절한 크기의 밀폐 드레싱을 적용하였다.','처치 후 호흡 상태를 재평가하였다.'],safety:'흉부 손상은 응급 의학적 상태이다. 실제 상황에서는 의무지원 요청과 승인된 응급처치 지침을 즉시 적용한다.'},
+{id:'081-COM-1046',area:'응급처치',title:'부상자 집결지 이동',standard:'전술적 상황과 부상자 상태를 고려하여 적절한 부상자 이동 방법을 선택하고 안전하게 집결지로 이동한다.',equipment:['훈련용 들것 또는 SKED','구조 스트랩','판초','훈련용 마네킹 또는 역할자','장갑·고글'],steps:[['도입','부상자 후송은 구조자·부상자·주변 위협을 함께 고려하여 가장 안전하고 효과적인 방법을 선택하는 과정임을 설명한다.'],['방법 설명','2인 운반, 배낭식 운반, 장비 보조 끌기, 판초 끌기 등의 특징과 적용 여건을 설명한다.'],['선택 시범','지형, 거리, 부상자 상태, 장비 유무를 제시하고 어떤 이동법을 선택할지 판단 과정을 시범 보인다.'],['이동 시범','장비 보조 끌기 또는 판초 끌기 방법을 훈련용 마네킹으로 시범 보이며 머리·목·장비 관리와 안전을 강조한다.'],['확인 실습','조별로 상황카드를 부여하여 이동법을 선정하고 역할 분담 후 지정 지점까지 이동하게 한다.']],questions:[['장비 보조 끌기 방식의 장점은 무엇인가?','구조자의 체력 소모를 줄이고, 은폐·엄폐가 필요한 상황에서 활용할 수 있다.'],['판초 끌기는 언제 유용한가?','전용 장비가 없을 때 판초를 임시 들것처럼 활용할 수 있다.'],['이동법을 선택할 때 고려할 요소는 무엇인가?','위협, 지형, 거리, 부상자 상태, 가용 인원과 장비를 함께 고려한다.']],checks:['상황에 맞는 이동법을 선택하였다.','역할과 의사소통을 유지하였다.','부상자 보호와 구조자 안전을 고려하였다.','지정 지점까지 통제된 방식으로 이동하였다.'],safety:'실습 전 장비 점검, 운반 중지 신호, 이동경로 통제 및 역할자 안전을 반드시 확인한다.'}
+];
+let activeArea='지도판독';
+let activeTaskId='';
+const savedDetailTimes={};
+const taskIncluded={};
+const FONT_STORAGE_KEY='awt-doc-font-large';
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function optionList(step,max=360,zero=true){let x=zero?'<option value="0">미설정</option>':'';for(let i=step;i<=max;i+=step)x+=`<option value="${i}">${i}분</option>`;return x}
+function areaTasks(){return tasks.filter(t=>t.area===activeArea)}
+function isIncluded(t){return taskIncluded[t.id]!==false}
+function selectedTasks(){return areaTasks().filter(isIncluded)}
+function cssEscape(v){return(window.CSS&&typeof window.CSS.escape==='function')?window.CSS.escape(v):String(v).replace(/[^a-zA-Z0-9_-]/g,'')}
+function clearDocument(message){
+  if(typeof commitScriptEdit==='function')commitScriptEdit(true);
+  const doc=document.getElementById('document');
+  doc.innerHTML=`<div class="empty">${message||'시간을 설정한 뒤 <b>교육분야 전체 대본 생성</b>을 누르십시오.'}</div>`;
+  doc.dataset.generated='false';
+  generatedOriginalHtml='';
+  updateGeneratedScriptActions();
+}
+function renderTaskList(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const areaList=areaTasks();
+  const items=areaList.filter(t=>`${t.id} ${t.title}`.toLowerCase().includes(q));
+  const includedCount=areaList.filter(isIncluded).length;
+  document.getElementById('taskCount').textContent=`${activeArea} | ${items.length}개 세부항목 · 대본 포함 ${includedCount}개`;
+  document.getElementById('taskList').innerHTML=items.map(t=>{
+    const inc=isIncluded(t);
+    return `<div class="task${inc?'':' excluded'}${activeTaskId===t.id?' active':''}" data-task-id="${esc(t.id)}" role="button" tabindex="0" onclick="goToTask('${esc(t.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToTask('${esc(t.id)}')}"><div class="id">${esc(t.id)}${inc?'':' · 제외'}</div><div class="name">${esc(t.title)}</div><div class="area">${esc(t.standard)}</div></div>`;
+  }).join('')||'<div class="empty">검색 결과가 없습니다.</div>';
+}
+function goToTask(id){
+  activeTaskId=id;
+  document.querySelectorAll('#taskList .task').forEach(el=>el.classList.toggle('active',el.dataset.taskId===id));
+  let target=null,kind='';
+  if(generatedScriptReady()){target=document.querySelector(`#document .scene[data-task-id="${cssEscape(id)}"], #document .speech-part[data-task-id="${cssEscape(id)}"]`);if(target)kind='scene'}
+  if(!target){target=document.querySelector(`.detail-row[data-task-id="${cssEscape(id)}"]`);if(target)kind='detail'}
+  if(!target)return;
+  target.scrollIntoView({behavior:'smooth',block:target.classList.contains('speech-part')?'start':'center'});
+  if(kind==='scene'){
+    target.setAttribute('tabindex','-1');
+    target.focus({preventScroll:true});
+  }else{
+    const cb=target.querySelector('.detail-check');
+    if(cb)cb.focus({preventScroll:true});
+  }
+  flashTarget(target);
+}
+function flashTarget(el){
+  el.classList.remove('focus-flash');
+  void el.offsetWidth;
+  el.classList.add('focus-flash');
+  clearTimeout(el._flashTimer);
+  el._flashTimer=setTimeout(()=>el.classList.remove('focus-flash'),1900);
+}
+function changeArea(){
+  saveDetailInputs();
+  activeArea=document.getElementById('areaFilter').value;
+  activeTaskId='';
+  document.getElementById('search').value='';
+  document.getElementById('topicTimeCustom').value='';
+  document.getElementById('topicTimeSelect').value='0';
+  renderTaskList();renderDetailRows();updateSummaries();
+  clearDocument(`${esc(activeArea)} 교육분야를 선택했습니다. 전체 교육시간과 세부항목별 시간을 입력한 뒤 대본을 생성하십시오.`);
+}
+function saveDetailInputs(){document.querySelectorAll('.detail-select').forEach(e=>savedDetailTimes[e.dataset.id]={select:e.value,custom:document.querySelector(`.detail-custom[data-id="${e.dataset.id}"]`)?.value||''})}
+function renderDetailRows(){
+  const list=areaTasks();
+  document.getElementById('detailRows').innerHTML=list.map(t=>{
+    const inc=isIncluded(t);
+    return `<div class="detail-row${inc?'':' excluded'}" data-task-id="${esc(t.id)}"><label class="detail-check-wrap" title="대본에 포함"><input type="checkbox" class="detail-check" data-id="${esc(t.id)}" ${inc?'checked':''} onchange="onIncludeChange('${esc(t.id)}',this.checked)"></label><div class="detail-name"><b>${esc(t.id)} | ${esc(t.title)}</b><span>${inc?'해당 세부항목의 강의·시범·확인 내용을 포함합니다.':'체크를 해제하면 이 과제는 대본에서 제외됩니다.'}</span></div><select class="detail-select" data-id="${esc(t.id)}" onchange="onDetailChange('${esc(t.id)}','select')" ${inc?'':'disabled'}>${optionList(5,180)}</select><input class="detail-custom" data-id="${esc(t.id)}" type="number" min="0" step="5" placeholder="직접 입력(분)" oninput="onDetailChange('${esc(t.id)}','custom')" ${inc?'':'disabled'}></div>`;
+  }).join('');
+  list.forEach(t=>{
+    const old=savedDetailTimes[t.id]||{select:'0',custom:''};
+    const sel=document.querySelector(`.detail-select[data-id="${cssEscape(t.id)}"]`);
+    const inp=document.querySelector(`.detail-custom[data-id="${cssEscape(t.id)}"]`);
+    if(sel)sel.value=old.select||'0';
+    if(inp)inp.value=old.custom||'';
+  });
+}
+function validStep(value,step){return Number.isFinite(value)&&value>=0&&value%step===0}
+function onDetailChange(id,source){const sel=document.querySelector(`.detail-select[data-id="${id}"]`),inp=document.querySelector(`.detail-custom[data-id="${id}"]`);if(source==='custom'&&inp.value!=='')sel.value='0';if(source==='select'&&sel.value!=='0')inp.value='';savedDetailTimes[id]={select:sel.value,custom:inp.value};updateSummaries();clearDocument('시간 설정이 변경되었습니다. <b>교육분야 전체 대본 생성</b>을 눌러 새 대본을 반영하십시오.')}
+function onIncludeChange(id,checked){
+  taskIncluded[id]=!!checked;
+  renderDetailRows();renderTaskList();updateSummaries();
+  clearDocument(checked?`<b>${esc(id)}</b> 과제를 대본에 포함했습니다. <b>교육분야 전체 대본 생성</b>을 눌러 반영하십시오.`:`<b>${esc(id)}</b> 과제를 대본에서 제외했습니다. <b>교육분야 전체 대본 생성</b>을 눌러 반영하십시오.`);
+}
+function topicTime(){const custom=document.getElementById('topicTimeCustom').value.trim();return custom===''?+document.getElementById('topicTimeSelect').value:+custom}
+function syncTopicTime(source){if(source==='custom'&&document.getElementById('topicTimeCustom').value.trim()!=='')document.getElementById('topicTimeSelect').value='0';if(source==='select'&&document.getElementById('topicTimeSelect').value!=='0')document.getElementById('topicTimeCustom').value='';updateSummaries();clearDocument('전체 교육시간이 변경되었습니다. <b>교육분야 전체 대본 생성</b>을 눌러 새 대본을 반영하십시오.')}
+function detailTime(t){const x=savedDetailTimes[t.id]||{};return x.custom!==''&&x.custom!==undefined?+x.custom:+(x.select||0)}
+/* 세부항목 시간은 입력값을 우선한다. 미설정 항목에는 전체 시간의 잔여분을 5분 단위로 균등 배정한다. */
+function allocatedTimes(list,total){
+  const manual=list.map(detailTime);
+  const unset=manual.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
+  const manualTotal=manual.reduce((a,v)=>a+v,0);
+  if(!total||manualTotal>total||!unset.length)return manual;
+  let remaining=total-manualTotal;
+  const result=[...manual], base=Math.floor(remaining/unset.length/5)*5;
+  unset.forEach(i=>{result[i]=base;remaining-=base});
+  let i=0;while(remaining>=5){result[unset[i%unset.length]]+=5;remaining-=5;i++}
+  return result;
+}
+function updateSummaries(){
+  const total=topicTime(),list=selectedTasks(),
+  manual=list.reduce((a,t)=>a+detailTime(t),0),unset=list.filter(t=>detailTime(t)===0).length,
+  topicEl=document.getElementById('topicSummary'),detailEl=document.getElementById('detailSummary'),tv=total||0;
+  topicEl.textContent=`${activeArea} 전체 교육시간: ${tv?tv+'분':'미설정'}${list.length?` · 대본 포함 과제 ${list.length}개`:''}`;
+  topicEl.className='sum'+((tv&&(!validStep(tv,10)))?' over':'');
+  if(!list.length){detailEl.textContent='대본에 포함된 과제가 없습니다. 세부항목별 체크박스에서 최소 1개 과제를 선택하십시오.';detailEl.className='sum over';return}
+  const minTotal=list.length*5;
+  if(!tv){detailEl.textContent=`세부항목 직접 설정 합계: ${manual}분 | 포함 과제 ${list.length}개 기준 최소 ${minTotal}분 이상 필요`;detailEl.className='sum';return}
+  if(list.some(t=>!validStep(detailTime(t),5))||manual>tv){detailEl.textContent=`세부항목 직접 설정 합계: ${manual}분 | 전체 교육시간을 초과하거나 5분 단위가 아닙니다.`;detailEl.className='sum over';return}
+  if(tv<minTotal){detailEl.textContent=`전체 교육시간 ${tv}분은 포함 과제 ${list.length}개 기준 최소 ${list.length}×5 = ${minTotal}분 미만입니다.`;detailEl.className='sum over';return}
+  const needTotal=manual+unset*5;
+  if(unset&&tv<needTotal){detailEl.textContent=`미설정 과제 ${unset}개에 최소 5분씩 배정하려면 전체 시간이 ${needTotal}분 이상이어야 합니다. 현재 ${tv}분.`;detailEl.className='sum over';return}
+  const effective=allocatedTimes(list,tv),auto=effective.reduce((a,v)=>a+v,0)-manual;
+  detailEl.textContent=unset?`세부항목 직접 설정: ${manual}분 | 미설정 ${unset}개 항목 자동 배정: ${auto}분 | 총 ${effective.reduce((a,v)=>a+v,0)}분`:`세부항목 시간 합계: ${manual}분 | 전체 교육시간과 일치`;
+  detailEl.className='sum';
+}
+function timeLabel(start,duration){return `${start}~${start+duration}분 (${duration}분)`}
+
+function actualSpeech(t,step,index,duration){
+  const phase=step[0], raw=String(step[1]||'');
+  let line=raw
+    .replace(/교관이 /g,'제가 ')
+    .replace(/교관은 /g,'저는 ')
+    .replace(/교육생에게 /g,'여러분께 ')
+    .replace(/교육생이 /g,'여러분이 ')
+    .replace(/교육생을 /g,'여러분을 ')
+    .replace(/교육생과 /g,'여러분과 ')
+    .replace(/교육생은 /g,'여러분은 ')
+    .replace(/교육생 /g,'여러분 ')
+    .replace(/설명한다\.$/,'설명드리겠습니다.')
+    .replace(/강조한다\.$/,'반드시 기억하십시오.')
+    .replace(/시범을 보인다\.$/,'직접 보여드리겠습니다.')
+    .replace(/시범 보인다\.$/,'직접 보여드리겠습니다.')
+    .replace(/안내한다\.$/,'안내하겠습니다.')
+    .replace(/제시한다\.$/,'함께 보겠습니다.')
+    .replace(/확인한다\.$/,'확인하겠습니다.')
+    .replace(/수행한다\.$/,'수행하겠습니다.')
+    .replace(/실시한다\.$/,'실시하겠습니다.')
+    .replace(/하도록 한다\.$/,'하도록 하겠습니다.')
+    .replace(/하게 한다\.$/,'해 보도록 하겠습니다.')
+    .replace(/한다\.$/,'하겠습니다.');
+  const objective=index===0?`오늘 이 과제에서 여러분이 할 수 있어야 하는 것은 다음과 같습니다. ${t.standard} `:'';
+  const lead=index===0?`지금부터 ${t.title} 과제를 시작하겠습니다. `:`이제 ${phase} 단계로 넘어가겠습니다. `;
+  const close=duration>=15?'중요한 내용이므로 장비와 자료를 보면서 다시 한 번 확인하십시오. ':'';
+  return `${lead}${objective}자, 화면과 장비를 보십시오. ${line} ${close}`.replace(/\s+/g,' ').trim();
+}
+
+function timelineRows(rows){return rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}
+function splitTime(total,count){let a=Array(count).fill(0),i=0;while(total>=5&&count){a[i%count]+=5;total-=5;i++}return a}
+function combinedEquipment(list){return [...new Set(list.flatMap(t=>t.equipment))].join(' · ')}
+function combinedQuestions(list){return list.flatMap(t=>t.questions.slice(0,2).map(q=>[t.title,q[0],q[1]]))}
+function combinedChecks(list){return list.flatMap(t=>t.checks.map(c=>`${t.title}: ${c}`))}
+function dialogue(speaker,text,kind=''){return `<div class="dialogue ${kind}"><span class="speaker">${esc(speaker)}</span>${esc(text)}</div>`}
+function cue(label,text){return `<div class="cue"><b>[${esc(label)}]</b> ${esc(text)}</div>`}
+function scene(time,title,body,taskId){return `<section class="scene"${taskId?` data-task-id="${esc(taskId)}"`:''}><div class="scene-head">장면 | ${esc(time)} | ${esc(title)}</div><div class="scene-body">${body}</div></section>`}
+function screenplayOpening(area){return `교육생 여러분, 지금부터 ${area} 교육을 시작하겠습니다. 오늘 교육에서는 선택된 세부항목의 핵심 개념, 수행 순서, 안전·통제 기준을 확인하겠습니다. 실제 수행과 평가는 현행 지침 및 승인된 절차에 따라 실시합니다.`}
+function screenplayTransition(nextTitle){return `지금까지의 핵심 내용을 확인했습니다. 이어서 ${nextTitle}으로 진행하겠습니다.`}
+function screenplayClosing(area){return `이상으로 ${area} 교육을 마치겠습니다. 오늘 다룬 절차, 장비 상태 확인, 그리고 안전·통제 기준을 다시 확인하십시오. 실제 적용 시에는 현행 교육지침, 부대 SOP 및 지휘통제 절차를 우선 적용합니다.`}
+
+
+function scriptOptionLabel(mode){return ({speech:'연설문·연속 낭독형 (강조·반복)',brief:'간략 지침형',dialogue:'실질적 대화형 대본',interactive:'상호작용·문답형',practice:'시범·실습 중심형',rehearsal:'평가·리허설형'})[mode]||'실질적 대화형 대본'}
+function modeIntro(mode){return ({speech:'교관이 단상에서 처음부터 끝까지 끊김 없이 읽는 연설문입니다. 핵심은 노란 상자로 표시하고, 자연스러운 화법으로 한 번 더 반복해 강조합니다.',brief:'교관 준비와 진행 확인을 위한 핵심 지침만 제시합니다.',dialogue:'교관 대사는 실제 수업에서 그대로 읽을 수 있으며, 각 단계의 설명 내용까지 포함합니다.',interactive:'교관 발문과 예상 교육생 응답을 중심으로 참여형 수업을 구성했습니다.',practice:'장비 제시, 시범, 교육생 실습 및 관찰 포인트를 중심으로 구성했습니다.',rehearsal:'평가 전 리허설에 필요한 수행 기준, 구두 질문 및 확인 항목을 중심으로 구성했습니다.'})[mode]||''}
+
+
+/* 상세 설명 대본: 각 단계에서 교관이 실제로 읽을 수 있는 설명문 */
+const detailedTalk={
+ '071-COM-1000':[
+  '지도를 펼치면 가장자리 부분부터 확인하십시오. 지도 중앙의 지형만 바로 보기보다, 먼저 이 지도가 어느 지역을 다루고 어떤 목적으로 제작되었는지 파악해야 합니다. 도엽명은 지도 지역의 이름이고, 도엽번호는 해당 도엽을 다른 지도와 구분하는 식별정보입니다. 이 두 항목을 먼저 확인하면 필요한 지도를 정확히 찾았는지 판단할 수 있습니다.',
+  '이제 지도 가장자리 정보를 순서대로 보겠습니다. 축척은 지도 위 거리와 실제 지상 거리의 관계를 보여 줍니다. 예를 들어 축척이 1 대 50,000이면 지도에서 1센티미터가 지상에서는 500미터입니다. 계열명과 계열번호는 같은 계열의 지도인지 확인하는 정보이고, 판번호는 지도 제작 또는 개정 판을 구분합니다. 임무에 사용하기 전에는 지도 종류와 판 정보를 확인해 최신성 여부를 판단해야 합니다.',
+  '인근도엽표는 현재 지도 밖의 인접 지역으로 이동하거나 다음 도엽을 찾아야 할 때 사용합니다. 편각도표는 진북·자북·그리드북 사이의 차이를 확인할 때 봅니다. 도표척도는 지도에서 측정한 길이를 실제 거리로 바꾸는 데 사용합니다. 간곡선은 지형의 높낮이와 경사를 읽는 선입니다. 이 정보들은 지도 가장자리에 흩어져 있지만, 위치판단과 이동계획에 직접 영향을 줍니다.',
+  '마지막으로 범례를 보겠습니다. 범례는 지도에 표시된 선, 색상, 점, 기호가 무엇을 뜻하는지 설명하는 약속입니다. 검은색은 인공 시설물, 파란색은 물과 관련된 지형지물, 갈색은 등고선과 같은 지형 정보를 나타내는 경우가 일반적입니다. 다만 지도 종류에 따라 표기법이 다를 수 있으므로, 추측하지 말고 해당 지도 범례를 직접 확인하십시오.'
+ ],
+ '071-COM-1001':[
+  '지도에서 지형을 읽는다는 것은 단순히 선의 모양을 외우는 것이 아닙니다. 등고선의 간격과 연결 형태를 보고 실제 지상에서 높은 곳, 낮은 곳, 이동이 어려운 곳이 어디인지 판단하는 것입니다. 등고선 간격이 좁으면 경사가 급하고, 간격이 넓으면 상대적으로 완만하다는 점부터 기억하십시오.',
+  '대표적인 지형지물을 보겠습니다. 능선은 높은 지대가 길게 이어지는 부분이고, 계곡은 낮은 지대가 길게 이어지는 부분입니다. 안부는 두 개의 높은 지형 사이가 낮게 내려간 지점입니다. 지도에서 등고선 모양을 따라가며, 실제로 그 위치에 섰을 때 물이 흐를 방향과 주변보다 높은 지점이 어디일지 함께 생각해 보십시오.',
+  '돌출부와 함몰부도 구분해야 합니다. 돌출부는 높은 지형이 바깥쪽으로 뻗어 나온 형태이고, 함몰부는 지형이 안쪽으로 파인 형태입니다. 등고선의 굽은 방향만 보고 판단하지 말고, 숫자로 표시된 고도와 주변 등고선을 함께 비교하십시오. 높이가 증가하는 방향과 낮아지는 방향을 확인하면 오판을 줄일 수 있습니다.',
+  '이제 지도에서 임의의 지형지물 하나를 골라 이름을 말하고, 그곳을 통과할 때 어떤 점을 고려할지 설명해 보십시오. 지형지물 식별은 지도시험을 위한 지식이 아니라 이동로 선정, 관측, 엄폐·은폐 판단에 활용하는 기초입니다.'
+ ],
+ '071-COM-1002':[
+  '격자좌표는 지도 위 한 점의 위치를 다른 사람이 같은 방법으로 찾을 수 있도록 만든 공통 언어입니다. 좌표를 말할 때는 항상 오른쪽으로 먼저, 위쪽으로 나중이라는 원칙을 적용합니다. 즉 동서 방향 숫자인 easting을 먼저 읽고, 남북 방향 숫자인 northing을 그다음 읽습니다.',
+  '먼저 네 자리 좌표를 보겠습니다. 찾으려는 지점이 들어 있는 큰 격자칸을 확인하고, 왼쪽 세로선의 숫자를 먼저 읽습니다. 그다음 아래 가로선의 숫자를 읽습니다. 이 좌표는 격자칸 단위의 대략적인 위치를 알려 줍니다. 숫자 순서를 바꾸면 전혀 다른 지역을 가리킬 수 있으므로 반드시 오른쪽, 위쪽 순서를 지키십시오.',
+  '여섯 자리 또는 여덟 자리 좌표에서는 격자칸 안의 위치까지 더 세밀하게 나눕니다. 격자칸 안에서 오른쪽으로 얼마나 이동했는지 먼저 정하고, 그다음 위로 얼마나 이동했는지 정합니다. 로머나 좌표측정 도구를 사용할 때도 같은 원칙입니다. 측정 전에는 지도 축척과 도구 눈금이 맞는지 확인하십시오.',
+  '이제 제가 지목한 지점을 각자 좌표로 읽어 보십시오. 답을 말하기 전에는 왼쪽 선과 아래 선을 기준으로 잡았는지, 오른쪽 수치를 먼저 읽었는지 스스로 다시 확인하십시오. 좌표는 한 자리 오류만 있어도 실제 위치에서 큰 차이가 날 수 있습니다.'
+ ],
+ '071-COM-1008':[
+  '지도 거리측정은 지도 위의 길이를 실제 지상 거리로 환산하는 과정입니다. 가장 먼저 확인할 것은 축척입니다. 같은 지도 위 1센티미터라도 축척이 다르면 실제 거리는 달라집니다. 그러므로 자나 끈을 대기 전에 지도 가장자리의 축척과 도표척도를 먼저 확인하십시오.',
+  '직선거리는 두 지점 사이를 자로 재고, 도표척도에 맞춰 실제 거리로 읽으면 됩니다. 출발점과 도착점을 정확히 표시하고, 자의 영점이 출발점에 맞는지 확인하십시오. 지도 위에서 재는 선의 길이와 실제 지상 거리의 관계를 혼동하지 않는 것이 중요합니다.',
+  '도로처럼 굽은 경로는 직선으로 한 번에 재면 실제 이동거리가 짧게 계산됩니다. 이때는 끈이나 종이 가장자리를 경로에 따라 옮겨 표시한 뒤, 그 길이를 도표척도에 대어 환산합니다. 긴 경로는 구간별로 나누어 재고 합산하면 오차를 줄일 수 있습니다.',
+  '거리 결과를 읽은 뒤에는 이동로가 평지인지, 급경사인지, 장애물이 있는지 다시 보십시오. 지도 거리만으로 실제 소요시간이 결정되지는 않습니다. 지형, 기상, 장비 상태와 부대 절차를 함께 고려해야 실제 계획에 사용할 수 있습니다.'
+ ],
+ '031-COM-1010':[
+  '개인 방독면은 지급받았다고 해서 바로 사용할 수 있는 장비가 아닙니다. 평소에 상태를 점검하고 결함을 발견하면 즉시 조치해야 위협 상황에서 보호 기능을 기대할 수 있습니다. 지금부터 장비를 분해하지 않는 범위에서 외관과 주요 기능부를 순서대로 확인하겠습니다.',
+  '먼저 마스크 본체와 렌즈를 보십시오. 렌즈에는 균열, 심한 흠집, 오염 또는 시야를 방해하는 손상이 없어야 합니다. 다음으로 머리끈과 버클을 확인합니다. 끈이 꼬이거나 늘어나 있으면 밀착이 제대로 되지 않을 수 있습니다. 밸브와 연결부도 이물질, 손상, 이탈 여부를 눈으로 확인하십시오.',
+  '정화통과 휴대주머니도 함께 확인합니다. 정화통 외관이 찌그러지거나 손상되었는지, 결합부가 정상인지 확인하십시오. 장비별 교체주기와 세부 정비 기준은 승인된 기술교범과 부대 절차를 따릅니다. 임의로 수리하거나 사용 가능 여부를 추정하지 마십시오.',
+  '점검 중 결함을 발견했다면 그 장비를 정상 장비처럼 계속 사용해서는 안 됩니다. 사용을 제한하고, 부대가 정한 정비·기록·보고 절차에 따라 책임자에게 알리십시오. 지금 각자 장비를 보면서 확인한 항목과 발견사항을 말해 보십시오.'
+ ],
+ '031-COM-1004':[
+  '화생방 오염 또는 경보 상황에서는 방독면을 신속하고 정확하게 착용하는 것이 중요합니다. 그러나 빠르게 움직인다는 이유로 순서를 생략하면 밀폐가 불완전해질 수 있습니다. 오늘은 승인된 장비 절차에 따라 착용, 내부 공기 배출, 밀폐 확인, 후속 행동의 흐름을 확인하겠습니다.',
+  '착용을 시작할 때는 호흡과 눈을 보호할 준비를 하고, 휴대주머니에서 마스크를 꺼내 얼굴에 정확히 밀착시킵니다. 머리끈은 한쪽만 과도하게 당기지 말고 장비 절차에 따라 균형 있게 조입니다. 안경이나 헬멧 등 개인 장비와의 간섭은 현행 장비 지침에 따라 조정하십시오.',
+  '마스크를 착용한 뒤에는 내부에 남아 있을 수 있는 공기와 이물질을 승인된 방법으로 배출하고, 정화통 입구를 이용해 밀폐 상태를 확인합니다. 이 과정은 단순한 동작이 아니라 호흡 보호가 실제로 이루어지는지 확인하는 단계입니다. 공기가 새거나 이상이 느껴지면 부대 절차에 따라 즉시 조치하십시오.',
+  '착용이 끝났다고 상황이 종료되는 것은 아닙니다. 경보 전파, 휴대주머니 정리, 헬멧과 지정 보호장비 착용, 임무 지속은 현장 지휘통제와 부대 SOP에 따라 이어집니다. 지금부터는 타이머를 사용해 정확한 순서와 밀폐 확인을 중심으로 반복해 보겠습니다.'
+ ],
+ '031-COM-1007':[
+  '화학·생물학 위험을 인지했을 때는 무엇보다 개인보호 조치를 지체하지 않는 것이 중요합니다. 경보를 들었거나 위험 징후를 확인했으면, 승인된 절차에 따라 호흡기와 노출 피부를 보호하고 주변에 위험을 전파해야 합니다. 상황별 세부 조치는 현행 부대 지침을 우선 적용합니다.',
+  '시간 기준이 있는 절차는 평소 반복 숙달이 필요합니다. 방독면 착용, 노출 피부 제독, MOPP 4 전환은 각각의 지정 기준 안에 정확한 순서로 수행해야 합니다. 시간만 맞추는 데 집중하지 말고, 장비가 실제로 밀폐되었는지와 각 단계가 누락되지 않았는지도 함께 확인해야 합니다.',
+  '노출 피부 제독은 교육용 설명과 실제 처치를 구분해야 합니다. 훈련에서는 승인된 교육 절차와 훈련장비를 사용하고, 실제 의약품·해독제 사용이나 의무 조치는 의료 권한과 현행 지침에 따릅니다. 오염 가능성이 있다면 자신의 판단만으로 위험을 축소하지 말고 즉시 보고하십시오.',
+  '마스크를 벗지 않은 상태에서 수분을 섭취해야 하는 경우에는 장비에 맞는 음수장치와 어댑터의 호환성을 확인합니다. 장비를 임의로 분리하면 보호가 끊길 수 있습니다. 지금까지의 핵심은 위험 인지, 신속한 보호, 제독 및 보호태세 전환, 보고와 임무 지속입니다.'
+ ],
+ '031-COM-1013':[
+  '방사선 위험은 냄새나 색으로 쉽게 알 수 없는 경우가 있습니다. 따라서 경고표지, 파손 시설, 비정상적인 계측기 반응처럼 확인 가능한 징후를 놓치지 않는 것이 중요합니다. 의심 상황에서는 가까이 가서 확인하려 하지 말고, 먼저 위험을 전파하고 거리를 확보하십시오.',
+  '방사선 위험을 의심하면 개인보호장비를 갖추고 주변 인원에게 상황을 알립니다. 이때 정확하지 않은 정보라도 임의로 단정하지 말고, 관측한 사실과 위치를 분명히 보고하십시오. 지휘통제와 CBRN·의무 담당자의 지시에 따라 이격 또는 대피 절차를 시행합니다.',
+  '선량계나 탐지기는 교육용 장비라 하더라도 사용 목적과 표시값의 의미를 이해해야 합니다. 계측기가 비정상 반응을 보인다고 해서 원인을 스스로 확정하지 마십시오. 장비 사용법, 이격거리, 선량관리 기준은 현장 지휘통제와 승인된 지침에 따라 적용합니다.',
+  '오염 가능성이 있는 장비와 의복은 다른 인원이나 구역으로 무분별하게 옮기지 않습니다. 승인된 제독과 모니터링 절차를 따르고, 필요 시 의료평가를 받습니다. 핵심은 위험 지역에 머무는 시간을 줄이고, 거리를 확보하며, 지시에 따라 통제된 절차를 따르는 것입니다.'
+ ],
+ '081-COM-1001':[
+  '전술적 전투 부상자 처치는 현장 안전과 부상자 처치를 함께 고려하는 체계입니다. 가장 먼저 자신의 안전, 위협 상황, 추가 부상 가능성을 확인합니다. 위험이 계속되는 장소에서 무리하게 처치하면 구조자와 부상자 모두 위험해질 수 있으므로, 부대 전술 상황과 승인된 TCCC 지침을 따릅니다.',
+  '부상자에게 접근할 수 있는 상황이라면 반응 여부를 확인하고, 생명을 위협하는 출혈이 있는지 우선 살핍니다. 처치 순서는 교육받은 절차에 따라 진행하며, 현장에서 할 수 있는 처치와 의무 인계가 필요한 처치를 구분해야 합니다. 장갑과 개인보호장비 사용도 잊지 마십시오.',
+  '처치 중에는 부상자의 상태 변화를 계속 관찰합니다. 의식, 호흡, 출혈 통제 상태, 체온 유지와 같은 항목은 한 번 보고 끝내는 것이 아니라 반복 확인해야 합니다. 부상자 정보와 시행한 처치는 가능한 범위에서 기록하고, 후송 인계 시 정확히 전달합니다.',
+  '마지막으로 후송 계획을 확인합니다. 부상자 위치, 부상 기전, 주요 처치, 변화된 상태를 지정된 절차에 따라 보고합니다. 실제 처치는 현행 의무지침과 교육받은 권한 범위에서 수행하며, 이 대본은 교육 준비용 보조자료임을 기억하십시오.'
+ ],
+ '081-COM-1002':[
+  '지혈에서는 생명을 위협하는 출혈을 빠르게 식별하는 것이 우선입니다. 피가 계속 흐르거나, 옷이 빠르게 젖거나, 사지에서 심한 출혈이 보이면 즉시 교육받은 지혈 절차를 적용해야 합니다. 자신의 안전을 확인하고 장갑 등 개인보호 조치를 한 뒤 접근하십시오.',
+  '출혈 부위를 확인한 뒤에는 부위와 상태에 맞는 승인된 지혈 방법을 선택합니다. 사지 출혈인지, 압박이 가능한 부위인지, 추가 손상이 있는지 확인하십시오. 지혈대나 지혈드레싱의 적용 위치와 세부 방법은 현행 TCCC 교육과 부대 의무지침을 따라야 하며, 임의의 방법을 사용하지 않습니다.',
+  '지혈 조치를 한 후에는 출혈이 실제로 통제되었는지 다시 확인합니다. 계속 출혈이 보이면 단순히 기다리지 말고, 교육받은 보완 절차와 의무지원 요청 절차를 적용하십시오. 적용 시간과 처치 내용은 가능한 범위에서 기록해 후속 의무인계에 활용합니다.',
+  '지혈이 되었다고 해서 관찰을 멈추지 않습니다. 부상자의 의식과 호흡을 확인하고, 저체온 예방과 후송 준비를 계속합니다. 지금 실습에서는 장비의 위치, 적용 순서, 출혈 통제 확인과 기록·보고를 중점적으로 보겠습니다.'
+ ],
+ '081-COM-1004':[
+  '기도관리는 부상자가 공기를 충분히 들이쉬고 내쉴 수 있는지 확인하는 과정입니다. 먼저 반응과 호흡 상태를 살피고, 기도가 막혔거나 막힐 가능성이 있는 징후가 있는지 확인합니다. 위험이 계속되는 전술 환경에서는 현장 안전과 부대 절차를 함께 고려해야 합니다.',
+  '의식이 있는 부상자는 스스로 가장 편하게 호흡할 수 있는 자세를 취하도록 돕고, 지속적으로 상태를 관찰합니다. 의식저하, 얼굴 또는 목 부위 손상, 비정상 호흡과 같은 징후가 있으면 교육받은 기도관리 절차와 의무지원 요청 기준을 적용합니다. 장비 사용은 자격과 권한 범위 안에서만 수행합니다.',
+  '기도보조 장비를 사용할 때는 장비 크기, 적용 대상, 금기사항을 정확히 확인해야 합니다. 잘못된 장비나 방법은 상태를 악화시킬 수 있습니다. 훈련에서는 승인된 모형과 교육 절차를 사용하고, 실제 환자 처치는 현행 의무지침과 의료 권한에 따릅니다.',
+  '조치 후에는 호흡 상태가 개선되는지 계속 평가하고, 필요하면 더 높은 수준의 의무지원을 요청합니다. 기도관리는 한 번의 동작이 아니라 관찰과 재평가가 핵심입니다. 후송 인계 시에는 관찰한 징후와 시행한 처치를 정확히 전달하십시오.'
+ ],
+ '081-COM-1003':[
+  '개방성 흉부상은 호흡에 직접 영향을 줄 수 있으므로 빠른 식별과 처치가 필요합니다. 흉부에 관통상이나 열린 상처가 보이거나, 숨쉬기 어려워하는 징후가 있으면 교육받은 절차에 따라 조치합니다. 먼저 현장 안전과 추가 위협 여부를 확인하십시오.',
+  '상처 부위를 확인할 때는 입구만 보지 말고 가능하면 출구 상처도 함께 살핍니다. 개방성 상처에는 승인된 밀폐 드레싱을 적용하여 공기가 상처를 통해 드나드는 것을 줄이는 것이 목적입니다. 실제 적용 방법과 장비 종류는 현행 TCCC 교육 기준을 따릅니다.',
+  '드레싱을 붙인 뒤에는 부상자의 호흡, 의식, 흉부 움직임을 관찰합니다. 호흡곤란이 심해지거나 상태가 변하면 즉시 의무지원 요청 및 교육받은 후속 절차를 적용하십시오. 장비를 임의로 제거하거나 새로운 처치를 시도하지 말고, 지침과 의료지원 체계에 따릅니다.',
+  '부상자는 지속 관찰과 신속한 후송이 필요할 수 있습니다. 처치 시간, 사용한 장비, 상태 변화를 가능한 범위에서 기록하고 인계합니다. 실습에서는 드레싱을 완전히 밀착시키는지, 부상자 상태를 재평가하는지를 중점적으로 확인하겠습니다.'
+ ],
+ '081-COM-1046':[
+  '부상자 집결지로 이동시키기 전에는 이동 자체가 안전한지 판단해야 합니다. 위협이 계속되거나 주변이 불안정하면 구조자와 부상자 모두 위험해질 수 있습니다. 지휘통제, 현장 안전, 부상자 상태를 종합하여 이동 가능 여부와 방법을 결정합니다.',
+  '이동이 필요하면 부상자의 의식, 호흡, 출혈 통제 상태와 의심되는 척추·골격 손상을 고려합니다. 무리한 자세 변경은 상태를 악화시킬 수 있으므로, 교육받은 운반 방법과 사용 가능한 장비를 선택하십시오. 여러 명이 함께 움직일 때는 지휘자 한 명이 구호와 동작을 통제합니다.',
+  '이동 중에는 부상자의 상태를 계속 관찰하고, 들것이나 운반 장비의 고정 상태를 확인합니다. 경로에 장애물, 경사, 차량 통행 위험이 있는지 미리 살피고, 필요하면 멈춰서 안전을 재확인하십시오. 속도보다 안전하고 통제된 이동이 우선입니다.',
+  '집결지에 도착하면 부상자 상태와 시행한 처치를 인계하고, 필요한 기록과 후송 절차를 이어갑니다. 이동 전·중·후에 같은 정보를 반복 확인하는 것이 중요합니다. 지금 실습에서는 역할 분담, 구호 통일, 장비 고정, 안전한 이동 경로를 중점으로 보겠습니다.'
+ ]
+};
+function speak(t,step,index,duration){
+ const notes=detailedTalk[t.id]||[];
+ const explanation=notes[index];
+ if(!explanation)return actualSpeech(t,step,index,duration);
+ const opening=index===0?`지금부터 ${t.title} 과제를 시작하겠습니다. 오늘 이 과제의 목표는 ${t.standard} `:`이어서 ${step[0]} 단계입니다. `;
+ const timeCue=duration>=15?'중요한 내용이므로 자료와 장비를 보면서 한 번 더 확인하십시오. ':'';
+ return `${opening}${explanation} ${timeCue}`.replace(/\s+/g,' ').trim();
+}
+
+function effectivePlan(list,total){const times=allocatedTimes(list,total);let now=0;return list.map((t,i)=>{const item={task:t,start:now,duration:times[i]};now+=times[i];return item})}
+function planRows(plan,list){return [['교재·장비',combinedEquipment(list)],...plan.map(p=>[timeLabel(p.start,p.duration),`${p.task.id} | ${p.task.title}`]) ]}
+function briefScene(p){const t=p.task, q=t.questions&&t.questions[0];return scene(timeLabel(p.start,p.duration),`${t.id} | ${t.title}`,`<div class="cue"><b>교육목표</b><br>${esc(t.standard)}</div><div class="cue"><b>교관 진행</b><br>${esc(t.steps.map((x,i)=>`${i+1}. ${x[0]} — ${x[1]}`).join('\n'))}</div>${q?`<div class="cue"><b>확인 질문</b><br>${esc(q[0])}<br><b>핵심 답변:</b> ${esc(q[1])}</div>`:''}<div class="cue"><b>준비물</b><br>${esc(t.equipment.join(' · '))}</div>`,t.id)}
+function dialogueScene(p,next){const t=p.task, portions=splitTime(p.duration,t.steps.length);let body=cue('교관 행동','관련 자료 또는 장비를 보이는 위치에 준비하고, 교육생의 시선을 해당 항목으로 유도한다.');t.steps.forEach((step,i)=>{const d=portions[i]||0;body+=dialogue('교관',speak(t,step,i,d));if(i<t.steps.length-1)body+='<div class="transition">[전환] 다음 내용으로 이어가겠습니다.</div>'});if(t.questions&&t.questions[0]){const q=t.questions[0];body+=dialogue('교관',q[0]);body+=cue('예상 교육생 반응','교육생의 답변을 듣고 핵심 절차 또는 기준을 보완한다.');body+=dialogue('교육생 (모범답안)',q[1],'answer-line')}if(next)body+=`<div class="transition">[전환 멘트] ${esc(screenplayTransition(next.title))}</div>`;return scene(timeLabel(p.start,p.duration),`${t.id} | ${t.title}`,body,t.id)}
+function interactiveScene(p,next){const t=p.task;let body=cue('교관 행동','자료 또는 장비를 제시한 뒤, 설명-질문-확인 순서로 진행한다.');body+=dialogue('교관',`지금부터 ${t.title}을 확인하겠습니다. 먼저 핵심 내용을 함께 보겠습니다. ${speak(t,t.steps[0],0,0)}`);t.steps.slice(1).forEach((step,i)=>{body+=dialogue('교관',`${speak(t,step,i+1,0)} 여기까지 이해했으면 핵심을 한 문장으로 말해보십시오.`);body+=dialogue('교육생 (예상 반응)',`${step[0]} 단계의 핵심 절차와 주의사항을 확인했습니다.`,'student-line')});(t.questions||[]).slice(0,2).forEach(q=>{body+=dialogue('교관',q[0]);body+=dialogue('교육생 (모범답안)',q[1],'answer-line')});if(next)body+=`<div class="transition">[전환] “좋습니다. 이제 ${esc(next.title)}으로 넘어가겠습니다.”</div>`;return scene(timeLabel(p.start,p.duration),`${t.id} | ${t.title}`,body,t.id)}
+function practiceScene(p,next){const t=p.task;let body=cue('준비','준비물: '+t.equipment.join(' · '));body+=dialogue('교관',`지금부터 ${t.title}을 시범으로 보여드리겠습니다. 먼저 제 동작을 보고, 그 다음 각자 같은 순서로 수행하십시오.`);t.steps.forEach((step,i)=>{body+=cue('교관 시범',`${i+1}단계 — ${step[0]}: ${step[1]}`);body+=dialogue('교관',`제 ${i+1}단계를 보십시오. ${speak(t,step,i,0)} 이제 여러분도 같은 순서로 수행하십시오.`);body+=cue('관찰 포인트',t.checks[i%t.checks.length]||'수행 순서와 안전 기준을 확인한다.')});if(t.questions&&t.questions[0])body+=dialogue('교관',`실습 전에 한 가지 확인하겠습니다. ${t.questions[0][0]}`)+dialogue('교육생 (모범답안)',t.questions[0][1],'answer-line');if(next)body+=`<div class="transition">[장비 정리 및 전환] ${esc(next.title)} 준비물로 교체합니다.</div>`;return scene(timeLabel(p.start,p.duration),`${t.id} | ${t.title}`,body,t.id)}
+function rehearsalScene(p,next){const t=p.task;let body=cue('리허설 목표',t.standard);body+=cue('평가 전 수행 순서',t.steps.map((x,i)=>`${i+1}. ${x[0]} — ${x[1]}`).join('\n'));body+=cue('GO/NO-GO 확인 항목',t.checks.map(x=>'□ '+x).join('\n'));(t.questions||[]).slice(0,2).forEach(q=>{body+=dialogue('평가관/교관',q[0]);body+=dialogue('교육생 (모범답안)',q[1],'answer-line')});body+=cue('재교육 포인트','수행 순서, 장비 상태, 시간 기준 및 안전·통제 기준 중 누락 사항을 즉시 보완한다.');if(next)body+=`<div class="transition">[다음 리허설 과제] ${esc(next.title)}</div>`;return scene(timeLabel(p.start,p.duration),`${t.id} | ${t.title}`,body,t.id)}
+/* ===== 연설문·연속 낭독형(speech) 모드: 처음 맡은 교관도 그대로 읽으면 수업이 되는 낭독문 (친숙한 대화체) ===== */
+/* 어미 처리: 이름 뒤에 붙는 서술격 조사(이에요/예요)를 받침에 맞춰 고른다. */
+function speechIeyo(word){
+  const s=String(word||'').trim();
+  if(!s)return '이에요';
+  const c=s.charCodeAt(s.length-1);
+  if(c<0xAC00||c>0xD7A3)return '이에요';
+  return ((c-0xAC00)%28===0)?'예요':'이에요';
+}
+/* 목적격 조사(을/를)도 받침에 맞춰 고른다. */
+function speechEul(word){
+  const s=String(word||'').trim();
+  if(!s)return '를';
+  const c=s.charCodeAt(s.length-1);
+  if(c<0xAC00||c>0xD7A3)return '를';
+  return ((c-0xAC00)%28===0)?'를':'을';
+}
+/* 딱딱한 문어체(~한다, ~이다, ~하는가?)를 교관이 말하듯 친숙한 해요체로 바꾼다. */
+const SPEECH_SAY_FIX={
+  '따른다.':'따라요.',
+  '지상거리 환산값은 지형·고도·장애물에 따른 실제 이동거리와 다를 수 있음을 교육한다.':'지상거리 환산값은 지형·고도·장애물에 따라 실제 이동거리와 달라질 수 있다는 점을 꼭 알려 주세요.',
+  '정화통 교체주기와 정비 기준은 장비별 최신 기술교범 및 부대 지침으로 최종 확인한다.':'정화통 교체주기와 정비 기준은 장비별 최신 기술교범과 부대 지침에서 마지막으로 한 번 더 확인해 주세요.',
+  '시간 기준과 착용 절차는 실제 사용 장비의 현행 기술교범 및 승인된 부대 SOP와 교차 확인한다.':'시간 기준과 착용 절차는 실제 쓰는 장비의 현행 기술교범과 승인된 부대 SOP에 한 번 더 맞춰 보세요.',
+  '해독제·의약품 관련 조치는 교육용 설명에 한정하며, 실제 투여·사용은 승인된 의무지침과 의료권한에 따른다.':'해독제나 의약품 관련 조치는 교육에서 설명만 하고, 실제 투여와 사용은 승인된 의무지침과 의료 권한을 따라야 해요.'
+};
+function speechSay(s){
+  let t=String(s||'').replace(/\s+/g,' ').trim();
+  if(!t)return '';
+  if(SPEECH_SAY_FIX[t])return SPEECH_SAY_FIX[t];
+  t=t
+    .replace(/하십시오/g,'해 주세요')
+    .replace(/십시오/g,'세요')
+    .replace(/([가-힣])는가\?/g,'$1나요?')
+    .replace(/([가-힣])ㄴ가\?/g,'$1나요?')
+    .replace(/([가-힣])인가\?/g,'$1인가요?')
+    .replace(/([가-힣])가\?/g,'$1가요?')
+    .replace(/([가-힣])이다\./g,(m,c)=>c+(((c.charCodeAt(0)-0xAC00)%28===0)?'예요.':'이에요.'))
+    .replace(/이었다\./g,'이었어요.')
+    .replace(/였다\./g,'였어요.')
+    .replace(/았다\./g,'았어요.')
+    .replace(/었다\./g,'었어요.')
+    .replace(/있다\./g,'있어요.')
+    .replace(/없다\./g,'없어요.')
+    .replace(/아니다\./g,'아니에요.')
+    .replace(/한다\./g,'해요.')
+    .replace(/된다\./g,'돼요.')
+    .replace(/따른다\./g,'따라요.')
+    .replace(/([가-힣])진다\./g,'$1져요.')
+    .replace(/([가-힣])는다\./g,(m,c)=>{const v=(c.charCodeAt(0)-0xAC00)%28;return c+(v===0||v===8?'아요.':'어요.')})
+    .replace(/따르며/g,'따르고')
+    .replace(/반드시 /g,'꼭 ');
+  return t;
+}
+const speechBridges={
+'071-COM-1001':'좋아요. 지도 가장자리 정보와 기호는 여기까지 봤고요. 이제 시선을 지도 안쪽으로 옮겨 볼게요. 종이 위의 선들이 실제 땅의 높낮이와 어떻게 이어지는지, 그 읽는 법을 같이 보겠어요.',
+'071-COM-1002':'지형을 읽었으니, 이제 그 지형 위의 한 점을 정확히 짚을 수 있어야겠죠. 그게 좌표예요. 제 말을 듣고 다른 사람이 같은 지점을 찾아갈 수 있을 만큼 분명하게 말하는 연습을 해 볼게요.',
+'071-COM-1008':'좌표로 지점을 짚었으니, 다음 질문은 자연스러워요. 두 지점 사이가 얼마나 떨어져 있느냐, 이거죠. 거리 측정으로 넘어가 볼게요.',
+'031-COM-1010':'지도판독에서 확인한 원칙은 하나였어요. 정확한 정보를, 정해진 순서로 확인하는 것. 이 원칙은 화생방 분야에서도 똑같아요. 가장 먼저 확인할 건 여러분의 장비 상태예요.',
+'031-COM-1004':'장비를 점검했으니, 이제 그 장비를 실제로 얼굴에 붙이는 순간을 준비해 볼게요. 경보가 울린 뒤의 몇 초가 생존을 갈라놓아요.',
+'031-COM-1007':'방독면을 쓸 수 있게 됐으니, 다음은 조금 더 넓은 상황이에요. 방독면 하나로 끝나지 않는, 생화학 공격 상황 전체에 대응하는 절차를 보겠어요.',
+'031-COM-1013':'화학·생물학 위험에서 보호와 제독, 보호태세 전환까지 확인했어요. 마지막으로 눈에 보이지 않는 위험, 방사선을 다뤄 볼게요.',
+'081-COM-1001':'여기까지는 장비와 환경을 상대하는 교육이었어요. 이제 상대가 사람이에요. 다친 동료를 어떻게 살릴 것인가, 그 첫 단계부터 시작해 볼게요.',
+'081-COM-1002':'부상자를 평가하는 순서를 세웠으니, 이제 가장 급한 걸 멈추는 방법을 보겠어요. 출혈이에요.',
+'081-COM-1004':'출혈을 멈췄다고 끝이 아니에요. 피가 멈춰도 숨을 못 쉬면 소용없죠. 기도 관리로 넘어가 볼게요.',
+'081-COM-1003':'기도를 지켰으니, 이제 숨을 쉬는 공간 자체가 무너진 경우를 보겠어요. 흉부 개방 상처, 밀폐 드레싱이에요.',
+'081-COM-1046':'평가하고, 지혈하고, 기도를 열고, 흉부를 막았어요. 마지막 단계는 이 모든 처치가 이어지도록 부상자를 옮기는 일이에요.'
+};
+/* 각 단계에서 교관이 실제로 읽는 설명문 (친숙한 대화체) */
+const speechTalk={
+ '071-COM-1000':[
+  '자, 지도가 펼쳐졌으면 가장자리부터 봐 주세요. 가운데 지형부터 눈이 가는 게 당연한데, 그전에 이 지도가 어느 지역을 다루고 어떤 목적으로 만들어졌는지부터 파악하는 게 좋아요. 도엽명은 지도 지역의 이름이고, 도엽번호는 이 도엽을 다른 지도와 구분하는 식별정보예요. 이 두 개만 먼저 확인해도, 지금 필요한 지도를 제대로 찾았는지 판단할 수 있어요.',
+  '이제 가장자리 정보를 순서대로 볼게요. 축척은 지도 위 거리와 실제 땅 위 거리의 관계를 보여 줘요. 예를 들어 축척이 1 대 50,000이면, 지도에서 1센티미터가 땅에서는 500미터라는 뜻이에요. 계열명과 계열번호는 같은 계열의 지도인지 확인하는 정보이고, 판번호는 제작되거나 개정된 판을 구분해 줘요. 임무에 쓰기 전에는 지도 종류와 판 정보를 꼭 확인해서, 최신 지도인지 판단하셔야 해요.',
+  '인근도엽표는 지금 지도 밖의 옆 지역으로 이동하거나 다음 도엽을 찾아야 할 때 봐요. 편각도표는 진북, 자북, 그리드북이 서로 얼마나 어긋나는지 확인할 때 쓰고요. 도표척도는 지도에서 잰 길이를 실제 거리로 바꿀 때 써요. 간곡선은 지형의 높낮이와 경사를 읽는 선이에요. 그리고 마지막으로 범례를 봐 주세요. 범례는 지도에 그려진 선, 색, 점, 기호가 무슨 뜻인지 적어 둔 약속이에요. 검은색은 인공 시설물, 파란색은 물과 관련된 지형지물, 갈색은 등고선 같은 지형 정보를 뜻하는 경우가 일반적이에요. 하나하나 보면 사소해 보이지만, 이 정보들이 다 위치판단과 이동계획에 직접 영향을 줘요. 다만 지도마다 표기법이 다를 수 있으니, 절대 추측하지 마시고 그 지도의 범례를 직접 확인하세요.'
+ ],
+ '071-COM-1001':[
+  '지도에서 지형을 읽는다는 건, 선 모양을 외우는 게 아니에요. 등고선의 간격과 이어진 모양을 보고, 실제 땅에서 어디가 높고 어디가 낮은지, 어디로 가기 어려운지 판단하는 일이에요. 등고선 간격이 좁으면 경사가 급하고, 넓으면 완만해요. 이것부터 기억해 두세요.',
+  '대표적인 지형지물을 볼게요. 능선은 높은 지대가 길게 이어지는 부분이고, 계곡은 낮은 지대가 길게 이어지는 부분이에요. 안부는 높은 두 지형 사이가 낮게 내려간 지점이고요. 지도에서 등고선을 손으로 따라가면서, 내가 그 자리에 서 있다고 생각해 보세요. 물이 어느 쪽으로 흐를지, 주변보다 높은 데가 어딘지 같이 생각해 보면 훨씬 잘 들어와요.',
+  '돌출부와 함몰부도 구분하셔야 해요. 돌출부는 높은 지형이 바깥으로 뻗어 나온 모양이고, 함몰부는 지형이 안쪽으로 파인 모양이에요. 등고선이 굽은 방향만 보고 판단하지 마시고, 숫자로 적힌 고도와 주변 등고선을 같이 비교해 보세요. 높이가 올라가는 쪽과 내려가는 쪽을 확인하면 오판이 확 줄어들어요.',
+  '이제 지도에서 지형지물 하나를 골라서, 이름을 말하고 그곳을 지나갈 때 무엇을 고려할지 설명해 볼까요? 지형지물 식별은 시험을 위한 지식이 아니에요. 이동로를 고르고, 관측하고, 엄폐·은폐를 판단할 때 바로 쓰는 기초예요.'
+ ],
+ '071-COM-1002':[
+  '격자좌표는 지도 위 한 점을, 다른 사람도 똑같이 찾을 수 있게 만든 공통 언어예요. 좌표를 말할 때는 항상 오른쪽 먼저, 위쪽 나중이에요. 동서 방향 숫자인 easting을 먼저 읽고, 남북 방향 숫자인 northing을 그다음에 읽는 거예요.',
+  '먼저 네 자리 좌표부터 볼게요. 찾으려는 지점이 들어 있는 큰 격자칸을 찾고, 왼쪽 세로선 숫자를 먼저 읽어요. 그다음 아래 가로선 숫자를 읽고요. 이 좌표는 격자칸 단위의 대략적인 위치를 알려 줘요. 숫자 순서를 바꾸면 전혀 다른 지역을 가리키니까, 오른쪽, 위쪽 순서는 꼭 지켜 주세요.',
+  '여섯 자리나 여덟 자리 좌표에서는 격자칸 안의 위치까지 더 세밀하게 나눠요. 격자칸 안에서 오른쪽으로 얼마나 갔는지 먼저 정하고, 그다음 위로 얼마나 갔는지 정해요. 로머나 좌표측정 도구를 쓸 때도 원칙은 같아요. 재기 전에 지도 축척과 도구 눈금이 맞는지 확인하는 것, 잊지 마세요.',
+  '이제 제가 짚는 지점을 각자 좌표로 읽어 볼게요. 답을 말하기 전에, 왼쪽 선과 아래 선을 기준으로 잡았는지, 오른쪽 수치를 먼저 읽었는지 스스로 한 번 더 확인해 보세요. 좌표는 한 자리만 틀려도 실제 위치에서는 차이가 아주 커요.'
+ ],
+ '071-COM-1008':[
+  '지도 거리측정은 지도 위 길이를 실제 땅의 거리로 바꾸는 과정이에요. 가장 먼저 확인할 건 축척이에요. 같은 1센티미터라도 축척이 다르면 실제 거리는 완전히 달라지니까요. 그러니까 자나 끈을 대기 전에, 지도 가장자리의 축척과 도표척도를 먼저 봐 주세요.',
+  '직선거리는 두 지점 사이를 자로 재고, 도표척도에 맞춰 실제 거리로 읽으면 돼요. 출발점과 도착점을 정확히 표시하고, 자의 영점이 출발점에 맞았는지 확인하세요. 지도 위에서 잰 선의 길이랑 실제 땅의 거리를 헷갈리지 않는 게 중요해요.',
+  '도로처럼 굽은 경로를 직선으로 한 번에 재면, 실제 이동거리보다 짧게 나와요. 이때는 끈이나 종이 가장자리를 경로를 따라 옮겨 가며 표시한 뒤, 그 길이를 도표척도에 대서 환산해요. 긴 경로는 구간을 나눠 재고 더하면 오차가 줄어들어요.',
+  '거리를 다 쟀으면, 이동로가 평지인지 급경사인지, 장애물이 있는지 다시 봐 주세요. 지도 거리만으로 실제 걸리는 시간이 정해지지는 않아요. 지형, 날씨, 장비 상태, 부대 절차까지 함께 봐야 실제 계획에 쓸 수 있어요.'
+ ],
+ '031-COM-1010':[
+  '개인 방독면은 지급받았다고 바로 쓸 수 있는 장비가 아니에요. 평소에 상태를 보고, 결함이 보이면 바로 조치해야 위협 상황에서 보호 기능을 기대할 수 있어요. 지금부터 장비를 분해하지 않는 범위에서, 겉모양과 주요 기능부를 순서대로 확인해 볼게요.',
+  '먼저 마스크 본체와 렌즈를 보세요. 렌즈에 균열이나 심한 흠집, 오염, 시야를 가리는 손상이 없어야 해요. 다음은 머리끈과 버클이에요. 끈이 꼬였거나 늘어나 있으면 밀착이 제대로 안 될 수 있어요. 밸브와 연결부도 이물질, 손상, 빠짐이 없는지 눈으로 확인하세요.',
+  '정화통과 휴대주머니도 같이 봐야 해요. 정화통 겉이 찌그러졌거나 손상되지 않았는지, 결합부가 정상인지 확인해요. 장비별 교체주기와 세부 정비 기준은 승인된 기술교범과 부대 절차를 따라 주세요. 임의로 고치거나, 쓸 수 있겠다고 혼자 판단하시면 안 돼요.',
+  '점검하다가 결함을 찾았으면, 그 장비를 정상 장비처럼 계속 쓰면 안 돼요. 사용을 제한하고, 부대가 정한 정비·기록·보고 절차에 따라 책임자에게 알려 주세요. 지금 각자 장비를 보면서, 확인한 항목과 발견한 걸 말해 볼까요?'
+ ],
+ '031-COM-1004':[
+  '화생방 오염이나 경보 상황에서는 방독면을 빠르고 정확하게 쓰는 게 중요해요. 그런데 빨리 움직이려고 순서를 빼먹으면 밀폐가 안 될 수 있어요. 오늘은 승인된 장비 절차에 따라 착용, 내부 공기 배출, 밀폐 확인, 그다음 행동까지 흐름을 확인해 볼게요.',
+  '착용을 시작할 때는 호흡과 눈을 보호할 준비를 하고, 휴대주머니에서 마스크를 꺼내 얼굴에 정확히 붙여 주세요. 머리끈은 한쪽만 세게 당기지 말고, 장비 절차에 따라 균형 있게 조여요. 안경이나 헬멧 같은 개인 장비와 부딪히는 부분은 현행 장비 지침에 맞춰 조정하시고요.',
+  '마스크를 쓴 다음에는 안에 남아 있을 수 있는 공기와 이물질을 승인된 방법으로 빼내고, 정화통 입구를 이용해 밀폐를 확인해요. 이건 그냥 동작이 아니라, 호흡 보호가 실제로 되고 있는지 확인하는 단계예요. 공기가 새거나 이상하면 부대 절차에 따라 바로 조치해 주세요.',
+  '착용이 끝났다고 상황이 끝나는 건 아니에요. 경보 전파, 휴대주머니 정리, 헬멧과 지정 보호장비 착용, 임무 지속까지 이어져요. 지금부터는 타이머를 켜 놓고, 정확한 순서와 밀폐 확인에 집중해서 반복해 볼게요.'
+ ],
+ '031-COM-1007':[
+  '화학·생물학 위험을 알아챘을 때는 뭐니뭐니해도 개인보호 조치를 늦추지 않는 게 중요해요. 경보를 들었거나 위험 징후를 봤으면, 승인된 절차에 따라 호흡기와 노출된 피부를 보호하고 주변에 위험을 알려 주세요. 상황별 세부 조치는 현행 부대 지침을 먼저 따라요.',
+  '시간 기준이 있는 절차는 평소에 반복해서 몸에 익혀야 해요. 방독면 착용, 노출 피부 제독, MOPP 4 전환은 각각 정해진 기준 안에서 정확한 순서로 해야 해요. 시간만 맞추는 데 집중하지 마시고, 장비가 실제로 밀폐됐는지, 단계를 하나도 빼먹지 않았는지도 같이 확인하세요.',
+  '노출 피부 제독은 교육용 설명과 실제 처치를 구분하셔야 해요. 훈련에서는 승인된 교육 절차와 훈련 장비를 쓰고, 실제 약품이나 해독제 사용, 의무 조치는 의료 권한과 현행 지침을 따라요. 오염 가능성이 있다고 느껴지면 혼자 판단해서 위험을 축소하지 마시고, 바로 보고하세요.',
+  '마스크를 벗지 않고 물을 마셔야 할 때는, 장비에 맞는 음수장치와 어댑터가 호환되는지 확인해요. 장비를 임의로 떼면 보호가 끊길 수 있으니까요. 여기까지 핵심은 위험 인지, 빠른 보호, 제독과 보호태세 전환, 그리고 보고와 임무 지속이에요.'
+ ],
+ '031-COM-1013':[
+  '방사선 위험은 냄새로도 색으로도 알 수 없는 경우가 많아요. 그래서 경고표지, 파손된 시설, 계측기가 이상하게 반응하는 것처럼 눈에 보이는 징후를 놓치지 않는 게 중요해요. 의심이 들 때는 가까이 가서 확인하려 하지 마시고, 먼저 위험을 알리고 거리를 확보하세요.',
+  '방사선 위험이 의심되면 개인보호장비를 갖추고 주변 사람들에게 상황을 알려요. 이때 확실하지 않은 걸 혼자 단정하지 마시고, 내가 본 사실과 위치를 분명하게 보고해 주세요. 이격이나 대피는 지휘통제와 CBRN·의무 담당자의 지시에 따라 진행해요.',
+  '선량계나 탐지기는 교육용 장비라도, 언제 쓰는 장비인지와 표시값이 무슨 뜻인지는 알아야 해요. 계측기가 이상하게 나온다고 원인을 혼자 확정하지 마세요. 장비 사용법, 이격거리, 선량관리 기준은 현장 지휘통제와 승인된 지침에 따라 적용해요.',
+  '오염 가능성이 있는 장비와 옷은 다른 사람이나 다른 구역으로 함부로 옮기지 않아요. 승인된 제독과 모니터링 절차를 따르고, 필요하면 의료평가를 받으세요. 핵심은 위험 지역에 머무는 시간을 줄이고, 거리를 벌리고, 지시에 따라 통제된 절차를 밟는 거예요.'
+ ],
+ '081-COM-1001':[
+  '전술적 전투 부상자 처치는 현장 안전과 부상자 처치를 같이 보는 체계예요. 가장 먼저 내 안전, 위협 상황, 추가로 다칠 가능성을 확인해요. 위험이 계속되는 곳에서 무리하게 처치하면 구조자도 부상자도 위험해지니까, 부대 전술 상황과 승인된 TCCC 지침을 따라 주세요.',
+  '부상자에게 접근할 수 있는 상황이면, 반응이 있는지 확인하고 생명을 위협하는 출혈부터 살펴요. 처치 순서는 교육받은 절차대로 진행하고, 현장에서 할 수 있는 처치와 의무 인계가 필요한 처치를 구분해야 해요. 장갑과 개인보호장비 챙기는 것도 잊지 마세요.',
+  '처치하는 동안에도 부상자 상태 변화를 계속 봐야 해요. 의식, 호흡, 출혈 통제 상태, 체온 유지는 한 번 보고 끝이 아니라 반복해서 확인해요. 부상자 정보와 내가 한 처치는 가능한 범위에서 기록하고, 후송 인계할 때 정확히 넘겨 주세요.',
+  '마지막으로 후송 계획을 확인해요. 부상자 위치, 다친 경위, 주요 처치, 달라진 상태를 정해진 절차에 따라 보고해요. 실제 처치는 현행 의무지침과 교육받은 권한 범위 안에서 하고, 이 대본은 교육 준비를 돕는 보조자료라는 점도 기억해 주세요.'
+ ],
+ '081-COM-1002':[
+  '지혈에서는 생명을 위협하는 출혈을 빨리 알아보는 게 먼저예요. 피가 계속 흐르거나, 옷이 금방 젖거나, 팔다리에서 심한 출혈이 보이면 바로 교육받은 지혈 절차를 적용해야 해요. 내 안전을 확인하고 장갑 같은 개인보호 조치를 한 뒤에 접근하세요.',
+  '출혈 부위를 확인했으면, 부위와 상태에 맞는 승인된 지혈 방법을 골라요. 팔다리 출혈인지, 눌러서 막을 수 있는 곳인지, 다른 손상은 없는지 확인해요. 지혈대나 지혈드레싱을 어디에 어떻게 붙이는지는 현행 TCCC 교육과 부대 의무지침을 따라야 하고, 임의로 다른 방법을 쓰시면 안 돼요.',
+  '지혈 조치를 한 뒤에는 출혈이 실제로 멈췄는지 다시 확인해요. 계속 피가 보이면 그냥 기다리지 마시고, 교육받은 보완 절차와 의무지원 요청 절차를 적용하세요. 적용 시간과 처치 내용은 가능한 범위에서 적어 두면 후속 의무인계에 큰 도움이 돼요.',
+  '지혈이 됐다고 관찰을 멈추면 안 돼요. 부상자 의식과 호흡을 확인하고, 저체온 예방과 후송 준비를 계속해요. 오늘 실습에서는 장비 위치, 적용 순서, 출혈 통제 확인, 기록과 보고를 중점적으로 볼게요.'
+ ],
+ '081-COM-1004':[
+  '기도 관리는 부상자가 공기를 충분히 들이쉬고 내쉴 수 있는지 확인하는 과정이에요. 먼저 반응과 호흡을 살피고, 기도가 막혔거나 막힐 것 같은 징후가 있는지 봐요. 위험이 계속되는 전술 환경에서는 현장 안전과 부대 절차를 함께 고려해야 하고요.',
+  '의식이 있는 부상자는 스스로 가장 편하게 숨 쉴 수 있는 자세를 잡도록 도와주고, 상태를 계속 지켜봐요. 의식이 떨어지거나 얼굴·목에 손상이 있거나 호흡이 이상하면, 교육받은 기도관리 절차와 의무지원 요청 기준을 적용해요. 장비는 자격과 권한 범위 안에서만 사용하세요.',
+  '기도보조 장비를 쓸 때는 장비 크기, 적용 대상, 금기사항을 정확히 확인해야 해요. 잘못된 장비나 방법은 상태를 더 나쁘게 만들 수 있으니까요. 훈련에서는 승인된 모형과 교육 절차를 쓰고, 실제 환자 처치는 현행 의무지침과 의료 권한을 따라요.',
+  '조치한 뒤에는 호흡이 좋아지는지 계속 평가하고, 필요하면 더 높은 수준의 의무지원을 요청해요. 기도 관리는 한 번 하고 끝이 아니라, 보는 것과 다시 평가하는 게 핵심이에요. 후송 인계할 때는 관찰한 징후와 한 처치를 정확히 전달해 주세요.'
+ ],
+ '081-COM-1003':[
+  '개방성 흉부상은 호흡에 바로 영향을 줄 수 있어서, 빨리 알아보고 처치해야 해요. 가슴에 관통상이나 벌어진 상처가 보이거나, 숨쉬기 힘들어하면 교육받은 절차대로 조치해요. 먼저 현장 안전과 추가 위협이 있는지 확인하시고요.',
+  '상처를 볼 때는 들어간 자리만 보지 말고, 가능하면 나온 자리도 같이 봐 주세요. 개방성 상처에는 승인된 밀폐 드레싱을 붙여서, 공기가 상처로 드나드는 걸 줄이는 게 목적이에요. 실제 붙이는 방법과 장비 종류는 현행 TCCC 교육 기준을 따라요.',
+  '드레싱을 붙인 뒤에는 부상자 호흡, 의식, 가슴 움직임을 계속 봐야 해요. 숨쉬기가 많이 힘들어지거나 상태가 달라지면, 바로 의무지원을 요청하고 교육받은 후속 절차를 적용하세요. 장비를 임의로 떼거나 새로운 처치를 시도하지 마시고, 지침과 의료지원 체계를 따르세요.',
+  '부상자는 계속 지켜보면서 빨리 후송해야 할 수도 있어요. 처치한 시간, 쓴 장비, 상태 변화를 가능한 범위에서 기록해서 인계해요. 실습에서는 드레싱을 완전히 밀착시키는지, 부상자 상태를 다시 평가하는지를 중점으로 볼게요.'
+ ],
+ '081-COM-1046':[
+  '부상자를 집결지로 옮기기 전에, 옮기는 것 자체가 안전한지 먼저 판단해야 해요. 위협이 계속되거나 주변이 불안정하면 구조자와 부상자가 모두 위험해져요. 지휘통제, 현장 안전, 부상자 상태를 종합해서 옮길 수 있는지, 어떻게 옮길지 결정하세요.',
+  '이동이 필요하면 부상자 의식, 호흡, 출혈 통제 상태, 척추·골격 손상 의심 여부를 봐요. 무리하게 자세를 바꾸면 상태가 나빠질 수 있으니, 교육받은 운반 방법과 쓸 수 있는 장비를 고르세요. 여러 명이 같이 움직일 때는 한 사람이 구호와 동작을 통제해요.',
+  '옮기는 동안에도 부상자 상태를 계속 보고, 들것이나 운반 장비가 잘 고정됐는지 확인해요. 경로에 장애물이나 경사, 차량 통행 위험이 있는지 미리 살피고, 필요하면 멈춰서 안전을 다시 확인하세요. 서두르다 다치는 것보다, 천천히라도 안전하게 통제하면서 옮기는 게 훨씬 나아요.',
+  '집결지에 도착하면 부상자 상태와 한 처치를 인계하고, 필요한 기록과 후송 절차를 이어가요. 옮기기 전, 옮기는 중, 도착한 뒤에 같은 정보를 반복해서 확인하는 게 중요해요. 오늘 실습에서는 역할 나누기, 구호 통일, 장비 고정, 안전한 이동 경로를 중점으로 볼게요.'
+ ]
+};
+const speechMoves={
+'071-COM-1000':['먼저 지도를 무릎 위에 펼쳐 볼까요?','제 손가락이 지도 가장자리를 한 바퀴 도는 걸 눈으로 따라와 보세요.','제 손끝이 가리키는 색과 기호를 한번 보세요.','이제 각자 지도에서 서로 다른 지점 다섯 군데를 골라 볼까요?'],
+'071-COM-1001':['지도에서 등고선이 촘촘한 곳과 넓은 곳을 먼저 찾아 손가락으로 짚어 보세요.','제 손가락이 등고선 하나를 따라 움직이는 걸 보세요.','제가 능선과 계곡을 하나씩 짚어 보여드릴게요. 그 모양을 눈에 담아 두세요.','각자 지형지물 하나를 골라서, 그 자리에 서 있다고 생각하고 주변을 말해 볼까요?'],
+'071-COM-1002':['지도 위에 격자선이 보이게 놓고, 제가 짚는 지점을 보세요.','제 손가락이 오른쪽으로 먼저, 그다음 위로 움직여요. 그 순서만 보세요.','제가 한 지점의 좌표를 처음부터 끝까지 소리 내어 읽어 볼게요.','이제 좌표자와 방안척을 손에 들어 보세요. 눈금을 어디에 맞추는지 보여드릴게요.','각자 다른 지점을 하나씩 맡아서, 읽는 순서를 입으로 말하면서 좌표를 적어 보세요.'],
+'071-COM-1008':['지도 가장자리에서 축척과 도표척도를 찾아 손가락으로 짚어 보세요.','제가 자의 영점을 출발점에 맞추는 동작을 보여드릴게요.','이제 종이의 곧은 모서리를 두 지점에 맞춰 볼게요. 표시하는 손동작을 보세요.','이번에는 끈을 꺼내 굽은 길에 얹어 볼게요. 끈이 길을 따라가는 모양을 보세요.','각자 짧은 구간과 굽은 구간을 하나씩 골라 직접 재 볼까요?'],
+'031-COM-1010':['각자 방독면과 휴대주머니를 무릎 위에 올려놓으세요. 분해는 하지 않아요.','제가 마스크를 손에 들고 렌즈부터 짚어 볼게요. 같은 부분을 손으로 확인하세요.','이번에는 렌즈를 비스듬히 들어 빛에 비춰 보는 동작까지 천천히 보여드릴게요.','결함을 발견했을 때 어떻게 적고 보고하는지, 기록 양식을 펴서 같이 볼게요.','각자 자기 장비를 같은 순서로 점검하고, 이상이 있으면 손을 들어 알려 주세요.'],
+'031-COM-1004':['방독면이 든 휴대주머니를 손 닿는 위치에 두세요. 아직 꺼내지는 마세요.','제가 착용 순서를 한 동작씩 끊어서 보여드릴게요. 손만 보세요.','이제 실제 속도로 한 번에 착용해 볼게요. 시간을 재면서 보세요.','착용한 뒤에 이어지는 행동을 보여드릴게요. 주변에 알리고, 휴대주머니를 정리하고, 헬멧과 보호장비를 갖추는 순서예요.','각자 순서대로 착용해 보세요. 옆 사람이 아니라 자기 손을 보세요.'],
+'031-COM-1007':['먼저 지금 이 자리에서 가장 가까운 엄폐물이 어디인지 눈으로 찾아보세요.','시간 기준을 하나씩 짚어 볼게요. 손가락으로 세면서 들으세요.','제가 엄폐 자세를 잡고 방독면과 보호장비를 갖추는 동작을 보여드릴게요.','제독 키트와 음수 장치를 손에 들고, 쓰는 순서를 보여드릴게요. 훈련이니까 실제로 피부에 바르지는 않아요.','상황카드를 하나 읽어 드릴게요. 각자 무엇부터 할지 순서대로 말해 보세요.'],
+'031-COM-1013':['주변에 방사선 경고표지나 이상한 표지판이 있는지 둘러보세요.','제가 탐지기와 선량계를 들고, 어떤 반응이 나오면 이상 징후로 보는지 보여드릴게요.','위험을 발견한 상황을 가정해서, 뒤로 물러나며 주변에 알리는 동작을 보여드릴게요.','오염 가능성이 있는 장비를 어떻게 다루는지, 손에 든 물건을 내려놓는 동작부터 보여드릴게요.','상황카드를 하나 읽어 드릴게요. 위험 징후, 즉시 조치, 보고 순서로 답해 보세요.'],
+'081-COM-1001':['먼저 주변을 한 바퀴 둘러보고, 지금 이 자리에서 위험한 게 뭔지 손으로 가리켜 보세요.','제가 손가락으로 순서를 하나씩 짚어 가며 설명할게요. 그 순서를 눈으로 따라와 보세요.','제가 마네킹 앞에 앉아서 반응 확인부터 순서대로 해 볼게요. 손이 어디로 가는지 보세요.','이제 제가 질문을 드릴게요. 답은 여러분이 소리 내어 말해 보세요.','상황카드를 하나 읽어 드릴게요. 각자 무엇부터 할지 소리 내어 말해 보세요.'],
+'081-COM-1002':['장갑을 끼고 훈련용 지혈대를 손에 들어 보세요. 아직 조이지는 마세요.','제가 지혈대를 대고, 밴드를 조이고, 회전 막대를 돌리는 순서를 천천히 보여드릴게요.','적용한 뒤에 출혈이 멈췄는지, 손끝 맥박이 잡히는지 확인하는 동작을 보여드릴게요.','적용 시간을 적고 T 표시를 남기는 동작을 같이 해 볼게요.','각자 직접 적용해 보세요. 시간을 재고, 마지막에 적용 시간을 적어 두세요.'],
+'081-COM-1004':['마네킹을 눕혀 놓고, 먼저 얼굴과 목 상태를 눈으로 살펴보세요.','제가 마네킹의 머리를 잡고 기도를 여는 두 가지 방법을 차례로 보여드릴게요. 손의 각도를 보세요.','기도가 열린 상태에서 호흡을 확인하는 동작을 보여드릴게요. 얼굴을 가까이 대는 자세까지 보세요.','비강인두관을 손에 들어 보세요. 어떤 경우에 쓰고, 어떤 경우에 쓰지 않는지 같이 볼게요.','각자 마네킹에서 기도를 열고 호흡을 확인한 뒤에, 비강인두관을 쓸지 말지 판단해서 말해 보세요.'],
+'081-COM-1003':['마네킹의 흉부를 보세요. 등 쪽에도 상처가 있는지 같이 확인할게요.','장갑과 고글을 착용하고, 상처를 드러내는 동작부터 보여드릴게요.','제가 밀폐 드레싱을 꺼내서 상처보다 넉넉하게 자르는 걸 보여드릴게요. 크기를 눈으로 재 보세요.','출구 상처를 확인한 뒤에 부상자를 계속 지켜보는 자세를 보여드릴게요.','각자 드레싱을 붙이고, 붙인 뒤에 호흡 상태를 다시 확인하는 것까지 해 보세요.'],
+'081-COM-1046':['이 자리에서 집결지까지의 경로를 손으로 그어 보고, 장애물이 어디인지 같이 볼게요.','들것과 판초를 펼쳐 보여드릴게요. 어떤 상황에서 무엇을 쓰는지 짚어 보세요.','상황을 하나 제시할게요. 이 상황이라면 어떤 방법을 고를지 같이 판단해 보세요.','두 사람이 함께 부상자를 옮기는 동작을 보여드릴게요. 구호 소리를 크게 들으세요.','조를 나눌게요. 조마다 이동법을 고른 뒤 지정 지점까지 직접 옮겨 보세요.']
+};
+const speechFinal={
+'071-COM-1000':'이제 각자 지도에서 서로 다른 지점 다섯 군데와 기본색 세 가지를 골라 짚어 보고, 그게 무슨 뜻인지 말해 볼까요? 범례를 펴 놓고 같이 확인하면 돼요. 제가 옆에서 하나씩 봐 드릴게요. 틀려도 괜찮아요.',
+'071-COM-1002':'이제 각자 맡은 지점의 좌표를 직접 계산해 볼게요. 오른쪽 수치를 먼저 읽고, 그다음 위쪽 수치를 읽으세요. 다 읽었으면 옆 사람에게 소리 내어 말해 보세요. 제가 순서와 결과를 하나씩 확인할게요. 틀려도 괜찮아요. 어느 단계에서 순서가 흔들렸는지 같이 찾아보면 돼요.',
+'071-COM-1008':'이제 각자 거리를 직접 재 볼게요. 짧은 구간 하나는 자로, 굽은 구간 하나는 끈으로 재세요. 잰 길이는 도표척도에 대서 실제 거리로 바꾸고, 결과를 말로 설명해 보세요. 제가 축척 확인부터 환산까지 순서대로 보고 있을게요.',
+'031-COM-1010':'이제 각자 자기 장비를 점검해 볼게요. 렌즈, 머리끈, 밸브, 정화통, 휴대주머니 순서를 지키세요. 이상이 있으면 손을 들어 알리고, 어느 부분이 어떻게 이상한지 말해 보세요. 저는 여러분이 같은 순서로 확인하는지, 결함을 놓치지 않는지 볼게요.',
+'031-COM-1004':'이제 각자 방독면을 착용해 볼게요. 제가 시간을 잴게요. 순서를 하나라도 건너뛰면 시간이 맞아도 다시 하겠어요. 착용이 끝나면 손을 들어서 밀폐 확인까지 마쳤다고 알려 주세요. 두세 번 반복하면 손이 먼저 기억하게 돼요.',
+'031-COM-1007':'이제 상황카드로 확인해 볼게요. 카드를 읽고, 위험을 알아챈 순간부터 제독, 보호태세 전환, 보고까지 순서대로 말해 보세요. 시간이 걸려도 괜찮아요. 순서를 빼먹지 않는 게 먼저예요.',
+'031-COM-1013':'이제 상황카드로 확인해 볼게요. 위험 징후를 찾고, 즉시 조치와 보고 사항을 순서대로 말해 보세요. 가까이 가지 않고 거리를 두는 판단이 첫 번째예요.',
+'081-COM-1001':'이제 상황카드로 확인해 볼게요. 카드를 읽고, 현장 안전 확인부터 출혈 통제, 기도, 호흡 순서로 무엇을 할지 소리 내어 말해 보세요. 손이 움직이는 순서와 입으로 말하는 순서가 같아야 해요.',
+'081-COM-1002':'이제 각자 지혈대를 직접 적용해 볼게요. 시간을 재고, 적용한 뒤에는 출혈이 멈췄는지와 손끝 맥박을 확인하세요. 마지막에 적용 시간을 적어 두세요. 제가 위치, 조임, 고정, 기록을 하나씩 볼게요.',
+'081-COM-1004':'이제 각자 마네킹에서 기도를 열고 호흡을 확인해 볼게요. 이어서 이 상황이라면 비강인두관을 쓸지 말지 판단해서 말해 보세요. 쓰지 않기로 했다면 그 이유도 같이 말해 보세요.',
+'081-COM-1003':'이제 각자 밀폐 드레싱을 적용해 볼게요. 상처 크기를 보고, 숨을 내쉬는 순간에 맞춰 붙이고, 붙인 뒤에 호흡 상태를 다시 확인하세요. 제가 드레싱 크기와 밀착, 재평가까지 볼게요.',
+'081-COM-1046':'이제 조를 나눠서 실제로 옮겨 볼게요. 조마다 상황카드를 받고, 이동법을 고르고, 역할을 나눈 뒤 지정 지점까지 옮기세요. 출발 전에 장비를 점검하고, 멈추라는 신호를 정해 두세요.'
+};
+const speechGlossary={
+'071-COM-1000':[['MAP READING','"MAP READING"은 지도판독이라고 부르는 훈련이에요. 군사지도를 읽고, 길과 위치를 찾는 일이죠.'],['도엽','지도 한 장 한 장을 도엽이라고 불러요. 쉽게 말해 지도 한 장의 이름표예요.'],['축척','축척은 지도 위 거리와 실제 땅 거리의 비율이에요. 1 대 50,000이면 지도 1센티미터가 땅에서는 500미터예요.'],['판번호','판번호는 이 지도가 몇 번째로 만들어진 판인지 알려 주는 번호예요. 새 판일수록 최근 정보가 담겨 있어요.'],['편각도표','편각도표는 진북, 자북, 그리드북, 이렇게 세 가지 북쪽이 서로 얼마나 어긋나는지 보여 주는 표예요.'],['범례','범례는 지도 위의 선과 색과 기호가 무슨 뜻인지 적어 둔 설명서예요.']],
+'071-COM-1001':[['등고선','등고선은 높이가 같은 지점을 이어 그린 선이에요. 선 하나하나가 땅의 높이를 나타내요.'],['간곡선','간곡선은 등고선 사이를 더 자세히 보여 주려고 가늘게 그은 보조선이에요.'],['능선','능선은 높은 지대가 길게 이어지는 부분이에요. 산의 등줄기라고 생각하면 돼요.'],['계곡','계곡은 낮은 지대가 길게 이어지는 부분이에요. 물이 흐르는 방향을 따라가면 찾기 쉬워요.'],['안부','안부는 높은 두 지형 사이가 낮게 내려간 지점이에요. 넘어가는 고개라고 생각하면 돼요.']],
+'071-COM-1002':[['격자','격자는 지도 위에 그어진 가로세로 선의 칸이에요. 이 칸 덕분에 같은 지점을 누구나 같은 숫자로 말할 수 있죠.'],['easting','영어로 easting이라고 부르는 건 동서 방향, 즉 오른쪽으로 읽는 숫자예요.'],['northing','영어로 northing이라고 부르는 건 남북 방향, 즉 위로 읽는 숫자고요.'],['로머','로머는 격자칸 안의 위치를 더 정확히 재는 자 같은 도구예요. 좌표자, 방안척이라고도 불러요.'],['100,000미터 격자 식별부호','넓은 지역에서 같은 숫자 좌표가 겹치지 않도록 구역을 나눠 붙인 번호예요.']],
+'071-COM-1008':[['축척','축척은 지도 위 거리와 실제 땅 거리의 비율이에요.'],['도표척도','도표척도는 지도 가장자리에 그려진 눈금 막대예요. 지도에서 잰 길이를 여기에 대면 실제 거리가 바로 나와요.'],['직선거리','직선거리는 두 지점을 곧게 이었을 때의 거리예요.'],['곡선거리','곡선거리는 길을 따라 굽이굽이 갔을 때의 거리예요.']],
+'031-COM-1010':[['CBRN','"CBRN"은 화학, 생물학, 방사능, 핵, 이 네 가지 위험을 묶어 부르는 말이에요.'],['방독면','방독면은 눈과 호흡기를 함께 덮어 오염된 공기로부터 얼굴을 지키는 장비예요.'],['정화통','정화통은 방독면에 붙는 통으로, 오염된 공기를 걸러 주는 부품이에요.'],['TM','"TM"은 기술교범, 영어로 Technical Manual이라고 부르는 장비 설명서예요.'],['DA Form 5988-E','"DA Form 5988-E"는 미 육군에서 장비 정비 상태를 적는 기록 양식이에요. 쉽게 말해 장비 점검일지죠.']],
+'031-COM-1004':[['휴대주머니','휴대주머니는 방독면을 넣어 몸에 지니는 주머니예요.'],['정화통','정화통은 방독면에 붙어 오염된 공기를 걸러 주는 통이에요.'],['밀폐','밀폐는 마스크와 얼굴 사이로 공기가 새지 않게 딱 붙은 상태를 말해요.'],['헬멧 처리','헬멧 처리는 마스크를 쓰기 전에 헬멧을 잠시 벗어 두는 동작이에요.']],
+'031-COM-1007':[['MOPP 4','MOPP는 보호태세, 즉 어느 수준까지 보호장비를 갖출지 정한 단계예요. MOPP 4는 가장 높은 단계로, 방독면과 보호복을 모두 갖춘 상태예요.'],['RSDL','"RSDL"은 피부에 묻은 화학 오염을 닦아내는 제독 로션이에요. 영어로 Reactive Skin Decontamination Lotion이라고 불러요.'],['M8/M9 탐지지','M8과 M9는 액체 오염을 확인하는 탐지지예요. 종이를 오염 의심 부위에 대고 색 변화로 판단해요.'],['생화학','생화학은 세균이나 독소 같은 생물학 무기와, 화학 물질을 이용한 공격을 함께 부르는 말이에요.'],['제독','제독은 피부나 장비에 묻은 오염 물질을 없애는 일이에요.']],
+'031-COM-1013':[['방사선','방사선은 눈에 보이지도 않고 냄새도 없는 에너지예요. 그래서 계측기와 표지로 확인해요.'],['선량계','선량계는 몸이 받은 방사선 양을 재는 작은 계측기예요.'],['이격','이격은 위험한 곳에서 거리를 벌리는 일이에요. 쉽게 말해 뒤로 물러나는 거예요.']],
+'081-COM-1001':[['TCCC','"TCCC"는 전술적 전투부상자 처치, 영어로 Tactical Combat Casualty Care라고 불러요. 전장에서 부상자를 살리는 응급처치 체계예요.'],['AVPU','"AVPU"는 의식수준을 네 단계로 나눈 거예요. Alert는 깨어 있음, Verbal은 말에 반응, Pain은 통증에 반응, Unconscious는 반응 없음이에요.'],['IFAK','"IFAK"은 개인 응급처치 키트, 영어로 Individual First Aid Kit이라고 불러요. 개인이 들고 다니는 응급처치 가방이죠.'],['DD1380','"DD1380"은 부상자 처치 내용을 적는 기록지예요. 훈련에서는 훈련용 기록지를 써요.']],
+'081-COM-1002':[['지혈대','지혈대는 사지를 조여 피의 흐름을 막는 장비예요.'],['CAT','"CAT"은 널리 쓰이는 지혈대의 한 종류예요. 영어로 Combat Application Tourniquet이라고 불러요.'],['윈들러스','윈들러스는 지혈대를 단단히 조이는 회전 막대예요. 돌려서 고정해요.'],['말단 맥박','말단 맥박은 손끝이나 발끝에서 느껴지는 맥박이에요. 지혈대가 제대로 조였는지 확인할 때 쓰죠.'],['T 표시','T 표시는 지혈대를 적용했다는 표시예요. 적용한 시간과 함께 몸에 적어 둬요.']],
+'081-COM-1004':[['NPA','"NPA"는 비강인두관, 영어로 Nasopharyngeal Airway라고 불러요. 코를 통해 기도가 막히지 않게 넣는 부드러운 관이에요.'],['두부 후굴법','두부 후굴법은 머리를 뒤로 젖혀 기도를 여는 방법이에요.'],['하악 견인법','하악 견인법은 턱을 앞으로 잡아당겨 기도를 여는 방법이에요.'],['흉복부','흉복부는 가슴과 배를 함께 부르는 말이에요.']],
+'081-COM-1003':[['밀폐 드레싱','밀폐 드레싱은 상처를 공기가 통하지 않게 막아 주는 재료예요.'],['개방성 흉부 상처','개방성 흉부 상처는 가슴에 구멍이 뚫려 바깥 공기가 들어오는 상처예요.'],['출구 상처','출구 상처는 물체가 몸을 뚫고 나온 자리예요.'],['청색증','청색증은 산소가 부족해 입술이나 손끝이 파랗게 변하는 증상이에요.']],
+'081-COM-1046':[['SKED','"SKED"는 데리고 다니기 쉽게 감을 수 있는 들것의 한 종류예요.'],['판초','판초는 비를 막는 천이에요. 전용 들것이 없을 때 부상자를 끌어 옮기는 데 써요.'],['장비 보조 끌기','장비 보조 끌기는 들것이나 끈을 몸에 걸고 부상자를 끌어 옮기는 방법이에요.'],['집결지','집결지는 부상자를 모아 후송을 기다리는 정해진 장소예요.']]
+};
+const speechEmphasis={
+'071-COM-1000':[
+ {lead:'이건 꼭 기억해 주세요.',text:'지도는 펼치자마자 지형부터 보는 게 아니라, 도엽명, 도엽번호, 축척, 판번호를 먼저 확인하는 거예요. 이 네 가지만 확인하면, 지금 손에 있는 지도가 맞는 지도인지 바로 판단할 수 있어요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'색과 기호는 절대 추측하지 마세요. 검은색은 인공 시설물, 파란색은 물, 갈색은 지형 정보로 읽는 게 일반적이지만, 지도마다 표기 약속이 다를 수 있으니 범례를 직접 확인해야 해요.'}],
+'071-COM-1001':[
+ {lead:'이건 꼭 기억해 주세요.',text:'등고선 간격이 좁으면 경사가 급하고, 넓으면 완만해요. 간격이 곧 경사예요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'능선과 계곡, 돌출부와 함몰부는 등고선이 굽은 방향만 보고 판단하지 마세요. 고도 숫자와 주변 등고선을 같이 비교해야 오판이 줄어들어요.'}],
+'071-COM-1002':[
+ {lead:'이건 꼭 기억해 주세요.',text:'오른쪽 먼저, 위쪽 나중에. 좌표는 이 순서만 바뀌어도 전혀 다른 곳을 가리켜요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'자릿수가 많을수록 정확도가 높아져요. 그리고 100,000미터 격자 식별부호는 지도 가장자리의 격자 참조표에서 확인해요. 이 부호가 없으면 좌표는 반쪽짜리예요.'}],
+'071-COM-1008':[
+ {lead:'이건 꼭 기억해 주세요.',text:'거리를 재기 전에 축척부터 확인하세요. 같은 1센티미터라도 축척이 다르면 실제 거리는 완전히 달라져요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'직선거리는 자로, 굽은 길은 끈이나 종이 띠로 재세요. 굽은 길을 직선으로 한 번에 재면 실제 이동거리보다 짧게 나와요.'}],
+'031-COM-1010':[
+ {lead:'이건 꼭 기억해 주세요.',text:'방독면은 지급받는 순간부터 관리 대상이에요. 마스크 본체, 렌즈, 머리끈, 밸브, 음수 장치, 정화통, 휴대주머니. 순서를 정해 두고 늘 같은 순서로 점검하세요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'결함이 보이면 임의로 고치지 마시고, 사용을 제한하고, 정해진 양식과 절차로 기록하고, 책임자에게 보고하세요. 사용 제한, 기록, 보고. 이 세 가지가 핵심이에요.'}],
+'031-COM-1004':[
+ {lead:'이건 꼭 기억해 주세요.',text:'방독면은 9초 이내예요. 시간이 지나면 보호가 시작되지 않아요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'빠르게, 그런데 순서대로. 숨을 멈추고 눈을 감고, 헬멧을 처리하고, 휴대주머니를 열고, 마스크를 쓰고, 머리끈을 조여요. 순서를 빼먹으면 밀폐가 깨져요.'},
+ {lead:'한 번 더 강조할게요.',text:'착용한 뒤에는 반드시 내부 공기를 빼내고 밀폐를 확인하세요. 그리고 헬멧이 떨어져도 방독면 착용을 먼저 계속해요.'}],
+'031-COM-1007':[
+ {lead:'이건 꼭 기억해 주세요.',text:'노출된 피부 제독은 1분 이내, MOPP 4 전환은 8분 이내예요. 이 두 시간은 협상 대상이 아니에요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'위험을 알아챘으면 추측하지 마세요. 보호하고, 알리고, 보고해요.'},
+ {lead:'한 번 더 강조할게요.',text:'방독면을 벗지 않고 물을 마시려면, 장비에 맞는 음수 장치와 어댑터가 호환되는지 먼저 확인하세요. 장비를 임의로 떼면 보호가 끊겨요.'}],
+'031-COM-1013':[
+ {lead:'이건 꼭 기억해 주세요.',text:'방사선은 보이지 않아요. 그래서 경고표지, 파손된 시설, 계측기의 이상 반응 같은 징후를 아는 게 곧 보호예요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'의심되면 가까이 가지 마세요. 위험을 알리고, 거리를 확보하고, 보고해요. 접근이 아니라 이격이에요.'}],
+'081-COM-1001':[
+ {lead:'이건 꼭 기억해 주세요.',text:'응급처치에서 가장 먼저 하는 일은 처치가 아니라 안전 확인이에요. 내 안전, 위협 상황, 추가로 다칠 가능성. 이 세 가지를 확인한 다음에 부상자에게 다가가요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'출혈 통제, 기도, 호흡, 그다음 기타 부상. 이 우선순위를 바꾸면 살릴 수 있는 생명을 놓쳐요.'},
+ {lead:'한 번 더 강조할게요.',text:'AVPU. Alert, Verbal, Pain, Unconscious. 의식수준은 이 네 단계로 확인해요.'}],
+'081-COM-1002':[
+ {lead:'이건 꼭 기억해 주세요.',text:'통제되지 않은 심한 출혈은 생명을 가장 빨리 앗아가는 부상 중 하나예요. 확인하는 즉시 멈추는 게 원칙이에요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'지혈대를 적용한 뒤에는 출혈이 멈췄는지, 말단 맥박이 잡히는지 꼭 확인하세요. 피가 계속 나오면 조임 상태를 확인하고, 승인된 절차에 따라 추가 지혈대 적용을 고려해요.'},
+ {lead:'한 번 더 강조할게요.',text:'적용 시간과 T 표시를 남기세요. 이 기록이 후송 의무인계의 생명선이에요.'}],
+'081-COM-1004':[
+ {lead:'이건 꼭 기억해 주세요.',text:'척추나 목 부상이 의심되면 머리 기울이기, 턱 들어올리기는 피하세요. 이 한 가지만 잊어도 기도를 열다가 목을 다치게 해요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'두부 후굴법과 하악 견인법, 상황에 맞는 방법을 골라야 해요. 그리고 기도가 열린 상태에서 흉복부 관찰, 호흡음 듣기, 공기 흐름 느끼기로 호흡을 확인해요.'},
+ {lead:'한 번 더 강조할게요.',text:'비강인두관은 쓸 상황과 피해야 할 상황이 분명해요. 귀나 코로 맑은 액체가 나오거나, 양쪽 콧구멍으로 넣을 수 없으면 쓰지 않아요.'}],
+'081-COM-1003':[
+ {lead:'이건 꼭 기억해 주세요.',text:'들어간 자리만 보지 말고 나온 자리도 확인하세요. 관통상은 들어간 곳보다 나온 곳이 더 위험할 수 있어요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'부상자가 숨을 내쉰 상태에서, 상처 가장자리보다 충분히 큰 밀폐 재료로 덮어요. 크기가 모자라면 밀폐가 안 돼요.'},
+ {lead:'한 번 더 강조할게요.',text:'붙이고 끝이 아니에요. 호흡곤란, 청색증, 불안정한 징후를 계속 보고, 드레싱 상태를 다시 확인하세요.'}],
+'081-COM-1046':[
+ {lead:'이건 꼭 기억해 주세요.',text:'옮기기 전에, 옮기는 게 안전한지 먼저 판단하세요. 위협이 계속되는 곳에서 무리하게 옮기면 구조자와 부상자가 다 위험해져요.'},
+ {lead:'한 번 더 말씀드릴게요.',text:'위협, 지형, 거리, 부상자 상태, 쓸 수 있는 인원과 장비. 이 다섯 가지를 같이 보고 이동법을 골라요.'},
+ {lead:'한 번 더 강조할게요.',text:'빠른 것보다 안전하고 통제된 이동이 우선이에요. 여러 명이 같이 움직일 때는 한 사람이 구호와 동작을 통제하세요.'}]
+};
+const speechSafetyEasy={
+'071-COM-1000':'쉽게 말해, 지도에 적힌 기준이 부대에서 쓰는 기준과 다르면 부대 기준을 따르라는 뜻이에요.',
+'071-COM-1001':'쉽게 말해, 야외에서 실제로 이동할 때는 안전 통제 계획을 먼저 확인하라는 뜻이에요.',
+'071-COM-1002':'쉽게 말해, 좌표를 말할 때 쓰는 기준점과 보고 형식은 이 임무에서 정한 걸 쓰라는 뜻이에요.',
+'071-COM-1008':'쉽게 말해, 지도에서 잰 거리는 평지의 곧은 거리 기준이라서, 실제로 걸을 때는 지형과 장애물 때문에 더 멀어질 수 있다는 뜻이에요.',
+'031-COM-1010':'쉽게 말해, 정화통을 언제 갈아야 하는지는 기억에 기대지 말고 장비 교범과 부대 지침을 펴서 보라는 뜻이에요.',
+'031-COM-1004':'쉽게 말해, 9초라는 기준과 착용 순서는 지금 쓰는 장비의 교범과 부대 지침으로 한 번 더 맞춰 보라는 뜻이에요.',
+'031-COM-1007':'쉽게 말해, 해독제나 약은 교육에서 설명만 하고, 실제로 투여하는 건 의료 권한을 가진 사람의 지시를 따른다는 뜻이에요.',
+'031-COM-1013':'쉽게 말해, 얼마나 떨어질지, 제독을 어떻게 할지는 현장 지휘관과 화생방·의무 담당자의 지시를 따른다는 뜻이에요.',
+'081-COM-1001':'쉽게 말해, 실제 부상자 처치와 후송은 교육받은 범위 안에서, 의료 감독과 현장 지휘 절차에 따라 하라는 뜻이에요.',
+'081-COM-1002':'쉽게 말해, 실제 환자에게는 현행 의무지침을 따르고, 교육에서는 훈련용 장비와 안전한 역할자만 쓴다는 뜻이에요.',
+'081-COM-1004':'쉽게 말해, 기도에 관을 넣는 시술은 자격과 교육 범위 안에서만 한다는 뜻이에요.',
+'081-COM-1003':'쉽게 말해, 흉부 손상은 응급 상황이니까 처치와 동시에 의무 지원을 요청하라는 뜻이에요.',
+'081-COM-1046':'쉽게 말해, 실습 전에 장비를 점검하고, 멈추라는 신호를 정해 두고, 옮기는 사람과 역할자의 안전을 먼저 확인하라는 뜻이에요.'
+};
+
+function speechDate(v){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||''));
+  if(!m)return '오늘';
+  return `${+m[1]}년 ${+m[2]}월 ${+m[3]}일`;
+}
+function speechNum(escaped){
+  return String(escaped).replace(/\d[\d,]*(?:\s*(?:초|분|시간|미터|센티미터|킬로미터|단계|자리|개|명|%))/g,m=>`<span class="speech-num">${m}</span>`);
+}
+function speechEmphHtml(lead,text){
+  return `<p class="speech-emph"><b class="speech-emph-lead">${esc(lead)}</b> ${speechNum(esc(text))}</p>`;
+}
+function checkToQuestion(c){
+  return String(c||'').replace(/(하|되|이|있)였다\.$/,'$1였는가?');
+}
+function speechOpeningPart(plan,total,meta){
+  const area=activeArea,n=plan.length;
+  const aud=(meta.aud||'').trim();
+  const who=(meta.who||'').trim();
+  const whoLine=who?`${who}${speechIeyo(who)}`:'교관이에요';
+  const ord=['첫 번째','두 번째','세 번째','네 번째','다섯 번째','여섯 번째'];
+  const roadmap=plan.map((p,i)=>`${ord[i]||((i+1)+'번째')}는 ${p.task.title}`).join(', ')+speechIeyo(plan.length?plan[plan.length-1].task.title:'');
+  let h=`<section class="speech-part"><div class="speech-part-head"><span class="speech-time">0분</span><span>여는 말 · ${esc(area)} 교육 개시</span></div>`;
+  h+=`<p class="speech-p">안녕하세요, ${esc(aud?aud+' 여러분':'여러분')}. 오늘은 ${esc(speechDate(meta.date))}이고요, ${esc(area)} 교육을 맡은 ${esc(whoLine)}. 우리가 함께할 시간은 모두 ${total}분이에요.</p>`;
+  h+=`<p class="speech-p">먼저 이 대본에 대해 한 가지만 말씀드릴게요. 이 대본은 처음 교육을 맡은 교관도 그대로 읽으면 수업이 되도록 만든 하나의 연설문이에요. 중간에 끊어 읽을 지문도, 외워야 할 대사도 없어요. 위에서부터 아래로 그대로 읽어 내려가시면 돼요.</p>`;
+  h+=`<p class="speech-p">오늘 목표는 분명해요. 교육이 끝날 때 여러분은 ${esc(area)} 분야의 핵심 개념과 수행 순서, 그리고 안전과 통제 기준을 설명하고, 실제로 적용할 수 있어야 해요.</p>`;
+  h+=`<p class="speech-p">오늘 다룰 과제는 모두 ${n}개예요. ${esc(roadmap)}. 이 순서대로 하나씩 짚어 갈게요.</p>`;
+  h+=speechEmphHtml('먼저, 이건 꼭 짚고 갈게요.','이 교육의 기준은 제 설명이 아니라 현행 교육지침과 부대 SOP, 그리고 승인된 절차예요. 제가 말씀드리는 내용과 현장 지침이 다르면, 언제나 현장 지침을 먼저 따라 주세요.');
+  if(meta.local)h+=`<div class="speech-safety"><b>현장 반영사항</b><br>${esc(meta.local)}</div>`;
+  h+=`<p class="speech-p">그럼 첫 번째 과제부터 시작해 볼게요.</p>`;
+  return h+'</section>';
+}
+function speechTaskPart(p,idx){
+  const t=p.task,notes=speechTalk[t.id]||detailedTalk[t.id]||[],moves=speechMoves[t.id]||[],glos=speechGlossary[t.id]||[];
+  const steps=t.steps||[];
+  const emph=(speechEmphasis[t.id]&&speechEmphasis[t.id].length)?speechEmphasis[t.id]:[{lead:'이건 꼭 기억해 주세요.',text:speechSay(t.safety||'')}];
+  const emphAt={};
+  emph.forEach((e,k)=>{const pos=Math.max(0,Math.min(steps.length-1,Math.round((k+1)*steps.length/(emph.length+1))-1));if(!emphAt[pos])emphAt[pos]=[];emphAt[pos].push(e);});
+  let h=`<section class="speech-part" data-task-id="${esc(t.id)}" tabindex="-1"><div class="speech-part-head"><span class="speech-time">${p.start}분</span><span>${idx+1}번째 과제 · ${esc(t.id)} | ${esc(t.title)}</span></div>`;
+  if(idx>0)h+=`<p class="speech-p">${esc(speechBridges[t.id]||`자, 이제 ${t.title} 과제로 넘어가 볼게요.`)}</p>`;
+  h+=`<p class="speech-p">지금부터 ${esc(t.title)} 과제를 시작해 볼게요. 이 과제에서 여러분이 할 수 있어야 하는 건 분명해요. ${esc(speechSay(t.standard))}</p>`;
+  if(glos.length){
+    h+=`<div class="speech-gloss"><b class="speech-gloss-title">먼저, 오늘 나올 말부터 정리해 볼게요</b><ul>${glos.map(g=>`<li><b>${esc(g[0])}</b> — ${esc(g[1])}</li>`).join('')}</ul><span class="speech-gloss-foot">이 말들은 외우지 않으셔도 돼요. 읽으면서 자연스럽게 익히면 돼요.</span></div>`;
+  }
+  steps.forEach((step,i)=>{
+    const isFinal=(i===steps.length-1&&!!speechFinal[t.id]);
+    const isLast=(i===steps.length-1);
+    const move=(isFinal||isLast)?'':(moves[i]||'');
+    const body=notes[i]?notes[i]:(isFinal?speechFinal[t.id]:speechSay(actualSpeech(t,step,i,0)));
+    h+=`<p class="speech-p">${move?esc(move)+' ':''}${esc(body)}</p>`;
+    (emphAt[i]||[]).forEach(e=>{h+=speechEmphHtml(e.lead,e.text);});
+  });
+  const qs=(t.checks||[]).map(checkToQuestion).map(speechSay);
+  if(qs.length){
+    h+=`<p class="speech-p">여기까지가 ${esc(t.title)} 과제였어요. 이제 스스로 확인해 볼까요? ${qs.map((q,i)=>`${{0:'첫째',1:'둘째',2:'셋째',3:'넷째',4:'다섯째',5:'여섯째'}[i]||((i+1)+'번째')}, ${esc(q)}`).join(' ')} 이 가운데 하나라도 '아니요'라면, 그 단계로 돌아가서 다시 해 보세요.</p>`;
+  }
+  const qa=(t.questions||[]).slice(0,2);
+  if(qa.length){
+    h+=`<p class="speech-qa">한 가지만 더 짚고 넘어갈게요. <b>${esc(speechSay(qa[0][0]))}</b><br>답은 이래요. ${esc(speechSay(qa[0][1]))}</p>`;
+    if(qa[1])h+=`<p class="speech-qa">하나 더 볼까요? <b>${esc(speechSay(qa[1][0]))}</b><br>답은 이래요. ${esc(speechSay(qa[1][1]))}</p>`;
+  }
+  h+=`<p class="speech-p">안전과 관련해서 마지막으로 한 말씀 드릴게요. ${esc(speechSay(t.safety||''))} ${esc(speechSafetyEasy[t.id]||'')}</p>`;
+  return h+'</section>';
+}
+function speechClosingPart(plan,total,local){
+  const area=activeArea;
+  const titles=plan.map((p,i)=>`${i+1}번 ${p.task.title}`).join(', ');  let h=`<section class="speech-part"><div class="speech-part-head"><span class="speech-time">${total}분</span><span>맺는 말 · 교육 정리</span></div>`;
+  h+=`<p class="speech-p">이상으로 ${esc(area)} 교육의 본 대본을 모두 마쳤어요. 오늘 우리는 ${esc(titles)}${speechEul(titles)} 차례로 봤어요.</p>`;
+  h+=`<p class="speech-p">돌아보면 오늘의 핵심은 하나로 모여요. 정확한 순서, 확인된 장비, 그리고 안전과 통제. 이 세 가지예요. 이 세 가지가 갖춰지면 나머지는 반복으로 익힐 수 있어요.</p>`;
+  h+=speechEmphHtml('이건 꼭 기억해 주세요.','연습에서는 틀려도 괜찮아요. 그런데 실전에서는 절차를 빼먹지 마세요. 오늘 배운 순서를 그대로 몸에 익혀 두면, 당황한 순간에도 손이 먼저 움직이에요.');
+  h+=`<p class="speech-p">마지막으로 하나만 더 말씀드릴게요. 이 대본은 교육 준비를 돕기 위한 초안이에요. 교육을 하기 전에 현행 교육지침과 부대 SOP, 안전지침, 그리고 승인된 평가기준을 담당 교관이 마지막으로 확인해 주세요.</p>`;
+  if(local)h+=`<div class="speech-safety"><b>현장 반영사항</b><br>${esc(local)}</div>`;
+  h+=`<p class="speech-p">오늘 교육에 끝까지 함께해 주신 여러분, 수고하셨어요. 이상으로 마칠게요.</p>`;
+  return h+'</section>';
+}
+function speechModeSection(plan,list,total,meta){
+  let h=`<section class="doc-section"><h3><span>02</span>${esc(scriptOptionLabel('speech'))}</h3>`;
+  h+=`<div class="screenplay-note"><b>읽는 방법</b> — 이 대본은 처음 교육을 맡은 교관도 그대로 읽으면 수업이 되도록 만든, 친근한 말투의 연설문이에요. ① 노란 상자는 그 과제에서 놓치면 안 되는 핵심이에요. 한 박자 느리게, 또박또박 읽어 주세요. ② '보세요', '제가 보여드릴게요' 같은 말이 나오면 실제로 손가락으로 가리키거나 동작을 하면서 읽으시고요. ③ 용어 안내 상자는 읽고 넘어가면 돼요. 외울 필요는 없어요.</div>`;
+  h+='<div class="speech-script">';
+  h+=speechOpeningPart(plan,total,meta||{});
+  plan.forEach((p,i)=>{h+=speechTaskPart(p,i);});
+  h+=speechClosingPart(plan,total,(meta||{}).local);
+  h+='</div></section>';
+  return h;
+}
+
+function renderSelectedMode(mode,plan,list,total,meta){if(mode==='speech')return speechModeSection(plan,list,total,meta||{});let content=`<section class="doc-section"><h3><span>02</span>${esc(scriptOptionLabel(mode))}</h3><div class="screenplay-note">※ ${esc(modeIntro(mode))} 세부항목별 시간은 선택 입력이며, 비워 둔 항목은 전체 교육시간의 남은 시간을 5분 단위로 자동 배정합니다.</div>`;content+=scene('0:00','교육 개시',cue('교관 행동','교육생과 교육자료·장비 상태를 확인한다.')+dialogue('교관',screenplayOpening(activeArea)));plan.forEach((p,i)=>{const next=plan[i+1]?.task;if(mode==='brief')content+=briefScene(p);else if(mode==='interactive')content+=interactiveScene(p,next);else if(mode==='practice')content+=practiceScene(p,next);else if(mode==='rehearsal')content+=rehearsalScene(p,next);else content+=dialogueScene(p,next)});content+=scene(`${total}분`,'교육 정리 및 종료',cue('교관 행동','질문을 받고 장비와 자료를 정리한다.')+dialogue('교관',screenplayClosing(activeArea)));return content+'</section>'}
+
+function validationMessage(list,total){
+  if(!list.length)return '<b>대본에 포함할 과제를 최소 1개 이상 선택하십시오.</b><br>세부항목별 교육시간 목록의 왼쪽 체크박스로 과제를 선택할 수 있습니다.';
+  const minTotal=list.length*5;
+  if(total>0&&total<minTotal)return `<b>전체 교육시간이 부족합니다.</b><br>선택된 과제 ${list.length}개 기준 최소 ${list.length}×5 = ${minTotal}분 이상의 전체 교육시간이 필요합니다. 현재 ${total}분입니다.`;
+  if(!validStep(total,10)||total===0)return '<b>전체 교육시간을 설정하십시오.</b><br>전체 교육시간은 10분 단위로 선택하거나 직접 입력해야 합니다.';
+  const detailTotal=list.reduce((a,t)=>a+detailTime(t),0);
+  if(list.some(t=>!validStep(detailTime(t),5))||detailTotal>total)return `<b>세부항목별 교육시간 설정을 확인하십시오.</b><br>직접 입력한 시간은 5분 단위여야 하며, 합계(${detailTotal}분)는 전체 교육시간 ${total}분을 초과할 수 없습니다. 미설정 항목은 남은 시간을 자동 배정합니다.`;
+  const unset=list.filter(t=>detailTime(t)===0);
+  if(unset.length&&total-detailTotal<unset.length*5)return `<b>세부항목 자동 배정 시간이 부족합니다.</b><br>미설정 과제 ${unset.length}개에 최소 5분씩 배정하려면 전체 교육시간이 ${detailTotal+unset.length*5}분 이상이어야 합니다. 현재 ${total}분입니다.`;
+  const times=allocatedTimes(list,total),zero=list.filter((t,i)=>times[i]<=0);
+  if(zero.length)return `<b>0분으로 배정되는 과제가 있습니다.</b><br>${zero.map(t=>esc(t.id)).join(', ')} — 전체 교육시간을 늘리거나 다른 과제의 시간을 줄여 모든 과제에 5분 이상 배정되도록 하십시오.`;
+  return '';
+}
+function areaDocument(){
+ const list=selectedTasks(),total=topicTime(),detailTotal=list.reduce((a,t)=>a+detailTime(t),0);
+ const invalid=validationMessage(list,total);
+ if(invalid)return `<div class="empty">${invalid}</div>`;
+ const plan=effectivePlan(list,total),mode=document.getElementById('scriptMode').value,who=esc(document.getElementById('instructor').value||'미지정'),date=esc(document.getElementById('trainingDate').value||'미지정'),aud=esc(document.getElementById('audience').value||'미지정'),local=document.getElementById('localNote').value.trim();
+ const speechMeta={who:document.getElementById('instructor').value.trim(),date:document.getElementById('trainingDate').value,aud:document.getElementById('audience').value.trim(),local:document.getElementById('localNote').value.trim()};
+ const qas=combinedQuestions(list).map(q=>`<tr><td class="question-text">${esc(q[0])}: <span class="actual-question">${esc(q[1])}</span></td><td>${esc(q[2])}</td></tr>`).join('');
+ const safetyItems=list.map(t=>`<li><b>${esc(t.id)} | ${esc(t.title)}</b>${esc(t.safety||'현행 승인 기준과 부대 SOP를 적용합니다.')}</li>`).join('');
+ return `<div class="doc-head"><div class="kicker">FY27 AWT · ${esc(activeArea)} · ${esc(scriptOptionLabel(mode))}</div><h2>${esc(activeArea)} ${mode==='speech'?'연설문형 ':''}전체 강의대본</h2><div class="meta"><span>교관: ${who}</span><span>교육일자: ${date}</span><span>교육대상: ${aud}</span><span>총 교육시간: ${total}분</span><span>대본 포함 과제: ${list.length}개</span></div></div><div class="objective"><strong>교관 낭독용 교육목표</strong>${mode==='speech'?`“오늘 교육이 끝나면 여러분은 ${esc(activeArea)} 분야의 핵심 개념, 수행 순서, 그리고 안전·통제 기준을 설명하고 적용할 수 있어야 해요.”`:`“오늘 교육이 끝나면 여러분은 ${esc(activeArea)} 분야의 핵심 개념, 수행 순서, 그리고 안전·통제 기준을 설명하고 적용할 수 있어야 합니다.”`}</div><section class="doc-section"><h3><span>01</span>교육분야 시간 편성</h3><table class="timeline"><thead><tr><th>시간</th><th>세부항목 / 준비내용</th></tr></thead><tbody>${timelineRows(planRows(plan,list))}</tbody></table></section>${renderSelectedMode(mode,plan,list,total,speechMeta)}<section class="doc-section"><h3><span>03</span>교관 확인용 구두질문 및 모범답안</h3><table class="timeline oral-qa"><thead><tr><th>질문</th><th>모범답안</th></tr></thead><tbody>${qas}</tbody></table></section><section class="doc-section"><h3><span>04</span>교관 평가 체크리스트</h3><ul class="checklist">${combinedChecks(list).map(c=>`<li>${esc(c)}</li>`).join('')}</ul></section><section class="doc-section"><h3><span>05</span>안전·통제 유의사항</h3><div class="note"><b>안전·통제:</b> 각 세부항목별 최신 승인 기준과 부대 SOP를 우선 적용합니다. 아래 과제별 유의사항을 교육 전에 확인하십시오.${local?`<br><br><b>현장 반영사항:</b> ${esc(local)}`:''}</div><ul class="safety-list">${safetyItems}</ul></section><div class="small">본 문서는 핸드북 기반 교육 준비용 초안입니다. 교육 시행 전 최신 승인 문서와 담당 기능부서 지침을 확인하십시오.</div>`
+}
+function generatedScriptReady(){const doc=document.getElementById('document');return !!doc&&doc.dataset.generated==='true'&&!doc.querySelector('.empty')}
+function updateGeneratedScriptActions(){
+  const ready=generatedScriptReady(),p=document.getElementById('printScriptBtn');if(p)p.disabled=!ready;const c=document.getElementById('copyScriptBtn');if(c)c.disabled=!ready;const tp=document.getElementById('prompterBtn');if(tp)tp.disabled=!ready;
+  const eb=document.getElementById('editScriptBtn');if(eb)eb.disabled=!ready;
+  if(!ready&&scriptEditing)setEditUi(false);
+  const rev=document.getElementById('revertScriptBtn');if(rev)rev.hidden=!ready||!(scriptEditing||hasScriptEdits());
+}
+function printGeneratedScript(){
+  if(!generatedScriptReady()){
+    alert('먼저 교육분야 전체 대본을 생성하십시오.');
+    return;
+  }
+  if(typeof commitScriptEdit==='function')commitScriptEdit(true);
+  window.print();
+}
+function generateDocument(){saveDetailInputs();if(typeof commitScriptEdit==='function')commitScriptEdit(true);const doc=document.getElementById('document');doc.innerHTML=areaDocument();doc.dataset.generated=doc.querySelector('.empty')?'false':'true';generatedOriginalHtml=doc.dataset.generated==='true'?doc.innerHTML:'';updateSummaries();updateGeneratedScriptActions()}
+function downloadHtml(){if(typeof commitScriptEdit==='function')commitScriptEdit(true);const copy=document.documentElement.outerHTML,blob=new Blob(['<!doctype html>\n'+copy],{type:'text/html;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='FY27_AWT_교관대본생성기_실제낭독대사형.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),200)}
+function documentPlainText(){
+  const doc=document.getElementById('document');
+  const text=(doc.innerText||doc.textContent||'');
+  return text.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+async function copyScriptText(){
+  if(!generatedScriptReady()){alert('먼저 교육분야 전체 대본을 생성하십시오.');return}
+  if(typeof commitScriptEdit==='function')commitScriptEdit(true);
+  const text=documentPlainText();
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){ok=false}
+  if(!ok){
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=text;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';
+      document.body.appendChild(ta);ta.select();
+      ok=document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){ok=false}
+  }
+  const btn=document.getElementById('copyScriptBtn');
+  if(!btn)return;
+  if(ok){
+    const prev=btn.dataset.label||btn.textContent;
+    btn.dataset.label=prev;
+    btn.textContent='복사되었습니다 ✓';
+    setTimeout(()=>{btn.textContent=prev},1600);
+  }else{
+    alert('복사에 실패했습니다. 대본 영역을 선택해 직접 복사하십시오.');
+  }
+}
+function applyFontSize(large){
+  const doc=document.getElementById('document');
+  if(doc)doc.classList.toggle('font-large',!!large);
+  const btn=document.getElementById('fontToggleBtn');
+  if(btn){btn.textContent=large?'글자 보통':'글자 크게';btn.setAttribute('aria-pressed',large?'true':'false')}
+}
+function toggleFontSize(){
+  const doc=document.getElementById('document');
+  const large=!doc.classList.contains('font-large');
+  applyFontSize(large);
+  try{localStorage.setItem(FONT_STORAGE_KEY,large?'1':'0')}catch(e){}
+}
+function initFontSize(){
+  let large=false;
+  try{large=localStorage.getItem(FONT_STORAGE_KEY)==='1'}catch(e){large=false}
+  applyFontSize(large);
+}
+
+/* ===== 생성 대본 직접 수정(편집) 모드 ===== */
+var EDITABLE_BLOCK_TAGS='script,style,link,meta,iframe,object,embed,form,input,button,select,textarea,base,noscript,template';
+var generatedOriginalHtml='';
+var scriptEditing=false;
+
+function scriptDocumentEl(){return document.getElementById('document')}
+
+function sanitizeEditedScript(root){
+  if(!root)return;
+  Array.prototype.forEach.call(root.querySelectorAll(EDITABLE_BLOCK_TAGS),function(n){if(n.parentNode)n.parentNode.removeChild(n)});
+  var all=[root].concat(Array.prototype.slice.call(root.querySelectorAll('*')));
+  all.forEach(function(el){
+    if(!el||!el.attributes)return;
+    Array.prototype.slice.call(el.attributes).forEach(function(attr){
+      var name=String(attr.name||'').toLowerCase();
+      if(name.indexOf('on')===0||name==='srcdoc'||name==='formaction'){el.removeAttribute(attr.name);return}
+      if(name==='xlink:href'&&/^\s*javascript:/i.test(attr.value)){el.removeAttribute(attr.name);return}
+      if((name==='href'||name==='src'||name==='action')&&/^\s*(javascript|vbscript|data:text\/html)/i.test(attr.value))el.removeAttribute(attr.name);
+    });
+    if(el!==root&&el.hasAttribute&&el.hasAttribute('contenteditable'))el.removeAttribute('contenteditable');
+  });
+}
+
+function hasScriptEdits(){
+  var doc=scriptDocumentEl();
+  return !!doc && generatedOriginalHtml!=='' && doc.innerHTML!==generatedOriginalHtml;
+}
+
+function setEditUi(editing){
+  var doc=scriptDocumentEl(),btn=document.getElementById('editScriptBtn'),bar=document.getElementById('editBar'),rev=document.getElementById('revertScriptBtn');
+  var activeInBar=!!(bar&&bar.contains(document.activeElement));
+  scriptEditing=!!editing;
+  if(doc){
+    if(editing){
+      doc.setAttribute('contenteditable','true');
+      doc.setAttribute('spellcheck','false');
+      doc.classList.add('editing');
+    }else{
+      doc.removeAttribute('contenteditable');
+      doc.removeAttribute('spellcheck');
+      doc.classList.remove('editing');
+      try{window.getSelection().removeAllRanges()}catch(e){}
+    }
+  }
+  if(btn){
+    btn.textContent=editing?'✅ 수정 완료':'✏️ 대본 수정';
+    btn.classList.toggle('is-editing',!!editing);
+    btn.setAttribute('aria-pressed',editing?'true':'false');
+    btn.disabled=!generatedScriptReady();
+  }
+  if(bar)bar.hidden=!editing;
+  if(rev)rev.hidden=!(editing||hasScriptEdits())||!generatedScriptReady();
+  if(!editing&&activeInBar&&btn){try{btn.focus({preventScroll:true})}catch(e){}}
+}
+
+function beginScriptEdit(){
+  if(!generatedScriptReady()||scriptEditing)return;
+  var doc=scriptDocumentEl();
+  if(!doc)return;
+  if(generatedOriginalHtml==='')generatedOriginalHtml=doc.innerHTML;
+  setEditUi(true);
+  try{doc.focus({preventScroll:true})}catch(e){}
+  var bar=document.getElementById('editBar');
+  if(bar&&bar.scrollIntoView){try{bar.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){try{bar.scrollIntoView(true)}catch(e2){}}}
+}
+
+function commitScriptEdit(silent){
+  if(!scriptEditing)return;
+  var doc=scriptDocumentEl();
+  if(doc)sanitizeEditedScript(doc);
+  setEditUi(false);
+}
+
+function toggleScriptEdit(){
+  if(scriptEditing)commitScriptEdit();else beginScriptEdit();
+}
+
+function revertScriptEdit(){
+  if(!generatedScriptReady()||!generatedOriginalHtml)return;
+  var doc=scriptDocumentEl();
+  if(!doc)return;
+  if(doc.innerHTML!==generatedOriginalHtml&&!window.confirm('수정한 내용을 버리고 이번에 생성된 원본 대본으로 되돌릴까요?'))return;
+  commitScriptEdit(true);
+  doc.innerHTML=generatedOriginalHtml;
+  doc.dataset.generated='true';
+  setEditUi(false);
+  updateGeneratedScriptActions();
+}
+
+function insertPlainTextAtCaret(text){
+  var doc=scriptDocumentEl(),sel=window.getSelection();
+  if(!doc||!sel||!sel.rangeCount)return;
+  var range=sel.getRangeAt(0);
+  if(!range||!doc.contains(range.commonAncestorContainer))return;
+  range.deleteContents();
+  var frag=document.createDocumentFragment();
+  var lines=String(text==null?'':text).replace(/\r\n?/g,'\n').split('\n');
+  lines.forEach(function(line,i){
+    if(i>0)frag.appendChild(document.createElement('br'));
+    if(line)frag.appendChild(document.createTextNode(line));
+  });
+  var last=frag.lastChild;
+  if(!last)return;
+  range.insertNode(frag);
+  var after=document.createRange();
+  after.setStartAfter(last);
+  after.collapse(true);
+  sel.removeAllRanges();
+  sel.addRange(after);
+}
+
+(function initScriptEdit(){
+  var doc=scriptDocumentEl();
+  if(!doc)return;
+  doc.addEventListener('paste',function(e){
+    if(!scriptEditing)return;
+    var cd=e.clipboardData||window.clipboardData;
+    if(!cd)return;
+    var text='';
+    try{text=cd.getData('text/plain')||''}catch(err){text=''}
+    e.preventDefault();
+    insertPlainTextAtCaret(text);
+  });
+  doc.addEventListener('dragover',function(e){if(scriptEditing)e.preventDefault()});
+  doc.addEventListener('drop',function(e){
+    if(!scriptEditing)return;
+    e.preventDefault();
+    var text='';
+    try{text=(e.dataTransfer&&e.dataTransfer.getData('text/plain'))||''}catch(err){text=''}
+    if(!text)return;
+    if(document.caretRangeFromPoint){
+      try{
+        var r=document.caretRangeFromPoint(e.clientX,e.clientY);
+        if(r){var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+      }catch(err){}
+    }
+    insertPlainTextAtCaret(text);
+  });
+  doc.addEventListener('input',function(){
+    if(!scriptEditing)return;
+    var rev=document.getElementById('revertScriptBtn');
+    if(rev)rev.hidden=!generatedScriptReady()||!hasScriptEdits();
+  });
+})();
+
+document.getElementById('trainingDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById('topicTimeSelect').innerHTML=optionList(10,480);
+document.getElementById('topicTimeSelect').value='0';
+changeArea();
+initFontSize();
+updateGeneratedScriptActions();
+</script>
+<script>
+(function(){
+  const updateStickySidebarOffset=()=>{
+    const header=document.querySelector('.top');
+    if(header) document.documentElement.style.setProperty('--awt-header-height', `${header.offsetHeight}px`);
+  };
+  window.addEventListener('load', updateStickySidebarOffset);
+  window.addEventListener('resize', updateStickySidebarOffset);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(updateStickySidebarOffset);
+  document.addEventListener('DOMContentLoaded', updateStickySidebarOffset);
+})();
+</script>
+<script>
+/* ===== 텔레프롬프터(프롬프터) 모드 ===== */
+(function(){
+  const overlay=document.getElementById('tpOverlay');
+  if(!overlay)return;
+  const stage=overlay.querySelector('.tp-stage');
+  const scroller=document.getElementById('tpScroll');
+  const content=document.getElementById('tpContent');
+  const btnOpen=document.getElementById('prompterBtn');
+  const btnPlay=document.getElementById('tpPlay');
+  const btnClose=document.getElementById('tpClose');
+  const btnHome=document.getElementById('tpHome');
+  const btnSpeedUp=document.getElementById('tpSpeedUp');
+  const btnSpeedDown=document.getElementById('tpSpeedDown');
+  const btnFontUp=document.getElementById('tpFontUp');
+  const btnFontDown=document.getElementById('tpFontDown');
+  const speedInput=document.getElementById('tpSpeed');
+  const speedVal=document.getElementById('tpSpeedVal');
+  const fontVal=document.getElementById('tpFontVal');
+  const jump=document.getElementById('tpJump');
+  const titleMain=document.getElementById('tpTitleMain');
+  const titleSub=document.getElementById('tpTitleSub');
+  const SLOW=['아주 느림','느림','조금 느림','보통 느림','보통','보통 빠름','조금 빠름','빠름','아주 빠름','최고 빠름','매우 빠름','훨씬 빠름','초고속','초고속+','최대 속도'];
+  const FONT_KEY='awt-tp-font',SPEED_KEY='awt-tp-speed',LINE_HEIGHT=1.7,BAND_RATIO=0.38;
+  let fs=46,speed=6,playing=false,rafId=0,lastT=0,acc=0,userHold=false,holdTimer=0,parts=[];
+
+  function store(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+  function load(k){let v=0;try{v=parseInt(localStorage.getItem(k)||'0',10)||0}catch(e){v=0}return v}
+
+  function defaultFont(){
+    const w=window.innerWidth||document.documentElement.clientWidth||1280;
+    if(w<=430)return 30;
+    if(w<=570)return 32;
+    if(w<=820)return 40;
+    if(w<=1200)return 44;
+    return 48;
+  }
+  function layout(){
+    if(overlay.hidden)return;
+    const h=stage.clientHeight||Math.round(window.innerHeight*0.75);
+    content.style.paddingTop=Math.max(10,Math.round(h*BAND_RATIO-fs*2.5))+'px';
+    content.style.paddingBottom=Math.round(h*0.75)+'px';
+  }
+  function applyFont(v){
+    fs=Math.max(18,Math.min(96,Math.round(v)));
+    overlay.style.setProperty('--tp-fs',fs+'px');
+    if(fontVal)fontVal.textContent=fs+'px';
+    store(FONT_KEY,fs);
+    layout();
+  }
+  function setSpeed(v){
+    speed=Math.max(1,Math.min(15,Math.round(+v||6)));
+    if(speedInput)speedInput.value=String(speed);
+    if(speedVal)speedVal.textContent=speed+' · '+SLOW[speed-1];
+    store(SPEED_KEY,speed);
+  }
+  const CPM_1_15=[150,175,200,235,270,305,340,375,410,450,520,600,680,740,800]; // 1~15단계 분당 글자수(cpm)
+  function pxPerSec(){
+    const cpm=CPM_1_15[Math.max(1,Math.min(15,speed))-1];  // 분당 글자 수(낭독 속도)
+    const w=Math.max(220,content.clientWidth||window.innerWidth);
+    return (cpm/60)*LINE_HEIGHT*fs*fs/w;
+  }
+  function setPlaying(v){
+    playing=!!v;
+    if(rafId){cancelAnimationFrame(rafId);rafId=0}
+    lastT=0;acc=0;
+    btnPlay.textContent=playing?'⏸ 일시정지':'▶ 재생';
+    btnPlay.classList.toggle('is-playing',playing);
+    btnPlay.setAttribute('aria-pressed',playing?'true':'false');
+    if(playing)rafId=requestAnimationFrame(tick);
+  }
+  function tick(t){
+    rafId=0;
+    if(!playing)return;
+    if(!lastT)lastT=t;
+    let dt=(t-lastT)/1000;
+    lastT=t;
+    if(!(dt>0))dt=0;
+    if(dt>0.2)dt=0.2;
+    if(!userHold){
+      acc+=pxPerSec()*dt;
+      if(acc>=1){
+        const step=Math.floor(acc);
+        acc-=step;
+        scroller.scrollTop=scroller.scrollTop+step;
+      }
+    }
+    const max=scroller.scrollHeight-scroller.clientHeight;
+    if(max>4&&scroller.scrollTop>=max-1){setPlaying(false);return}
+    rafId=requestAnimationFrame(tick);
+  }
+  function hold(){userHold=true;acc=0;clearTimeout(holdTimer);holdTimer=setTimeout(function(){userHold=false;acc=0;lastT=0},1200)}
+
+  function partLabel(p){
+    const head=p.querySelector('.speech-part-head')||p.querySelector('.scene-head');
+    let t='';
+    if(head){
+      const kids=Array.prototype.slice.call(head.children).map(function(c){return (c.textContent||'').trim()}).filter(Boolean);
+      t=kids.length?kids.join(' · '):(head.textContent||'');
+    }
+    if(!t)t=p.textContent||'';
+    t=t.replace(/\s+/g,' ').trim();
+    if(t.length>42)t=t.slice(0,42)+'…';
+    return t;
+  }
+  function buildContent(){
+    content.textContent='';
+    jump.textContent='';
+    parts=[];
+    const doc=document.getElementById('document');
+    let section=null;
+    if(doc){
+      Array.prototype.forEach.call(doc.querySelectorAll('.doc-section'),function(s){
+        const sp=s.querySelector('h3 > span');
+        if(sp&&sp.textContent.trim()==='02')section=s;
+      });
+      if(!section){
+        Array.prototype.some.call(doc.querySelectorAll('.doc-section'),function(s){
+          if(s.querySelector('.speech-part,.scene')){section=s;return true}
+          return false;
+        });
+      }
+    }
+    const holder=document.createElement('div');
+    if(section){
+      const clone=section.cloneNode(true);
+      const h3=clone.querySelector('h3');
+      if(h3&&h3.parentNode)h3.parentNode.removeChild(h3);
+      Array.prototype.forEach.call(clone.querySelectorAll('.screenplay-note'),function(n){if(n.parentNode)n.parentNode.removeChild(n)});
+      holder.appendChild(clone);
+    }
+    content.appendChild(holder);
+    const h2=doc?doc.querySelector('.doc-head h2'):null;
+    const kicker=doc?doc.querySelector('.doc-head .kicker'):null;
+    titleMain.textContent=h2?((h2.textContent||'').replace(/\s+/g,' ').trim()||'FY27 AWT 대본'):'FY27 AWT 대본';
+    titleSub.textContent=kicker?((kicker.textContent||'').replace(/\s+/g,' ').trim()):'';
+    parts=Array.prototype.slice.call(content.querySelectorAll('.speech-part,.scene'));
+    const ph=document.createElement('option');ph.value='';ph.textContent='과제 바로가기 ▾';jump.appendChild(ph);
+    parts.forEach(function(p,i){
+      const o=document.createElement('option');o.value=String(i);o.textContent=partLabel(p);jump.appendChild(o);
+    });
+    jump.value='';
+    jump.disabled=!parts.length;
+  }
+  function scrollToPart(el){
+    const sRect=scroller.getBoundingClientRect(),eRect=el.getBoundingClientRect();
+    const target=scroller.scrollTop+(eRect.top-sRect.top)-(stage.clientHeight*BAND_RATIO-fs*2.5);
+    const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try{scroller.scrollTo({top:Math.max(0,target),behavior:reduce?'auto':'smooth'})}catch(e){scroller.scrollTop=Math.max(0,target)}
+  }
+  function openTp(){
+    if(!generatedScriptReady())return;
+    if(typeof commitScriptEdit==='function')commitScriptEdit(true);
+    buildContent();
+    overlay.hidden=false;
+    document.body.classList.add('tp-open');
+    applyFont(load(FONT_KEY)||defaultFont());
+    setSpeed(load(SPEED_KEY)||6);
+    setPlaying(false);
+    scroller.scrollTop=0;
+    layout();
+    try{scroller.focus({preventScroll:true})}catch(e){try{scroller.focus()}catch(e2){}}
+  }
+  function closeTp(){
+    setPlaying(false);
+    clearTimeout(holdTimer);userHold=false;
+    overlay.hidden=true;
+    document.body.classList.remove('tp-open');
+    if(btnOpen){try{btnOpen.focus({preventScroll:true})}catch(e){}}
+  }
+
+  if(btnOpen)btnOpen.addEventListener('click',openTp);
+  btnClose.addEventListener('click',closeTp);
+  btnPlay.addEventListener('click',function(){setPlaying(!playing)});
+  btnHome.addEventListener('click',function(){userHold=false;try{scroller.scrollTo({top:0,behavior:'smooth'})}catch(e){scroller.scrollTop=0}});
+  btnSpeedUp.addEventListener('click',function(){setSpeed(speed+1)});
+  btnSpeedDown.addEventListener('click',function(){setSpeed(speed-1)});
+  speedInput.addEventListener('input',function(){setSpeed(speedInput.value)});
+  btnFontUp.addEventListener('click',function(){applyFont(fs+4)});
+  btnFontDown.addEventListener('click',function(){applyFont(fs-4)});
+  jump.addEventListener('change',function(){
+    const v=jump.value;
+    if(v==='')return;
+    const el=parts[+v];
+    if(el)scrollToPart(el);
+  });
+  ['wheel','touchstart','touchmove','pointerdown'].forEach(function(ev){scroller.addEventListener(ev,hold,{passive:true})});
+  document.addEventListener('keydown',function(e){
+    if(overlay.hidden)return;
+    const tag=(e.target&&e.target.tagName||'').toUpperCase();
+    if(e.key==='Escape'){e.preventDefault();closeTp();return}
+    if(e.key===' '||e.code==='Space'||e.key==='Spacebar'){
+      if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA'||tag==='BUTTON'||tag==='A')return;
+      e.preventDefault();setPlaying(!playing);
+    }
+  });
+  window.addEventListener('resize',function(){if(!overlay.hidden)layout()});
+  window.addEventListener('orientationchange',function(){if(!overlay.hidden)setTimeout(layout,180)});
+  // 초기 상태
+  overlay.style.setProperty('--tp-fs',fs+'px');
+  setSpeed(load(SPEED_KEY)||6);
+  if(fontVal)fontVal.textContent=fs+'px';
+})();
+</script>
+
+<div class="creator-badge" aria-label="만든이 윤준영">만든이 : 윤준영</div>
+</body></html>
