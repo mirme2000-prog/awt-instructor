@@ -269,6 +269,57 @@ body.tp-open{overflow:hidden}
 #document.editing ::selection{background:rgba(244,197,66,.45)}
 @media(max-width:570px){.edit-bar{font-size:12px;padding:9px 11px}.edit-bar .edit-bar-done{width:100%;order:3}}
 @media print{.edit-bar{display:none!important}#document.editing{outline:0!important;box-shadow:none!important;background:#fff!important;cursor:auto}}
+/* ===== 수정본 저장 / 불러오기 ===== */
+.actions .btn-db{background:linear-gradient(180deg,#f2f8f4 0%,#cfe6d8 100%);border-color:#6f9a7c;color:#173f27;box-shadow:0 4px 0 #6f9a7c,0 8px 15px rgba(25,66,39,.16)}
+.actions .btn-db:hover:not(:disabled){background:linear-gradient(180deg,#f8fcf9 0%,#c2dfce 100%);box-shadow:0 5px 0 #5f8a6c,0 10px 18px rgba(25,66,39,.19)}
+.actions .btn-db:active:not(:disabled){box-shadow:0 1px 0 #5f8a6c,0 3px 7px rgba(25,66,39,.14)}
+.actions .btn-db:disabled{background:linear-gradient(180deg,#e5e7eb 0%,#cbd5e1 100%);border-color:#94a3b8;color:#64748b;box-shadow:0 3px 0 #94a3b8,0 6px 10px rgba(15,23,42,.10)}
+.sv-count{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:99px;background:#23482d;color:#fff;font-size:11px;line-height:17px;text-align:center;vertical-align:1px}
+.sv-count[hidden]{display:none}
+.sv-overlay{position:fixed;inset:0;z-index:1200;background:rgba(10,25,17,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.sv-overlay[hidden]{display:none!important}
+.sv-panel{width:min(700px,100%);max-height:min(86vh,780px);display:flex;flex-direction:column;background:#fff;border:1px solid #b9c7bc;border-radius:14px;box-shadow:0 22px 50px rgba(10,25,17,.32);overflow:hidden}
+.sv-head{display:flex;align-items:flex-start;gap:10px;padding:15px 18px;background:linear-gradient(112deg,#152e20,#406746);color:#fff}
+.sv-head b{font-size:16px;display:block;line-height:1.4}
+.sv-head small{color:#d9e4d8;font-size:12px;display:block;margin-top:2px}
+.sv-close{margin-left:auto;flex:0 0 auto;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:8px;width:34px;height:34px;font-size:15px;font-weight:900;cursor:pointer}
+.sv-close:hover{background:rgba(255,255,255,.28)}
+.sv-body{padding:16px 18px;overflow:auto}
+.sv-foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);background:#f7faf7}
+.sv-btn{border:1px solid #23482d;border-bottom-width:3px;border-radius:8px;background:linear-gradient(180deg,#4d8358,#2f5a38);color:#fff;font-weight:900;font-size:13px;padding:9px 14px;min-height:40px;cursor:pointer}
+.sv-btn:hover{filter:brightness(1.07)}
+.sv-btn:active{transform:translateY(1px);border-bottom-width:1px}
+.sv-btn.ghost{background:#fff;color:#23482d;border-color:#8fa894;border-bottom-color:#8fa894;border-bottom-width:3px}
+.sv-btn[hidden]{display:none!important}
+.sv-list{display:flex;flex-direction:column;gap:8px}
+.sv-row{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfcfb}
+.sv-row.is-current{border-color:#4d8358;background:#f0f7f2;box-shadow:inset 0 0 0 2px rgba(77,131,88,.14)}
+.sv-row-main{flex:1 1 auto;min-width:0}
+.sv-row-title{font-weight:900;font-size:14px;line-height:1.45;word-break:break-word}
+.sv-badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#2f5a38;color:#fff;font-size:10.5px;font-weight:800;vertical-align:1px}
+.sv-meta{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.sv-row-btns{display:flex;gap:6px;flex-wrap:wrap;flex:0 0 auto}
+.sv-mini{border:1px solid #9aa3ad;background:#fff;color:#31402f;border-radius:7px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;min-height:34px}
+.sv-mini:hover{background:#f2f6f2}
+.sv-mini.primary{border-color:#23482d;background:#2f5a38;color:#fff}
+.sv-mini.primary:hover{filter:brightness(1.07)}
+.sv-mini.danger{border-color:#c9a19a;color:#9b4638}
+.sv-mini.danger:hover{background:#fdf3f1}
+.sv-empty{padding:26px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px;line-height:1.7}
+.sv-label{display:block;font-weight:800;font-size:12px;margin:0 0 5px}
+.sv-title-input{width:100%;padding:10px 11px;border:1px solid #b9c7bc;border-radius:7px;font-size:14px;font-weight:700}
+.sv-title-input:focus{outline:3px solid #bcd4c2;outline-offset:1px}
+.sv-hint{font-size:12px;color:var(--muted);margin:7px 0 0;line-height:1.55}
+.sv-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:12px 0 0;font-size:12px;color:#3c4a40}
+.sv-summary span{background:#f4f8f4;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.sv-summary span b{color:var(--olive)}
+.sv-section-label{font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--olive);margin:6px 0 7px}
+.sv-section-label + .sv-list{margin-bottom:16px}
+.sv-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:16px 0 0;padding:9px 11px;background:#f7faf7;border:1px solid var(--line);border-radius:8px}
+.sv-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:1300;background:#152e20;color:#fff;border:1px solid #406746;border-radius:10px;padding:11px 16px;font-size:13px;font-weight:800;line-height:1.5;box-shadow:0 12px 28px rgba(10,25,17,.28);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;max-width:min(580px,calc(100vw - 28px));text-align:center}
+.sv-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:570px){.sv-body{padding:12px}.sv-foot{padding:10px 12px;justify-content:stretch}.sv-foot .sv-btn{flex:1 1 auto}.sv-row{flex-direction:column}.sv-row-btns{width:100%}.sv-row-btns .sv-mini{flex:1 1 auto}.sv-summary{grid-template-columns:1fr}}
+@media print{.sv-overlay,.sv-toast{display:none!important}}
 </style></head>
 <body>
 <header class="top"><div class="brand"><div class="badge">AWT</div><div><h1>FY27 AWT 1인 강의형 교관 대본 생성기</h1><p>지도판독 · CBRN 방어 · 응급처치 | 실제 낭독용 교관 상세본</p></div></div><div class="notice">본 사이트는 KSC 28중대 AWT 교관을 위한 교육준비용 초안 생성기입니다. 교육 시행 전 현행 교육지침, 부대 SOP, 안전지침 및 승인된 평가기준을 담당 교관이 최종 확인하십시오.</div></header>
@@ -292,8 +343,37 @@ body.tp-open{overflow:hidden}
 </div>
 <div class="detail-wrap" id="detailWrap"><div class="subhead">세부항목별 교육시간</div><div class="detail-input-notice" role="note"><span class="notice-badge">선택 입력</span><div><strong>필수입력사항이 아닙니다.</strong><span>비워둔 세부항목은 전체 교육시간의 남은 시간을 기준으로 5분 단위로 자동 배정됩니다. 체크를 해제한 과제는 시간 계산과 대본에서 제외됩니다.</span></div></div><div id="detailRows"></div><div class="sum" id="detailSummary"></div></div>
 <label for="localNote">현장 반영사항 (선택)</label><textarea id="localNote" placeholder="예: 교육장소, 장비 수량, 부대 SOP상 강조사항"></textarea>
-<div class="actions"><button class="btn btn-3d btn-generate" onclick="generateDocument()">교육분야 전체 대본 생성</button><button class="btn alt btn-3d btn-save" id="copyScriptBtn" onclick="copyScriptText()" disabled>대본 텍스트 복사</button><button class="btn alt btn-3d btn-prompter" id="prompterBtn" disabled>📺 프롬프터로 보기</button><button class="btn alt btn-3d btn-edit" id="editScriptBtn" onclick="toggleScriptEdit()" aria-pressed="false" disabled>✏️ 대본 수정</button><button class="btn alt btn-3d btn-revert" id="revertScriptBtn" onclick="revertScriptEdit()" hidden>↺ 수정 전으로 되돌리기</button><button class="btn alt btn-3d btn-save script-tools" id="fontToggleBtn" onclick="toggleFontSize()" aria-pressed="false">글자 크게</button><button class="btn alt btn-3d btn-print" id="printScriptBtn" onclick="printGeneratedScript()" disabled>생성 대본 인쇄 또는 PDF 저장</button><button class="btn alt btn-3d btn-save" onclick="downloadHtml()">도구 HTML 저장</button></div><p class="output-help">※ <b>생성 대본 인쇄 또는 PDF 저장</b>을 누르면 새 창을 열지 않고 현재 페이지에서 대본만 인쇄합니다. 브라우저 인쇄 창에서 프린터 또는 ‘PDF로 저장’ 등 사용 가능한 출력 대상을 선택합니다.</p></div>
-<div class="edit-bar" id="editBar" hidden role="status" aria-live="polite"><span class="edit-bar-icon" aria-hidden="true">✏️</span><div class="edit-bar-text"><b>대본 수정 중</b><span>본문을 눌러 문장을 고치거나 새 문장을 추가·삭제할 수 있습니다. 고친 내용은 복사·인쇄·프롬프터에 그대로 반영되고, 대본을 새로 생성하거나 시간을 바꾸면 초기화됩니다.</span></div><button class="edit-bar-done" id="editBarDone" type="button" onclick="toggleScriptEdit()">✅ 수정 완료</button></div>
+<div class="actions"><button class="btn btn-3d btn-generate" onclick="generateDocument()">교육분야 전체 대본 생성</button><button class="btn alt btn-3d btn-save" id="copyScriptBtn" onclick="copyScriptText()" disabled>대본 텍스트 복사</button><button class="btn alt btn-3d btn-prompter" id="prompterBtn" disabled>📺 프롬프터로 보기</button><button class="btn alt btn-3d btn-edit" id="editScriptBtn" onclick="toggleScriptEdit()" aria-pressed="false" disabled>✏️ 대본 수정</button><button class="btn alt btn-3d btn-revert" id="revertScriptBtn" onclick="revertScriptEdit()" hidden>↺ 수정 전으로 되돌리기</button><button class="btn btn-3d btn-db" id="saveScriptBtn" onclick="openSaveSheet()" disabled>💾 수정본 저장</button><button class="btn btn-3d btn-db" id="loadScriptBtn" onclick="openLoadSheet()">📂 저장본 불러오기<span class="sv-count" id="saveCount" hidden>0</span></button><button class="btn alt btn-3d btn-save script-tools" id="fontToggleBtn" onclick="toggleFontSize()" aria-pressed="false">글자 크게</button><button class="btn alt btn-3d btn-print" id="printScriptBtn" onclick="printGeneratedScript()" disabled>생성 대본 인쇄 또는 PDF 저장</button><button class="btn alt btn-3d btn-save" onclick="downloadHtml()">도구 HTML 저장</button></div><p class="output-help">※ <b>생성 대본 인쇄 또는 PDF 저장</b>을 누르면 새 창을 열지 않고 현재 페이지에서 대본만 인쇄합니다. 브라우저 인쇄 창에서 프린터 또는 ‘PDF로 저장’ 등 사용 가능한 출력 대상을 선택합니다.</p></div>
+<div class="edit-bar" id="editBar" hidden role="status" aria-live="polite"><span class="edit-bar-icon" aria-hidden="true">✏️</span><div class="edit-bar-text"><b>대본 수정 중</b><span>본문을 눌러 문장을 고치거나 새 문장을 추가·삭제할 수 있습니다. 고친 내용은 복사·인쇄·프롬프터에 그대로 반영되고, <b>💾 수정본 저장</b>을 누르면 브라우저에 보관됩니다. 대본을 새로 생성하거나 시간을 바꾸면 화면이 초기화됩니다.</span></div><button class="edit-bar-done" id="editBarDone" type="button" onclick="toggleScriptEdit()">✅ 수정 완료</button></div>
+<div class="sv-overlay" id="saveSheet" hidden role="dialog" aria-modal="true" aria-labelledby="saveSheetTitle">
+  <div class="sv-panel">
+    <div class="sv-head"><div><b id="saveSheetTitle">💾 수정본 저장</b><small>지금 화면의 대본을 이 브라우저에 보관합니다.</small></div><button class="sv-close" type="button" onclick="closeSaveSheet()" aria-label="닫기">✕</button></div>
+    <div class="sv-body">
+      <label class="sv-label" for="saveTitleInput">저장본 제목</label>
+      <input class="sv-title-input" id="saveTitleInput" type="text" maxlength="80" placeholder="예: 지도판독 1일차 오전 교육">
+      <p class="sv-hint">제목은 교관명·교육분야·교육일자 기준으로 자동 입력됩니다. 필요하면 고쳐 쓰십시오.</p>
+      <div class="sv-summary" id="saveSummary"></div>
+    </div>
+    <div class="sv-foot">
+      <button class="sv-btn ghost" type="button" onclick="closeSaveSheet()">취소</button>
+      <button class="sv-btn ghost" type="button" id="saveAsNewBtn" onclick="performSave('new')" hidden>새 저장본으로 저장</button>
+      <button class="sv-btn" type="button" id="saveConfirmBtn" onclick="performSave('auto')">저장</button>
+    </div>
+  </div>
+</div>
+<div class="sv-overlay" id="loadSheet" hidden role="dialog" aria-modal="true" aria-labelledby="loadSheetTitle">
+  <div class="sv-panel">
+    <div class="sv-head"><div><b id="loadSheetTitle">📂 저장본 불러오기</b><small>저장된 대본을 선택하면 화면이 그대로 복원됩니다.</small></div><button class="sv-close" type="button" onclick="closeLoadSheet()" aria-label="닫기">✕</button></div>
+    <div class="sv-body"><div id="loadList"></div><p class="sv-note">저장본은 이 브라우저(기기)에만 보관됩니다. PC와 폰 사이에 옮기거나 백업하려면 <b>📤 파일로 저장(.json)</b>을 누른 뒤 옮길 기기에서 <b>📥 파일 불러오기</b>를 사용하십시오.</p></div>
+    <div class="sv-foot">
+      <button class="sv-btn ghost" type="button" onclick="exportSavesFile()">📤 파일로 저장(.json)</button>
+      <button class="sv-btn ghost" type="button" onclick="document.getElementById('importFileInput').click()">📥 파일 불러오기</button>
+      <input type="file" id="importFileInput" accept=".json,application/json" hidden onchange="importSavesFile(this)">
+      <button class="sv-btn" type="button" onclick="closeLoadSheet()">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="sv-toast" id="svToast" role="status" aria-live="polite"></div>
 <article class="document card" id="document"><div class="empty">왼쪽에서 교육분야를 선택하고 전체 및 세부항목별 시간을 입력한 뒤 <b>교육분야 전체 대본 생성</b>을 누르십시오.</div></article></section></main>
 <div class="tp-overlay" id="tpOverlay" hidden role="dialog" aria-modal="true" aria-label="텔레프롬프터">
   <div class="tp-bar tp-top">
@@ -974,6 +1054,7 @@ function generatedScriptReady(){const doc=document.getElementById('document');re
 function updateGeneratedScriptActions(){
   const ready=generatedScriptReady(),p=document.getElementById('printScriptBtn');if(p)p.disabled=!ready;const c=document.getElementById('copyScriptBtn');if(c)c.disabled=!ready;const tp=document.getElementById('prompterBtn');if(tp)tp.disabled=!ready;
   const eb=document.getElementById('editScriptBtn');if(eb)eb.disabled=!ready;
+  const sv=document.getElementById('saveScriptBtn');if(sv)sv.disabled=!ready;
   if(!ready&&scriptEditing)setEditUi(false);
   const rev=document.getElementById('revertScriptBtn');if(rev)rev.hidden=!ready||!(scriptEditing||hasScriptEdits());
 }
@@ -1108,6 +1189,7 @@ function commitScriptEdit(silent){
   var doc=scriptDocumentEl();
   if(doc)sanitizeEditedScript(doc);
   setEditUi(false);
+  if(!silent&&typeof onScriptEditCommitted==='function'){try{onScriptEditCommitted()}catch(e){}}
 }
 
 function toggleScriptEdit(){
@@ -1403,6 +1485,384 @@ updateGeneratedScriptActions();
   overlay.style.setProperty('--tp-fs',fs+'px');
   setSpeed(load(SPEED_KEY)||6);
   if(fontVal)fontVal.textContent=fs+'px';
+})();
+</script>
+<script>
+/* ===== 수정본 저장 / 불러오기 (브라우저 저장 + JSON 파일) ===== */
+var AWT_SAVE_KEY='awt-script-saves-v1';
+var AWT_DRAFT_KEY='awt-script-draft-v1';
+var awtCurrentSaveId=null;
+var awtPendingSnapshot=null;
+var awtRowCache={};
+var awtToastTimer=0;
+
+function awtModeLabel(mode){try{return scriptOptionLabel(mode)}catch(e){return '대본'}}
+function awtPad2(n){n=String(n);return n.length<2?'0'+n:n}
+function awtFmtStamp(iso){
+  if(!iso)return '시각 미상';
+  var d=new Date(iso);
+  if(isNaN(d.getTime()))return String(iso);
+  return d.getFullYear()+'.'+awtPad2(d.getMonth()+1)+'.'+awtPad2(d.getDate())+' '+awtPad2(d.getHours())+':'+awtPad2(d.getMinutes());
+}
+function awtReadSaves(){
+  try{
+    var raw=localStorage.getItem(AWT_SAVE_KEY);
+    if(!raw)return [];
+    var arr=JSON.parse(raw);
+    return Array.isArray(arr)?arr.filter(function(x){return x&&typeof x.html==='string'}):[];
+  }catch(e){return []}
+}
+function awtWriteSaves(arr){
+  try{localStorage.setItem(AWT_SAVE_KEY,JSON.stringify(arr));return true}
+  catch(e){
+    alert('브라우저 저장 공간이 부족하여 저장하지 못했습니다.\n📂 저장본 불러오기 → 📤 파일로 저장(.json)으로 백업한 뒤 오래된 저장본을 삭제하고 다시 시도하십시오.');
+    return false;
+  }
+}
+function awtWriteDraft(obj){
+  try{localStorage.setItem(AWT_DRAFT_KEY,JSON.stringify(obj));return true}catch(e){return false}
+}
+function awtReadDraft(){
+  try{
+    var raw=localStorage.getItem(AWT_DRAFT_KEY);
+    if(!raw)return null;
+    var o=JSON.parse(raw);
+    return (o&&typeof o.html==='string')?o:null;
+  }catch(e){return null}
+}
+function awtClearDraft(){try{localStorage.removeItem(AWT_DRAFT_KEY)}catch(e){}}
+
+function awtToast(msg){
+  var t=document.getElementById('svToast');
+  if(!t)return;
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(awtToastTimer);
+  awtToastTimer=setTimeout(function(){t.classList.remove('show')},3000);
+}
+
+function awtCollectSnapshot(){
+  if(typeof commitScriptEdit==='function')commitScriptEdit(true);
+  if(!generatedScriptReady())return null;
+  var doc=document.getElementById('document');
+  var detail={};
+  Object.keys(savedDetailTimes).forEach(function(k){detail[k]={select:String(savedDetailTimes[k].select||'0'),custom:String(savedDetailTimes[k].custom==null?'':savedDetailTimes[k].custom)}});
+  var inc={};
+  Object.keys(taskIncluded).forEach(function(k){inc[k]=taskIncluded[k]});
+  return {
+    area:activeArea,
+    mode:document.getElementById('scriptMode').value,
+    instructor:document.getElementById('instructor').value.trim(),
+    audience:document.getElementById('audience').value.trim(),
+    date:document.getElementById('trainingDate').value,
+    localNote:document.getElementById('localNote').value,
+    topicSelect:document.getElementById('topicTimeSelect').value,
+    topicCustom:document.getElementById('topicTimeCustom').value,
+    detailTimes:detail,
+    included:inc,
+    html:doc.innerHTML
+  };
+}
+
+function awtSuggestTitle(snap){
+  var modeShort={speech:'연설문형',dialogue:'대화형',brief:'간략지침형',interactive:'문답형',practice:'실습형',rehearsal:'리허설형'}[snap.mode]||'대본';
+  var who=snap.instructor||'교관 미지정';
+  var d=snap.date?snap.date.replace(/-/g,'.'):'일자 미정';
+  return who+' · '+snap.area+' '+modeShort+' · '+d;
+}
+function awtSummaryHtml(snap){
+  var raw=(snap.topicCustom&&String(snap.topicCustom).trim()!=='')?snap.topicCustom:snap.topicSelect;
+  var total=(raw&&raw!=='0')?raw+'분':'미설정';
+  var rows=[['교육분야',snap.area],['출력 형식',awtModeLabel(snap.mode)],['교관',snap.instructor||'미지정'],['교육일자',snap.date||'미지정'],['교육시간',total],['본문','수정한 문장까지 그대로 저장']];
+  return rows.map(function(r){return '<span>'+r[0]+': <b>'+esc(r[1])+'</b></span>'}).join('');
+}
+
+function openSaveSheet(){
+  var snap=awtCollectSnapshot();
+  if(!snap){alert('먼저 교육분야 전체 대본을 생성하십시오.');return}
+  awtPendingSnapshot=snap;
+  var input=document.getElementById('saveTitleInput');
+  if(input)input.value=awtSuggestTitle(snap);
+  var sum=document.getElementById('saveSummary');
+  if(sum)sum.innerHTML=awtSummaryHtml(snap);
+  var existing=null;
+  if(awtCurrentSaveId){
+    existing=awtReadSaves().filter(function(x){return x.id===awtCurrentSaveId})[0]||null;
+  }
+  var conf=document.getElementById('saveConfirmBtn'),asNew=document.getElementById('saveAsNewBtn');
+  if(existing){
+    if(conf)conf.textContent='기존 저장본 덮어쓰기';
+    if(asNew)asNew.hidden=false;
+    if(input)input.value=existing.title||awtSuggestTitle(snap);
+  }else{
+    if(conf)conf.textContent='저장';
+    if(asNew)asNew.hidden=true;
+  }
+  var sheet=document.getElementById('saveSheet');
+  if(sheet)sheet.hidden=false;
+  setTimeout(function(){
+    if(!input)return;
+    try{input.focus({preventScroll:true});input.select()}catch(e){}
+  },40);
+}
+function closeSaveSheet(){var el=document.getElementById('saveSheet');if(el)el.hidden=true;awtPendingSnapshot=null}
+function openLoadSheet(){renderLoadList();var el=document.getElementById('loadSheet');if(el)el.hidden=false;awtUpdateCount()}
+function closeLoadSheet(){var el=document.getElementById('loadSheet');if(el)el.hidden=true}
+
+function performSave(kind){
+  var snap=awtPendingSnapshot||awtCollectSnapshot();
+  if(!snap){alert('먼저 교육분야 전체 대본을 생성하십시오.');closeSaveSheet();return}
+  var input=document.getElementById('saveTitleInput');
+  var title=(input&&input.value?input.value:'').trim()||awtSuggestTitle(snap);
+  if(title.length>80)title=title.slice(0,80);
+  var now=new Date().toISOString();
+  var saves=awtReadSaves();
+  var existing=null;
+  if(kind!=='new'&&awtCurrentSaveId){
+    existing=saves.filter(function(x){return x.id===awtCurrentSaveId})[0]||null;
+  }
+  try{
+    if(existing){
+      Object.assign(existing,snap,{title:title,updatedAt:now,savedAt:now});
+    }else{
+      var item=Object.assign({
+        id:'aws-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),
+        title:title,createdAt:now,savedAt:now
+      },snap);
+      saves.unshift(item);
+      awtCurrentSaveId=item.id;
+    }
+  }catch(e){alert('저장 중 오류가 발생했습니다.');return}
+  if(!awtWriteSaves(saves))return;
+  awtClearDraft();
+  closeSaveSheet();
+  awtUpdateCount();
+  renderLoadList();
+  awtToast('“'+title+'” 저장했습니다. 📂 저장본 불러오기에서 언제든 복원할 수 있습니다.');
+}
+
+function awtRestore(item){
+  if(!item||!item.html)return false;
+  if(typeof commitScriptEdit==='function')commitScriptEdit(true);
+  var area=item.area||'지도판독';
+  var af=document.getElementById('areaFilter');
+  if(af)af.value=area;
+  activeArea=area;
+  activeTaskId='';
+  var se=document.getElementById('search');
+  if(se)se.value='';
+  Object.keys(savedDetailTimes).forEach(function(k){delete savedDetailTimes[k]});
+  if(item.detailTimes)Object.keys(item.detailTimes).forEach(function(k){
+    var v=item.detailTimes[k]||{};
+    savedDetailTimes[k]={select:String(v.select==null?'0':v.select),custom:String(v.custom==null?'':v.custom)};
+  });
+  Object.keys(taskIncluded).forEach(function(k){delete taskIncluded[k]});
+  if(item.included)Object.keys(item.included).forEach(function(k){taskIncluded[k]=!!item.included[k]});
+  document.getElementById('scriptMode').value=item.mode||'speech';
+  document.getElementById('instructor').value=item.instructor||'';
+  document.getElementById('audience').value=item.audience||'28중대 KSC대원';
+  document.getElementById('trainingDate').value=item.date||'';
+  document.getElementById('localNote').value=item.localNote||'';
+  document.getElementById('topicTimeSelect').value=item.topicSelect||'0';
+  document.getElementById('topicTimeCustom').value=item.topicCustom||'';
+  renderTaskList();
+  renderDetailRows();
+  updateSummaries();
+  var doc=document.getElementById('document');
+  doc.innerHTML=item.html;
+  var ready=!doc.querySelector('.empty');
+  doc.dataset.generated=ready?'true':'false';
+  generatedOriginalHtml=ready?doc.innerHTML:'';
+  if(typeof setEditUi==='function')setEditUi(false);
+  updateGeneratedScriptActions();
+  awtCurrentSaveId=item.__draft?null:item.id;
+  closeLoadSheet();
+  awtUpdateCount();
+  if(ready&&doc.scrollIntoView){try{doc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){doc.scrollIntoView(true)}}
+  awtToast(item.__draft?'자동 임시저장한 대본을 복원했습니다.':'“'+item.title+'” 저장본을 불러왔습니다.');
+  return true;
+}
+
+function awtRowHtml(item,isDraft){
+  var key=isDraft?'__draft__':String(item.id);
+  awtRowCache[key]=item;
+  var isCurrent=!isDraft&&item.id===awtCurrentSaveId;
+  var title=item.title||'제목 없음';
+  return '<div class="sv-row'+(isCurrent?' is-current':'')+'">'
+    +'<div class="sv-row-main"><div class="sv-row-title">'+esc(title)+(isCurrent?'<span class="sv-badge">현재 열람</span>':'')+'</div>'
+    +'<span class="sv-meta">'+esc(item.area||'분야 미상')+' · '+esc(awtModeLabel(item.mode))+' · '+esc(item.date||'일자 미정')+' · '+(isDraft?'저장 ':'저장 ')+esc(awtFmtStamp(item.savedAt))+'</span></div>'
+    +'<div class="sv-row-btns">'
+    +'<button class="sv-mini primary" type="button" onclick="awtLoadClick(\''+key+'\')">불러오기</button>'
+    +'<button class="sv-mini danger" type="button" onclick="awtDeleteClick(\''+key+'\','+(isDraft?'true':'false')+')">🗑 삭제</button>'
+    +'</div></div>';
+}
+
+function renderLoadList(){
+  var box=document.getElementById('loadList');
+  if(!box)return;
+  awtRowCache={};
+  var saves=awtReadSaves();
+  var draft=awtReadDraft();
+  var html='';
+  if(draft&&draft.html){
+    draft.__draft=true;
+    if(!draft.title)draft.title=awtSuggestTitle(draft);
+    html+='<div class="sv-section-label">자동 임시저장 — ✏️ 대본 수정 후 ✅ 수정 완료를 누르면 여기에 보관됩니다</div><div class="sv-list">'+awtRowHtml(draft,true)+'</div>';
+  }
+  html+='<div class="sv-section-label">저장본 '+saves.length+'건</div>';
+  if(!saves.length){
+    html+='<div class="sv-empty">아직 저장된 대본이 없습니다.<br>대본을 생성하고 <b>💾 수정본 저장</b>을 누르면 이 목록에 보관됩니다.</div>';
+  }else{
+    html+='<div class="sv-list">'+saves.map(function(s){return awtRowHtml(s,false)}).join('')+'</div>';
+  }
+  box.innerHTML=html;
+}
+
+function awtLoadClick(key){
+  var item=awtRowCache[key];
+  if(!item)return;
+  awtRestore(item);
+}
+function awtDeleteClick(key,isDraft){
+  if(isDraft){
+    var d=awtReadDraft();
+    if(!d)return;
+    if(!window.confirm('자동 임시저장된 대본을 삭제할까요? 되돌릴 수 없습니다.'))return;
+    awtClearDraft();
+    renderLoadList();
+    awtToast('자동 임시저장을 삭제했습니다.');
+    return;
+  }
+  var saves=awtReadSaves();
+  var item=saves.filter(function(x){return String(x.id)===String(key)})[0];
+  if(!item)return;
+  if(!window.confirm('“'+(item.title||'제목 없음')+'” 저장본을 삭제할까요? 되돌릴 수 없습니다.'))return;
+  saves=saves.filter(function(x){return String(x.id)!==String(key)});
+  if(!awtWriteSaves(saves))return;
+  if(awtCurrentSaveId===key)awtCurrentSaveId=null;
+  renderLoadList();
+  awtUpdateCount();
+  awtToast('저장본을 삭제했습니다.');
+}
+
+function awtUpdateCount(){
+  var n=awtReadSaves().length;
+  var el=document.getElementById('saveCount');
+  if(el){el.textContent=String(n);el.hidden=!n}
+  var sb=document.getElementById('saveScriptBtn');
+  if(sb)sb.disabled=!generatedScriptReady();
+}
+
+function exportSavesFile(){
+  var saves=awtReadSaves();
+  if(!saves.length){alert('저장된 대본이 없습니다. 먼저 💾 수정본 저장으로 대본을 보관하십시오.');return}
+  var payload={app:'FY27 AWT 교관 대본 생성기',type:'awt-script-saves',version:1,exportedAt:new Date().toISOString(),count:saves.length,items:saves};
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  var a=document.createElement('a');
+  var d=new Date();
+  a.href=URL.createObjectURL(blob);
+  a.download='AWT_대본저장본_'+d.getFullYear()+awtPad2(d.getMonth()+1)+awtPad2(d.getDate())+'.json';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a)},400);
+  awtToast('저장본 '+saves.length+'건을 JSON 파일로 내보냈습니다.');
+}
+
+function importSavesFile(input){
+  var file=input&&input.files&&input.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var added=0,updated=0;
+    try{
+      var data=JSON.parse(String(reader.result||''));
+      var items=Array.isArray(data)?data:(data&&Array.isArray(data.items)?data.items:null);
+      if(!items)throw new Error('format');
+      var saves=awtReadSaves();
+      items.forEach(function(raw){
+        if(!raw||typeof raw.html!=='string'||!raw.html)return;
+        var rec={
+          id:String(raw.id||('aws-'+Date.now()+'-'+Math.random().toString(36).slice(2,7))),
+          title:String(raw.title||'불러온 저장본'),
+          area:String(raw.area||''),
+          mode:String(raw.mode||'speech'),
+          instructor:String(raw.instructor||''),
+          audience:String(raw.audience||''),
+          date:String(raw.date||''),
+          localNote:String(raw.localNote||''),
+          topicSelect:String(raw.topicSelect==null?'0':raw.topicSelect),
+          topicCustom:String(raw.topicCustom==null?'':raw.topicCustom),
+          detailTimes:(raw.detailTimes&&typeof raw.detailTimes==='object')?raw.detailTimes:{},
+          included:(raw.included&&typeof raw.included==='object')?raw.included:{},
+          html:raw.html,
+          savedAt:String(raw.savedAt||new Date().toISOString())
+        };
+        var idx=-1;
+        for(var i=0;i<saves.length;i++){if(String(saves[i].id)===rec.id){idx=i;break}}
+        if(idx>=0){saves[idx]=rec;updated++}else{saves.unshift(rec);added++}
+      });
+    }catch(e){
+      alert('JSON 파일을 읽지 못했습니다. 이 도구의 📤 파일로 저장(.json)으로 만든 파일인지 확인하십시오.');
+      input.value='';
+      return;
+    }
+    if(!added&&!updated){
+      alert('불러올 저장본이 없습니다. 파일 안에 대본 저장본이 있는지 확인하십시오.');
+      input.value='';
+      return;
+    }
+    if(!awtWriteSaves(saves)){input.value='';return}
+    renderLoadList();
+    awtUpdateCount();
+    awtToast('파일에서 저장본 '+(added+updated)+'건을 불러왔습니다.');
+    input.value='';
+  };
+  reader.onerror=function(){alert('파일을 읽지 못했습니다.');input.value=''};
+  reader.readAsText(file);
+}
+
+/* ✅ 수정 완료 시 자동 임시저장 — 열람 중인 저장본이 있으면 그 저장본에 바로 반영 */
+function onScriptEditCommitted(){
+  try{
+    if(!generatedScriptReady())return;
+    var snap=awtCollectSnapshot();
+    if(!snap)return;
+    var now=new Date().toISOString();
+    if(awtCurrentSaveId){
+      var saves=awtReadSaves(),hit=null;
+      saves.forEach(function(s){if(String(s.id)===String(awtCurrentSaveId)){Object.assign(s,snap,{updatedAt:now,savedAt:now});hit=s}});
+      if(hit&&awtWriteSaves(saves)){
+        awtUpdateCount();
+        if(document.getElementById('loadSheet')&&!document.getElementById('loadSheet').hidden)renderLoadList();
+        awtToast('수정 내용을 “'+(hit.title||'저장본')+'”에 반영했습니다. 📂 저장본 불러오기에서 복원할 수 있습니다.');
+        return;
+      }
+    }
+    snap.title=awtSuggestTitle(snap);
+    snap.savedAt=now;
+    if(awtWriteDraft(snap)){
+      if(document.getElementById('loadSheet')&&!document.getElementById('loadSheet').hidden)renderLoadList();
+      awtToast('수정 내용을 자동 임시저장했습니다 · 💾 수정본 저장을 누르면 목록에 보관됩니다.');
+    }
+  }catch(e){}
+}
+
+(function initSaveLoad(){
+  var ids=['saveSheet','loadSheet'];
+  ids.forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el)return;
+    el.addEventListener('click',function(e){if(e.target===el)el.hidden=true});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var load=document.getElementById('loadSheet'),save=document.getElementById('saveSheet');
+    if(load&&!load.hidden){e.preventDefault();load.hidden=true;return}
+    if(save&&!save.hidden){e.preventDefault();save.hidden=true;awtPendingSnapshot=null;}
+  });
+  var input=document.getElementById('saveTitleInput');
+  if(input)input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();performSave('auto')}});
+  awtUpdateCount();
 })();
 </script>
 
